@@ -48,7 +48,8 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
-- **TG 翻页**：从 HTML 里的 `data-post="频道/id"` 取最早消息 id，用 `?before=<id>` 往前翻，页数由 `sources.telegram_pages` 控制（默认 2）；id 不再变小时立即停止，防止重复请求同一页。本机 t.me 不可达，只在 Actions 里有效。
+- **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。
+- **TG 翻页**：从 HTML 里的 `data-post="频道/id"` 取最早消息 id，用 `?before=<id>` 往前翻，页数由 `sources.telegram_pages` 控制（默认 2）；id 不再变小时立即停止，防止重复请求同一页。本机 t.me 不可达，只在 Actions 或开代理时有效。
 
 ## 注意事项
 
