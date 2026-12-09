@@ -7,6 +7,7 @@
 ## 结构
 
 ```
+README.md                用户视角：订阅地址、导入方法、可用性预期
 config.yaml              采集源、测活阈值、输出路径
 requirements.txt         httpx + pyyaml
 pipeline/
