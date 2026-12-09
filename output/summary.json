@@ -1,16 +1,17 @@
 {
-  "updated_at": "2026-12-09 16:43:29 UTC",
-  "collected": 665,
-  "deduped": 586,
+  "updated_at": "2026-12-09 17:11:39 UTC",
+  "collected": 5280,
+  "deduped": 2551,
   "reused": 70,
-  "alive": 131,
+  "alive": 230,
   "video": 20,
   "web": 20,
   "backup": 30,
   "protocols": {
-    "ss": 41,
+    "ss": 34,
     "vmess": 12,
-    "vless": 6,
-    "hysteria2": 11
+    "vless": 2,
+    "hysteria2": 8,
+    "trojan": 14
   }
 }
