@@ -18,22 +18,31 @@ sources:
   # 只保留域名 + CDN 端口（443/2053/2083/2087/2096/8443）的节点
   cdn_only: true
 
-  # Telegram 频道（走 t.me/s/ 预览页，不需要登录）
-  # 只保留能发出 CDN 型节点的频道（域名 + 443 等端口）；sharev2ray、vmessvless、
-  # nodeshare 等只发裸 IP，会被 cdn_only 全部过滤掉，已移除
+  # Telegram 频道：靠「节点备注里出现的频道名」反查得来，命中率远高于猜名字
+  # （40 个候选 39 个有产出）。sharev2ray、vmessvless、nodeshare 等只发裸 IP，已移除
   telegram:
-    - ShareCentrePro      # 44/44 全是 CDN 型
-    - oneclickvpnkeys     # 268 条里 50 条 CDN 型，总量最大
+    - VPsave              # 475 条，CDN 型 91
+    - v2ray313            # 333 / 70
+    - v2ray_configs_pools # 281 / 63
+    - filembad            # 221 / 58
+    - Outline_Vpn         # 354 / 56
+    - meliproxyy          # 354 / 56
+    - Tarkshodeh          # 344 / 50
+    - B2Hub               # 174 / 48
+    - v2rayng3            # 374 / 42
+    - prrofile_purple     # 303 / 42
+    - oneclickvpnkeys
+    - ShareCentrePro
+    - ConfigV2RayNG
+    - V2ray_Alpha
+    - appsooner
+    - VPNine1
     - v2raynodes
     - SSRSUB
-    - v2rayfree
-    - proxyfree
-    - v2raynb
     - v2ray_config
-    - exclavevpn
-  # 每个频道翻几页，一页约 20 条消息。实测 oneclickvpnkeys：2 页 204 条 → 4 页 385 条，
-  # 可达性不变（93%），翻页比加频道划算得多
-  telegram_pages: 4
+  # 20 个频道 × 2 页，请求数控制在 40 次左右；页数再多会拖慢 Actions
+  telegram_pages: 2
+  # 每个频道翻几页，一页约 20 条消息
 
   # GitHub 代码搜索，需要 GITHUB_TOKEN 环境变量
   github_search:
