@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+mihomo
+mihomo.exe
+mihomo.zip
+mihomo.gz
+.venv/
+venv/
+.screenshots/

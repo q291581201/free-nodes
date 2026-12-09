@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-09 22:06:58 中国标准时间",
+  "collected": 401,
+  "deduped": 302,
+  "reused": 8,
+  "alive": 7,
+  "video": 0,
+  "web": 2,
+  "backup": 5,
+  "protocols": {
+    "vless": 3,
+    "trojan": 2,
+    "ss": 2
+  }
+}

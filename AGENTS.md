@@ -1,0 +1,57 @@
+# AGENTS.md
+
+## 项目定位
+
+抓取公开分享的免费节点，用 mihomo 内核实测后输出可直接导入的 Clash/mihomo 订阅。用途是刷视频与浏览 GitHub，所以筛选权重按吞吐和稳定性为主，延迟只用于预筛。
+
+## 结构
+
+```
+config.yaml              采集源、测活阈值、输出路径
+requirements.txt         httpx + pyyaml
+pipeline/
+  models.py              Node 数据类、转 Clash 字典、从备注猜国旗
+  parse.py               各协议 URI 解析、订阅 base64 解码、Clash proxies 转换
+  collect.py             订阅 / Telegram 预览页 / GitHub 代码搜索三种采集
+  probe.py               mihomo 单内核测延迟、GitHub 可达、吞吐
+  render.py              Clash 配置生成（分组、规则、命名）
+  main.py                编排：采集 → 去重 → 测活 → 分组 → 落盘
+output/                  运行产物（clash.yaml、summary.json），由流水线生成
+.github/workflows/update.yml  每 30 分钟跑一次并提交结果
+```
+
+## 运行
+
+```bash
+pip install -r requirements.txt
+# 需要 mihomo 可执行文件：根目录放 mihomo(.exe)，或设置 MIHOMO_BIN，
+# 或在 config.yaml 里写 mihomo_bin
+python -m pipeline                 # 完整流程
+python -m pipeline --no-probe      # 只采集，全部进备用组，用于调采集源
+```
+
+`config.yaml` 自带 4 个公开源。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写走后缀镜像；Actions 里直连可用，不会触发回退。`--no-probe` 不需要内核，可直接验证采集链路。
+
+## 关键约定
+
+- **测活用单个 mihomo 内核**：全部节点写进一份临时配置，`mode: global`，通过 `/proxies/{name}/delay` 测延迟、`PUT /proxies/GLOBAL` 切换后再经本地 mixed-port 下载测吞吐。不要改成为每个节点起进程。
+- **reality 节点必须带 `reality-opts`**：vless 的 `pbk`/`sid` 解析成 `reality-opts.public-key` / `short-id`，缺 `public-key` 的 reality 节点直接判为不可用，否则一定握手失败。
+- **延迟探测默认用 `http://cp.cloudflare.com/generate_204`**：比 https 目标通过率高，https 留给 GitHub 可达性那一步。
+- **写配置前必须校验**：`mihomo -t -f` 失败时用二分法定位并剔除坏节点（`MihomoProbe._filter_valid`），一个非法代理会让整份配置加载失败。
+- **筛选阈值在 `probe` 段**：`max_delay_ms`、`min_success_rate`、`speed_top_n`（只对延迟最好的前 N 个测吞吐，控制耗时）。
+- **先复用上次订阅**：`load_previous` 读回 `output/clash.yaml` 里的节点，和新采的节点合并后一起测活，旧节点排在最前面、优先占用 `max_nodes` 配额，避免上次还能用的节点这轮没采到就被覆盖丢失。`output.reuse_previous: false` 可关闭；旧节点最多占 `max_nodes / 5`（不低于 20），防止把配额吃光。
+- **按来源轮流取**：`interleave_by_source` 在去重前把各源节点交叉排列，`max_nodes` 截断时每个源都能分到配额。顺序拼接会让第一个大源吃掉全部配额，不要退回去。
+- **`max_nodes` 是耗时的唯一开关**：测活时间约等于 `节点数 × 轮数 / 并发 × 超时`，302 个节点 3 轮约 3 分钟。加源之后优先调这个，但别指望靠加节点提升产出——免费节点存活率只有个位数。
+- **分组语义**：`📺 视频` 按吞吐排序的 url-test；`🐙 GitHub` 按 GitHub 可达延迟排序的 fallback；`♻️ 备用` 兜底。节点只进一个组，避免重名冲突。
+- **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
+- **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
+- 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
+- **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
+- **TG 翻页**：从 HTML 里的 `data-post="频道/id"` 取最早消息 id，用 `?before=<id>` 往前翻，页数由 `sources.telegram_pages` 控制（默认 2）；id 不再变小时立即停止，防止重复请求同一页。本机 t.me 不可达，只在 Actions 里有效。
+
+## 注意事项
+
+- 本机若访问不到 `raw.githubusercontent.com`，采集会走 `sources.mirror`；Actions 里直连能通。
+- 内核二进制从 GitHub Releases 下载，被墙时用镜像前缀（如 `https://gh-proxy.com/<原始地址>`），或用 `MIHOMO_BIN` 指向任意 Clash 客户端自带的 mihomo。
+- 每次运行都会 commit 一次，仓库体积会持续增长；体积成为问题时改成 `git commit --amend` + `force-with-lease`，或只保留 Release 附件。
+- 免费节点存活率低，跑出来空订阅是常态，不要把 `output/clash.yaml` 当稳定服务依赖。

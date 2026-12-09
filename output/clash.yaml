@@ -1,0 +1,109 @@
+# 更新时间：2026-12-09 22:06:58 中国标准时间
+# 视频组 0 个 / GitHub 组 2 个 / 备用 5 个
+# 由 pipeline 自动生成，请勿手动修改
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+proxies:
+- name: 🇺🇸 VLESS | 1161ms
+  type: vless
+  server: 38.55.158.126
+  port: 443
+  uuid: cc9cf2b7-f1b8-4c0e-828d-bc27b70d2238
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 🇺🇸 VLESS | 1668ms | 0.1M
+  type: vless
+  server: 199.102.217.41
+  port: 443
+  uuid: eafa9bd1-1cad-4815-9cdf-6a44b30f18d6
+  udp: true
+  tls: true
+  servername: www.microsoft.com
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 🇹🇼 TROJAN | 582ms
+  type: trojan
+  server: zhilegelian444.bpca2026.top
+  port: 443
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  udp: true
+  sni: zhilegelian444.bpca2026.top
+  skip-cert-verify: true
+- name: 🇩🇪 SS | 780ms
+  type: ss
+  server: 47.254.149.88
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: 🇩🇪 SS | 1065ms
+  type: ss
+  server: 47.254.149.216
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: 🇩🇪 TROJAN | 1541ms | 0.2M
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  udp: true
+  sni: hk.catxstar.com
+  skip-cert-verify: true
+- name: 🇷🇺 VLESS | 2265ms | 0.5M
+  type: vless
+  server: 81.177.219.9
+  port: 443
+  uuid: c7cfb9df-6669-0001-b067-a6cebd156aa9
+  udp: true
+  tls: true
+  servername: qospnctxoflmacqsro.fcloudservices.site
+  client-fingerprint: chrome
+  skip-cert-verify: true
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - 🐙 GitHub
+  - ♻️ 备用
+  - DIRECT
+- name: 🐙 GitHub
+  type: fallback
+  url: https://github.com
+  interval: 300
+  proxies:
+  - 🇺🇸 VLESS | 1161ms
+  - 🇺🇸 VLESS | 1668ms | 0.1M
+- name: ♻️ 备用
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 100
+  proxies:
+  - 🇹🇼 TROJAN | 582ms
+  - 🇩🇪 SS | 780ms
+  - 🇩🇪 SS | 1065ms
+  - 🇩🇪 TROJAN | 1541ms | 0.2M
+  - 🇷🇺 VLESS | 2265ms | 0.5M
+rules:
+- DOMAIN-SUFFIX,github.com,🐙 GitHub
+- DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub
+- DOMAIN-SUFFIX,githubassets.com,🐙 GitHub
+- DOMAIN-SUFFIX,github.io,🐙 GitHub
+- DOMAIN-SUFFIX,ghcr.io,🐙 GitHub
+- DOMAIN-KEYWORD,youtube,🚀 节点选择
+- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
+- DOMAIN-SUFFIX,ggpht.com,🚀 节点选择
+- GEOIP,CN,DIRECT
+- MATCH,🚀 节点选择
+profile:
+  store-selected: true

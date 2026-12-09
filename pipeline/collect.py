@@ -1,0 +1,285 @@
+from __future__ import annotations
+
+import asyncio
+import html as htmllib
+import ipaddress
+import re
+from typing import Any
+
+import httpx
+import yaml
+
+from .models import Node
+from .parse import b64decode_text, extract_uris, nodes_from_clash, parse_uri
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+)
+
+BAD_HOST_RE = re.compile(
+    r"(^localhost$|^127\.|^0\.0\.0\.0$|^10\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.|"
+    r"example\.com$|^$)",
+    re.IGNORECASE,
+)
+
+
+SS_CIPHERS = {
+    "aes-128-gcm", "aes-192-gcm", "aes-256-gcm",
+    "aes-128-cfb", "aes-192-cfb", "aes-256-cfb",
+    "aes-128-ctr", "aes-192-ctr", "aes-256-ctr",
+    "rc4-md5", "chacha20-ietf", "xchacha20",
+    "chacha20-ietf-poly1305", "xchacha20-ietf-poly1305",
+    "aes-128-gcm-siv", "aes-256-gcm-siv",
+    "2022-blake3-aes-128-gcm", "2022-blake3-aes-256-gcm",
+    "2022-blake3-chacha20-poly1305", "none",
+}
+
+
+def is_usable(node: Node) -> bool:
+    """过滤内网、占位域名、缺凭据等无法被客户端加载的节点。"""
+    if not node.server or not node.port or not (0 < node.port < 65536):
+        return False
+    if BAD_HOST_RE.search(node.server):
+        return False
+    try:
+        ip = ipaddress.ip_address(node.server)
+    except ValueError:
+        ip = None
+    if ip is not None and (ip.is_private or ip.is_loopback or ip.is_reserved or ip.is_multicast):
+        return False
+
+    if node.type in ("vmess", "vless") and not node.uuid:
+        return False
+    if node.type == "vless" and node.security == "reality" and not node.reality_opts.get("public-key"):
+        return False
+    if node.type == "tuic" and not (node.uuid and node.password):
+        return False
+    if node.type in ("trojan", "hysteria2") and not node.password:
+        return False
+    if node.type == "ss":
+        if not node.password or node.method.lower() not in SS_CIPHERS:
+            return False
+    return True
+
+
+B64_BLOB_RE = re.compile(r"[A-Za-z0-9+/=_-]{60,}")
+
+
+def _uris_from_b64_blobs(text: str) -> list[str]:
+    """Telegram 帖子常把整段订阅 base64 直接贴出来，正文里没有 ://。"""
+    uris: list[str] = []
+    for token in B64_BLOB_RE.findall(text):
+        decoded = b64decode_text(token)
+        if "://" in decoded:
+            uris.extend(extract_uris(decoded))
+    return uris
+
+
+def _nodes_from_text(text: str, source: str) -> list[Node]:
+    nodes: list[Node] = []
+    if "proxies:" in text and "\n" in text:
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError:
+            data = None
+        if isinstance(data, dict) and isinstance(data.get("proxies"), list):
+            return nodes_from_clash(data["proxies"], source)
+    for uri in extract_uris(text) + _uris_from_b64_blobs(text):
+        node = parse_uri(uri)
+        if node:
+            node.source = source
+            nodes.append(node)
+    return nodes
+
+
+def _strip_html(page: str) -> str:
+    page = re.sub(r"<br\s*/?>", "\n", page, flags=re.IGNORECASE)
+    text = re.sub(r"<[^>]+>", "\n", page)
+    return htmllib.unescape(text)
+
+
+async def _fetch(client: httpx.AsyncClient, url: str) -> str:
+    resp = await client.get(url, follow_redirects=True)
+    resp.raise_for_status()
+    body = resp.text
+    # 有的源直接返回整段 base64
+    if "://" not in body[:2000]:
+        decoded = b64decode_text(body[:8192])
+        if "://" in decoded:
+            return decoded
+    return body
+
+
+async def collect_subscriptions(
+    client: httpx.AsyncClient, urls: list[str], mirror: str = ""
+) -> list[Node]:
+    nodes: list[Node] = []
+
+    async def one(url: str) -> list[Node]:
+        text = ""
+        try:
+            text = await _fetch(client, url)
+        except Exception as exc:  # 单源失败不影响整体
+            # raw.githubusercontent.com 被墙时改走镜像
+            if mirror and "raw.githubusercontent.com" in url:
+                try:
+                    text = await _fetch(client, mirror.rstrip("/") + "/" + url)
+                    print(f"  {url} 直连失败，已通过镜像获取")
+                except Exception:
+                    print(f"  [跳过] {url} -> {type(exc).__name__}")
+                    return []
+            else:
+                print(f"  [跳过] {url} -> {type(exc).__name__}")
+                return []
+        if "<html" in text[:500].lower():
+            text = _strip_html(text)
+        found = _nodes_from_text(text, url)
+        print(f"  {url} -> {len(found)} 个节点")
+        return found
+
+    results = await asyncio.gather(*(one(url) for url in urls))
+    for items in results:
+        nodes.extend(items)
+    return nodes
+
+
+POST_ID_RE = re.compile(r'data-post="[^/"]+/(\d+)"')
+
+
+async def _fetch_tg_page(
+    client: httpx.AsyncClient, channel: str, before: int | None
+) -> tuple[str, list[int]]:
+    """取一页预览页 HTML，同时返回该页的消息 id 列表。"""
+    url = f"https://t.me/s/{channel}"
+    if before is not None:
+        url += f"?before={before}"
+    resp = await client.get(url, follow_redirects=True)
+    resp.raise_for_status()
+    return resp.text, [int(x) for x in POST_ID_RE.findall(resp.text)]
+
+
+async def collect_telegram(
+    client: httpx.AsyncClient, channels: list[str], pages: int = 1
+) -> list[Node]:
+    nodes: list[Node] = []
+    pages = max(1, pages)
+
+    async def one(channel: str) -> list[Node]:
+        name = channel.lstrip("@")
+        found: list[Node] = []
+        before: int | None = None
+        for page in range(pages):
+            try:
+                page_html, ids = await _fetch_tg_page(client, name, before)
+            except Exception as exc:
+                if page == 0:
+                    print(f"  [跳过] TG {channel} -> {type(exc).__name__}")
+                else:
+                    print(f"  TG {channel} 第 {page + 1} 页失败 -> {type(exc).__name__}")
+                break
+            if not ids:
+                break
+            found.extend(_nodes_from_text(_strip_html(page_html), f"tg:{channel}"))
+            oldest = min(ids)
+            # 翻不到更早的消息就停，避免重复请求同一页
+            if before is not None and oldest >= before:
+                break
+            before = oldest
+            if page + 1 < pages:
+                await asyncio.sleep(0.5)
+        print(f"  TG {channel} -> {len(found)} 个节点")
+        return found
+
+    results = await asyncio.gather(*(one(c) for c in channels))
+    for items in results:
+        nodes.extend(items)
+    return nodes
+
+
+async def collect_github_search(
+    client: httpx.AsyncClient, token: str, queries: list[str], max_items: int
+) -> list[Node]:
+    if not token:
+        print("  [跳过] GitHub 搜索：缺少 GITHUB_TOKEN")
+        return []
+
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    nodes: list[Node] = []
+
+    for query in queries:
+        try:
+            resp = await client.get(
+                "https://api.github.com/search/code",
+                params={"q": query, "per_page": max_items},
+                headers=headers,
+            )
+            if resp.status_code != 200:
+                print(f"  [跳过] 搜索 {query} -> HTTP {resp.status_code}")
+                continue
+            items: list[dict[str, Any]] = resp.json().get("items", [])
+        except Exception as exc:
+            print(f"  [跳过] 搜索 {query} -> {type(exc).__name__}")
+            continue
+
+        for item in items[:max_items]:
+            repo = item.get("repository", {}).get("full_name", "")
+            path = item.get("path", "")
+            if not repo or not path:
+                continue
+            try:
+                content = await client.get(
+                    f"https://api.github.com/repos/{repo}/contents/{path}",
+                    headers=headers,
+                )
+                if content.status_code != 200:
+                    continue
+                payload = content.json()
+                raw = payload.get("content", "")
+                text = b64decode_text(raw) or raw
+            except Exception:
+                continue
+            found = _nodes_from_text(text, f"github:{repo}")
+            nodes.extend(found)
+            print(f"  {repo}/{path} -> {len(found)} 个节点")
+            await asyncio.sleep(0.5)
+    return nodes
+
+
+async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
+    sources = cfg.get("sources") or {}
+    timeout = httpx.Timeout(20.0, connect=10.0)
+    async with httpx.AsyncClient(
+        timeout=timeout,
+        headers={"User-Agent": UA},
+        verify=False,
+        follow_redirects=True,
+    ) as client:
+        tasks = [
+            collect_subscriptions(
+                client, sources.get("subscriptions") or [], sources.get("mirror") or ""
+            ),
+            collect_telegram(
+                client,
+                sources.get("telegram") or [],
+                int(sources.get("telegram_pages", 1)),
+            ),
+        ]
+        gh = sources.get("github_search") or {}
+        if gh.get("enabled"):
+            tasks.append(
+                collect_github_search(
+                    client,
+                    token,
+                    gh.get("queries") or [],
+                    int(gh.get("max_items_per_query", 8)),
+                )
+            )
+        results = await asyncio.gather(*tasks)
+
+    nodes = [node for group in results for node in group]
+    return [node for node in nodes if is_usable(node)]

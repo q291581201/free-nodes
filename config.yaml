@@ -1,0 +1,52 @@
+# 采集源
+# mihomo 内核路径，留空则自动找 ./mihomo、./mihomo.exe 或 PATH 里的 mihomo
+# mihomo_bin: D:\Program Files\Clash Verge\verge-mihomo.exe
+
+sources:
+  # raw.githubusercontent.com 直连失败时自动改走此镜像，GitHub Actions 里用不到
+  mirror: https://gh-proxy.com/
+
+  subscriptions:
+    - https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
+    - https://raw.githubusercontent.com/freefq/free/master/v2
+    - https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+    - https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
+
+  # Telegram 频道（走 t.me/s/ 预览页，不需要登录）
+  telegram: []
+  # 例：- vpnhat
+  # 每个频道翻几页，一页约 20 条消息；翻页越多越慢
+  telegram_pages: 2
+
+  # GitHub 代码搜索，需要 GITHUB_TOKEN 环境变量
+  github_search:
+    enabled: true
+    queries:
+      - '"vmess://" extension:txt'
+      - '"trojan://" extension:yaml'
+    max_items_per_query: 8
+
+# 测活参数
+probe:
+  rounds: 3                 # 延迟测试轮数，用于算成功率与抖动
+  timeout_ms: 5000
+  max_delay_ms: 3000        # 超过这个延迟直接淘汰
+  min_success_rate: 0.6     # 多轮成功率下限
+  concurrency: 32           # 延迟并发
+  max_nodes: 800            # 单次最多测这么多节点，控制耗时（各源轮流取，不会被大源独占）
+  latency_url: http://cp.cloudflare.com/generate_204
+  github_url: https://github.com
+  speed_url: https://speed.cloudflare.com/__down?bytes=10000000
+  speed_seconds: 8          # 单个节点测速最长耗时
+  speed_max_bytes: 8000000
+  speed_top_n: 40           # 只对延迟最好的前 N 个节点测吞吐
+
+# 输出
+output:
+  clash_path: output/clash.yaml
+  summary_path: output/summary.json
+  reuse_previous: true      # 先读回上次订阅里的节点一起测活，避免旧的好节点被覆盖丢失
+  video_group_size: 20
+  web_group_size: 20
+  backup_group_size: 30
+  min_speed_mbps: 1.5       # 低于此吞吐的节点不进视频组
