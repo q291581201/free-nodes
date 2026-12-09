@@ -8,8 +8,10 @@ sources:
 
   subscriptions:
     # CDN 型节点池：服务器是域名 + TLS 端口，走 Cloudflare 边缘，国内可达性远高于裸 IP
-    # 实测：裸 IP 源 TCP 可达 0/70，CDN 源可达 243/1840
+    # 实测：裸 IP 源 TCP 可达 0/70，CDN 型 TCP 基本全通，但真内核测活只有 ~1%
     - https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+    - https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt
+    - https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix
     - https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity
     - https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
     - https://raw.githubusercontent.com/freefq/free/master/v2
@@ -27,6 +29,7 @@ sources:
     - v2rayfree
     - proxyfree
     - v2raynb
+    - v2ray_config
     - exclavevpn
   # 每个频道翻几页，一页约 20 条消息。实测 oneclickvpnkeys：2 页 204 条 → 4 页 385 条，
   # 可达性不变（93%），翻页比加频道划算得多
