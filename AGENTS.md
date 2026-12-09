@@ -31,7 +31,9 @@ python -m pipeline                 # 完整流程
 python -m pipeline --no-probe      # 只采集，全部进备用组，用于调采集源
 ```
 
-`config.yaml` 走 CDN 型源：4 个仓库 + `sources.cdn_only: true` 过滤（只留连接地址是域名且端口在 443/2053/2083/2087/2096/8443）。`is_cdn_node` 必须判断 `node.server`，用 `node.host`（WebSocket Host 头）会把裸 IP 节点误判成 CDN 型。实测：裸 IP 型本机 TCP 可达 0/70；CDN 型 1268 条、去重 697，TCP 基本全通，但真内核测活只有 5/400 通过（1.25%）——瓶颈是 Workers/Pages 后端已停服，不是入口 IP 被封，所以「优选 IP」改写救不了这批节点，只对已通过的节点做提速才有意义。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写；Actions 里直连可用，不会触发回退。`--no-probe` 不需要内核，可直接验证采集链路。
+`config.yaml` 用 6 个仓库源 + 9 个 TG 频道（`sources.telegram`，`telegram_pages: 2`）。`sources.cdn_only` 已关闭：实测非 CDN 型（裸 IP）本机 TCP 可达 25.7%、真内核通过 1.3%，与 CDN 型同档（1.25%），数量却多十倍，所以在采集阶段不丢弃，改由 `sources.tcp_prefilter`（并发 TCP 握手，默认 64 并发/3 秒超时）剔除连不上的节点，省测活配额。`is_cdn_node` 必须判断 `node.server`，用 `node.host`（WebSocket Host 头）会误判。免费节点真实可用率天花板约 1%：僵尸节点是入口通、Workers/Pages 后端已停服，所以「优选 IP」改写救不活，只对已通过节点做提速有意义。TG 频道靠节点备注反查（`remark` 里的 `t.me/xxx`、`@xxx`）获得，命中率 39/40；猜名字 2/51、页面互提及 2/9、Bing/Google 搜索均无效。大批量伊朗/俄语区频道（55 个）反而更低（0.13%），已回退。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写。`--no-probe` 不需要内核，可直接验证采集链路。
+
+`output.pool_path` 是累积式历史池（每轮可用节点并入，某轮失败只加一次 `fails`，连续 `pool_fail_limit`（默认 3）轮失败才淘汰），池中节点优先占测活配额且 `reuse_limit` 放宽到 `max_nodes/2`。池更新必须写在「测活后没有可用节点就退出」之前，否则全灭那轮不记账。
 
 ## 关键约定
 
