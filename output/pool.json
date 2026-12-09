@@ -1,0 +1,7985 @@
+{
+ "ss|38.128.66.32|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.128.66.32",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 76ms | 166.9M",
+   "source": "previous",
+   "latencies": [
+    96.0,
+    85.0,
+    42.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    127.0
+   ],
+   "speed_mbps": 249.54416416634922,
+   "name": "n0001"
+  }
+ },
+ "ss|38.64.138.135|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.64.138.135",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 65ms | 162.9M",
+   "source": "previous",
+   "latencies": [
+    483.0,
+    89.0,
+    61.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    139.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0002"
+  }
+ },
+ "ss|84.20.27.183|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "84.20.27.183",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 85ms | 154.1M",
+   "source": "previous",
+   "latencies": [
+    165.0,
+    131.0,
+    136.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    318.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0003"
+  }
+ },
+ "ss|169.197.140.247|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "169.197.140.247",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 71ms | 152.9M",
+   "source": "previous",
+   "latencies": [
+    115.0,
+    100.0,
+    102.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    236.0
+   ],
+   "speed_mbps": 110.69396694571604,
+   "name": "n0004"
+  }
+ },
+ "ss|66.163.125.120|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "66.163.125.120",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 66ms | 143.0M",
+   "source": "previous",
+   "latencies": [
+    144.0,
+    137.0,
+    124.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    248.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0005"
+  }
+ },
+ "vmess|162.251.62.35|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "162.251.62.35",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 97ms | 142.5M",
+   "source": "previous",
+   "latencies": [
+    171.0,
+    170.0,
+    154.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    312.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0006"
+  }
+ },
+ "ss|149.40.57.134|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "149.40.57.134",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 67ms | 141.2M",
+   "source": "previous",
+   "latencies": [
+    96.0,
+    121.0,
+    115.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    201.0
+   ],
+   "speed_mbps": 64.55738697065213,
+   "name": "n0007"
+  }
+ },
+ "ss|38.91.100.39|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.91.100.39",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 72ms | 138.5M",
+   "source": "previous",
+   "latencies": [
+    100.0,
+    112.0,
+    106.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    139.0
+   ],
+   "speed_mbps": 108.92682914923134,
+   "name": "n0008"
+  }
+ },
+ "ss|38.91.107.19|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.91.107.19",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 70ms | 133.7M",
+   "source": "previous",
+   "latencies": [
+    127.0,
+    102.0,
+    120.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    258.0
+   ],
+   "speed_mbps": 97.03204406099361,
+   "name": "n0009"
+  }
+ },
+ "ss|149.40.57.138|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "149.40.57.138",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 66ms | 133.7M",
+   "source": "previous",
+   "latencies": [
+    103.0,
+    99.0,
+    100.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    183.0
+   ],
+   "speed_mbps": 112.05910537393008,
+   "name": "n0010"
+  }
+ },
+ "ss|216.106.178.169|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "216.106.178.169",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 64ms | 133.4M",
+   "source": "previous",
+   "latencies": [
+    37.0,
+    49.0,
+    66.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    173.0
+   ],
+   "speed_mbps": 166.93588580396596,
+   "name": "n0011"
+  }
+ },
+ "ss|38.121.43.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.121.43.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 102ms | 131.8M",
+   "source": "previous",
+   "latencies": [
+    110.0,
+    108.0,
+    103.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    157.0
+   ],
+   "speed_mbps": 126.21411244638828,
+   "name": "n0012"
+  }
+ },
+ "ss|149.40.57.133|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "149.40.57.133",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 66ms | 131.6M",
+   "source": "previous",
+   "latencies": [
+    121.0,
+    128.0,
+    116.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    214.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0013"
+  }
+ },
+ "ss|38.22.17.129|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.22.17.129",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 106ms | 131.1M",
+   "source": "previous",
+   "latencies": [
+    105.0,
+    104.0,
+    119.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    194.0
+   ],
+   "speed_mbps": 125.036197040117,
+   "name": "n0014"
+  }
+ },
+ "ss|167.88.63.39|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "167.88.63.39",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 104ms | 130.6M",
+   "source": "previous",
+   "latencies": [
+    111.0,
+    99.0,
+    99.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    149.0
+   ],
+   "speed_mbps": 132.53114174146634,
+   "name": "n0015"
+  }
+ },
+ "ss|38.22.17.214|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.22.17.214",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 106ms | 129.9M",
+   "source": "previous",
+   "latencies": [
+    96.0,
+    99.0,
+    107.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    159.0
+   ],
+   "speed_mbps": 129.99874358423585,
+   "name": "n0016"
+  }
+ },
+ "ss|38.91.107.57|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.91.107.57",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 64ms | 129.1M",
+   "source": "previous",
+   "latencies": [
+    110.0,
+    105.0,
+    108.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    243.0
+   ],
+   "speed_mbps": 98.11934029898798,
+   "name": "n0017"
+  }
+ },
+ "ss|38.121.43.225|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.121.43.225",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 101ms | 128.3M",
+   "source": "previous",
+   "latencies": [
+    101.0,
+    106.0,
+    103.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    145.0
+   ],
+   "speed_mbps": 116.79994439745606,
+   "name": "n0018"
+  }
+ },
+ "ss|38.22.17.219|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.22.17.219",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 102ms | 127.4M",
+   "source": "previous",
+   "latencies": [
+    101.0,
+    120.0,
+    112.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    182.0
+   ],
+   "speed_mbps": 134.38785002950917,
+   "name": "n0019"
+  }
+ },
+ "ss|38.121.43.231|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.121.43.231",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 99ms | 127.0M",
+   "source": "previous",
+   "latencies": [
+    102.0,
+    123.0,
+    101.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    171.0
+   ],
+   "speed_mbps": 141.84181958920058,
+   "name": "n0020"
+  }
+ },
+ "ss|15.204.247.244|443|pKEW8JPByTVTLtM": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "15.204.247.244",
+   "port": 443,
+   "uuid": "",
+   "password": "pKEW8JPByTVTLtM",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 84ms | 47.4M",
+   "source": "previous",
+   "latencies": [
+    83.0,
+    77.0,
+    72.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    144.0
+   ],
+   "speed_mbps": 21.27899163736371,
+   "name": "n0021"
+  }
+ },
+ "ss|198.98.53.130|443|eDfN7SODQceIOmIAbtJJtK": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "198.98.53.130",
+   "port": 443,
+   "uuid": "",
+   "password": "eDfN7SODQceIOmIAbtJJtK",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 41ms | 2.7M",
+   "source": "previous",
+   "latencies": [
+    104.0,
+    71.0,
+    115.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    153.0
+   ],
+   "speed_mbps": 0.6521539344080376,
+   "name": "n0022"
+  }
+ },
+ "vmess|142.202.48.87|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "142.202.48.87",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 96ms | 103.2M",
+   "source": "previous",
+   "latencies": [
+    1183.0,
+    134.0,
+    169.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    181.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0023"
+  }
+ },
+ "vless|45.144.112.55|443|d65cc14c-f53f-4fe2-b262-97856601319c": {
+  "fails": 1,
+  "node": {
+   "type": "vless",
+   "server": "45.144.112.55",
+   "port": 443,
+   "uuid": "d65cc14c-f53f-4fe2-b262-97856601319c",
+   "password": "",
+   "method": "",
+   "sni": "yahoo.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "chrome",
+   "reality_opts": {
+    "public-key": "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg",
+    "short-id": "c39cc7310a"
+   },
+   "alpn": "",
+   "remark": "🇩🇪 DE VLESS | 455ms",
+   "source": "previous",
+   "latencies": [],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0024"
+  }
+ },
+ "ss|149.40.57.135|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "149.40.57.135",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 59ms",
+   "source": "previous",
+   "latencies": [
+    163.0,
+    127.0,
+    151.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    230.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0025"
+  }
+ },
+ "vless|66.163.113.9|443|03fcc618-b93d-6796-6aed-8a38c975d581": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "66.163.113.9",
+   "port": 443,
+   "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+   "password": "",
+   "method": "",
+   "sni": "kuruish.org",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 VLESS | 94ms | 75.4M",
+   "source": "previous",
+   "latencies": [
+    151.0,
+    112.0,
+    155.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    225.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0026"
+  }
+ },
+ "ss|167.88.63.99|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "167.88.63.99",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 107ms",
+   "source": "previous",
+   "latencies": [
+    101.0,
+    102.0,
+    106.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    162.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0027"
+  }
+ },
+ "ss|172.111.36.123|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "172.111.36.123",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 108ms",
+   "source": "previous",
+   "latencies": [
+    149.0,
+    104.0,
+    117.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    143.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0028"
+  }
+ },
+ "ss|38.22.17.139|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.22.17.139",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 103ms | 120.6M",
+   "source": "previous",
+   "latencies": [
+    98.0,
+    100.0,
+    111.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    151.0
+   ],
+   "speed_mbps": 134.87559992810313,
+   "name": "n0029"
+  }
+ },
+ "vmess|172.111.36.137|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "172.111.36.137",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 142ms",
+   "source": "previous",
+   "latencies": [
+    140.0,
+    133.0,
+    128.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    187.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0030"
+  }
+ },
+ "ss|162.251.62.31|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "162.251.62.31",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 74ms",
+   "source": "previous",
+   "latencies": [
+    123.0,
+    108.0,
+    119.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    257.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0031"
+  }
+ },
+ "vmess|172.111.36.147|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "172.111.36.147",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 137ms",
+   "source": "previous",
+   "latencies": [
+    143.0,
+    134.0,
+    142.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    195.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0032"
+  }
+ },
+ "hysteria2|50.7.38.243|443|d4ca9415f0eac7897472e1e5b86d2e96": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "50.7.38.243",
+   "port": 443,
+   "uuid": "",
+   "password": "d4ca9415f0eac7897472e1e5b86d2e96",
+   "method": "",
+   "sni": "promo.betust.net",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 HYSTERIA2 | 159ms",
+   "source": "previous",
+   "latencies": [
+    350.0,
+    124.0,
+    120.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    249.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0033"
+  }
+ },
+ "vmess|172.111.36.126|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "172.111.36.126",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 154ms",
+   "source": "previous",
+   "latencies": [
+    159.0,
+    149.0,
+    154.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    209.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0034"
+  }
+ },
+ "ss|173.244.56.6|443|shadowsocks": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "173.244.56.6",
+   "port": 443,
+   "uuid": "",
+   "password": "shadowsocks",
+   "method": "aes-128-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 149ms",
+   "source": "previous",
+   "latencies": [
+    136.0,
+    121.0,
+    144.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    174.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0035"
+  }
+ },
+ "hysteria2|128.254.186.38|13337|900c8c92-1979-4c7c-8f2f-63e87d53d8fe": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "128.254.186.38",
+   "port": 13337,
+   "uuid": "",
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "method": "",
+   "sni": "mother-earth.fyi",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇳 IN HYSTERIA2 | 204ms",
+   "source": "previous",
+   "latencies": [
+    422.0,
+    165.0,
+    178.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    424.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0036"
+  }
+ },
+ "vmess|162.251.60.97|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "162.251.60.97",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 114ms",
+   "source": "previous",
+   "latencies": [
+    105.0,
+    172.0,
+    123.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    211.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0037"
+  }
+ },
+ "ss|173.244.56.9|443|shadowsocks": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "173.244.56.9",
+   "port": 443,
+   "uuid": "",
+   "password": "shadowsocks",
+   "method": "aes-128-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 149ms",
+   "source": "previous",
+   "latencies": [
+    135.0,
+    139.0,
+    120.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    175.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0038"
+  }
+ },
+ "hysteria2|128.254.186.163|13337|900c8c92-1979-4c7c-8f2f-63e87d53d8fe": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "128.254.186.163",
+   "port": 13337,
+   "uuid": "",
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "method": "",
+   "sni": "mother-earth.fyi",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇳 IN HYSTERIA2 | 200ms",
+   "source": "previous",
+   "latencies": [
+    428.0,
+    168.0,
+    167.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    270.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0039"
+  }
+ },
+ "hysteria2|uk-tube-01.stre4m.net|13337|900c8c92-1979-4c7c-8f2f-63e87d53d8fe": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "uk-tube-01.stre4m.net",
+   "port": 13337,
+   "uuid": "",
+   "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+   "method": "",
+   "sni": "mother-earth.fyi",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪 DE HYSTERIA2 | 213ms",
+   "source": "previous",
+   "latencies": [
+    487.0,
+    166.0,
+    186.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    267.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0040"
+  }
+ },
+ "trojan|216.152.155.23|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.155.23",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "courses.nextjobopportunityandclaimyouridealrole.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 68ms",
+   "source": "previous",
+   "latencies": [
+    36.0,
+    72.0,
+    66.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0041"
+  }
+ },
+ "ss|67.220.73.247|443|DGjtV63aPW3E": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "67.220.73.247",
+   "port": 443,
+   "uuid": "",
+   "password": "DGjtV63aPW3E",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇳 IN SS | 75ms | 41.0M",
+   "source": "previous",
+   "latencies": [
+    54.0,
+    72.0,
+    67.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    226.0
+   ],
+   "speed_mbps": 157.56492251757305,
+   "name": "n0042"
+  }
+ },
+ "trojan|216.152.147.85|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.147.85",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "cdn.connectingpeoplewithgreatjobs.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪 DE TROJAN | 75ms",
+   "source": "previous",
+   "latencies": [
+    110.0,
+    111.0,
+    83.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0043"
+  }
+ },
+ "ss|38.91.107.188|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.91.107.188",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 76ms",
+   "source": "previous",
+   "latencies": [
+    129.0,
+    104.0,
+    123.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    261.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0044"
+  }
+ },
+ "trojan|170.101.101.53|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "170.101.101.53",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "www.explorecreativejobsandenhanceyourcareerportfolio.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 77ms",
+   "source": "previous",
+   "latencies": [
+    56.0,
+    93.0,
+    54.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0045"
+  }
+ },
+ "trojan|169.197.140.218|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "169.197.140.218",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "learn.discoverfreshgraduatejobsstartyourprofessionaljourney.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 80ms",
+   "source": "previous",
+   "latencies": [
+    128.0,
+    142.0,
+    141.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0046"
+  }
+ },
+ "ss|108.181.88.2|443|6yzcGxLalx0T": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "108.181.88.2",
+   "port": 443,
+   "uuid": "",
+   "password": "6yzcGxLalx0T",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 81ms | 119.5M",
+   "source": "previous",
+   "latencies": [
+    44.0,
+    41.0,
+    57.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    171.0
+   ],
+   "speed_mbps": 216.13214656258597,
+   "name": "n0047"
+  }
+ },
+ "trojan|216.152.155.158|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.155.158",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "resources.nextjobopportunityandclaimyouridealrole.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇳 IN TROJAN | 81ms",
+   "source": "previous",
+   "latencies": [
+    36.0,
+    76.0,
+    39.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0048"
+  }
+ },
+ "trojan|216.152.147.74|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.147.74",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "api.connectingpeoplewithgreatjobs.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 82ms",
+   "source": "previous",
+   "latencies": [
+    76.0,
+    76.0,
+    77.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0049"
+  }
+ },
+ "trojan|169.197.140.245|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "169.197.140.245",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "www.discoverfreshgraduatejobsstartyourprofessionaljourney.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 83ms",
+   "source": "previous",
+   "latencies": [
+    137.0,
+    127.0,
+    127.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0050"
+  }
+ },
+ "trojan|169.197.140.214|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "169.197.140.214",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪 DE TROJAN | 86ms",
+   "source": "previous",
+   "latencies": [
+    128.0,
+    133.0,
+    133.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0051"
+  }
+ },
+ "trojan|216.152.156.159|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.156.159",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "resources.healthcarejobshubenhancemedicalprofessionalskillstoday.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇳 IN TROJAN | 98ms",
+   "source": "previous",
+   "latencies": [
+    97.0,
+    97.0,
+    99.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0052"
+  }
+ },
+ "trojan|216.152.156.81|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.156.81",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "www.healthcarejobshubenhancemedicalprofessionalskillstoday.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 99ms",
+   "source": "previous",
+   "latencies": [
+    95.0,
+    98.0,
+    87.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0053"
+  }
+ },
+ "vmess|162.251.61.46|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "162.251.61.46",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 108ms",
+   "source": "previous",
+   "latencies": [
+    90.0,
+    88.0,
+    96.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    194.0
+   ],
+   "speed_mbps": 111.45134480838067,
+   "name": "n0054"
+  }
+ },
+ "vmess|162.251.62.42|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "162.251.62.42",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 109ms",
+   "source": "previous",
+   "latencies": [
+    325.0,
+    151.0,
+    153.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    281.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0055"
+  }
+ },
+ "vmess|216.106.182.225|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "216.106.182.225",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 110ms",
+   "source": "previous",
+   "latencies": [
+    174.0,
+    162.0,
+    142.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    301.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0056"
+  }
+ },
+ "vmess|162.251.62.44|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "162.251.62.44",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 116ms",
+   "source": "previous",
+   "latencies": [
+    180.0,
+    171.0,
+    187.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    303.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0057"
+  }
+ },
+ "ss|23.150.152.38|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "23.150.152.38",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 130ms",
+   "source": "previous",
+   "latencies": [
+    108.0,
+    96.0,
+    106.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    185.0
+   ],
+   "speed_mbps": 90.51514690991111,
+   "name": "n0058"
+  }
+ },
+ "vmess|167.88.63.47|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "167.88.63.47",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 139ms",
+   "source": "previous",
+   "latencies": [
+    192.0,
+    134.0,
+    136.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    184.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0059"
+  }
+ },
+ "ss|38.143.66.146|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "38.143.66.146",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US SS | 143ms",
+   "source": "previous",
+   "latencies": [
+    111.0,
+    118.0,
+    118.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    181.0
+   ],
+   "speed_mbps": 107.71056655557871,
+   "name": "n0060"
+  }
+ },
+ "trojan|216.152.155.176|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "216.152.155.176",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "blog.nextjobopportunityandclaimyouridealrole.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 151ms",
+   "source": "previous",
+   "latencies": [
+    35.0,
+    72.0,
+    71.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0061"
+  }
+ },
+ "vmess|172.111.36.253|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "172.111.36.253",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "auto",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 US VMESS | 152ms",
+   "source": "previous",
+   "latencies": [
+    154.0,
+    157.0,
+    173.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    203.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0062"
+  }
+ },
+ "trojan|66.163.112.13|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "66.163.112.13",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "blog.unlockyourfuturefindyourperfectcareer.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 156ms",
+   "source": "previous",
+   "latencies": [
+    120.0,
+    120.0,
+    120.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0063"
+  }
+ },
+ "trojan|66.163.112.142|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "66.163.112.142",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "cdn.unlockyourfuturefindyourperfectcareer.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 157ms",
+   "source": "previous",
+   "latencies": [
+    150.0,
+    147.0,
+    143.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0064"
+  }
+ },
+ "hysteria2|45.139.196.60|443|409d337a-0b96-44a4-a034-ff0febbbd2a5": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "45.139.196.60",
+   "port": 443,
+   "uuid": "",
+   "password": "409d337a-0b96-44a4-a034-ff0febbbd2a5",
+   "method": "",
+   "sni": "cache.oneokser.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 HYSTERIA2 | 157ms",
+   "source": "previous",
+   "latencies": [
+    387.0,
+    129.0,
+    130.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    274.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0065"
+  }
+ },
+ "trojan|66.163.112.121|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "66.163.112.121",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "www.unlockyourfuturefindyourperfectcareer.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 TROJAN | 157ms #2",
+   "source": "previous",
+   "latencies": [
+    125.0,
+    124.0,
+    126.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0066"
+  }
+ },
+ "ss|40.112.65.152|443|xkGgYccTJ8ngwNAg": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "40.112.65.152",
+   "port": 443,
+   "uuid": "",
+   "password": "xkGgYccTJ8ngwNAg",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 SS | 162ms",
+   "source": "previous",
+   "latencies": [
+    221.0,
+    214.0,
+    217.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    324.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0067"
+  }
+ },
+ "hysteria2|45.139.196.53|443|409d337a-0b96-44a4-a034-ff0febbbd2a5": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "45.139.196.53",
+   "port": 443,
+   "uuid": "",
+   "password": "409d337a-0b96-44a4-a034-ff0febbbd2a5",
+   "method": "",
+   "sni": "us.oneokser.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 HYSTERIA2 | 163ms",
+   "source": "previous",
+   "latencies": [
+    386.0,
+    126.0,
+    144.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    266.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0068"
+  }
+ },
+ "hysteria2|45.139.196.56|443|409d337a-0b96-44a4-a034-ff0febbbd2a5": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "45.139.196.56",
+   "port": 443,
+   "uuid": "",
+   "password": "409d337a-0b96-44a4-a034-ff0febbbd2a5",
+   "method": "",
+   "sni": "edge1.oneokser.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 HYSTERIA2 | 166ms",
+   "source": "previous",
+   "latencies": [
+    377.0,
+    128.0,
+    120.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    263.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0069"
+  }
+ },
+ "hysteria2|45.139.196.59|443|409d337a-0b96-44a4-a034-ff0febbbd2a5": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "45.139.196.59",
+   "port": 443,
+   "uuid": "",
+   "password": "409d337a-0b96-44a4-a034-ff0febbbd2a5",
+   "method": "",
+   "sni": "proxy.oneokser.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌐 HYSTERIA2 | 166ms #2",
+   "source": "previous",
+   "latencies": [
+    389.0,
+    132.0,
+    146.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    278.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0070"
+  }
+ },
+ "ss|185.230.230.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "185.230.230.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-185.230.230.18-0120",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    84.0,
+    63.0,
+    67.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    121.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0073"
+  }
+ },
+ "ss|45.86.51.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "45.86.51.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-45.86.51.18-0118",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    86.0,
+    71.0,
+    82.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    119.0
+   ],
+   "speed_mbps": 134.18645284269755,
+   "name": "n0098"
+  }
+ },
+ "ss|79.110.53.169|8080|14fFPrbezE3HDZzsMOr6": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "79.110.53.169",
+   "port": 8080,
+   "uuid": "",
+   "password": "14fFPrbezE3HDZzsMOr6",
+   "method": "rc4-md5",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-79.110.53.169-0309",
+   "source": "tg:v2ray_config",
+   "latencies": [
+    82.0,
+    88.0,
+    85.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    243.0
+   ],
+   "speed_mbps": 64.32193889552204,
+   "name": "n0282"
+  }
+ },
+ "vmess|67.220.95.3|18000|f8c8dc3d-0d37-46b0-8b34-a7232882fcfe": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "67.220.95.3",
+   "port": 18000,
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "/",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray ",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    111.0,
+    85.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0172"
+  }
+ },
+ "ss|95.215.201.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "95.215.201.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-95.215.201.18-0172",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    99.0,
+    98.0,
+    98.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    283.0
+   ],
+   "speed_mbps": 98.946272775708,
+   "name": "n0081"
+  }
+ },
+ "ss|193.151.160.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "193.151.160.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-193.151.160.18-0132",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    101.0,
+    100.0,
+    94.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    240.0
+   ],
+   "speed_mbps": 87.52923461218444,
+   "name": "n0122"
+  }
+ },
+ "ss|193.151.160.9|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "193.151.160.9",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-193.151.160.9-0122",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    100.0,
+    107.0,
+    90.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    216.0
+   ],
+   "speed_mbps": 94.58566103743246,
+   "name": "n0090"
+  }
+ },
+ "ss|193.151.163.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "193.151.163.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-193.151.163.18-0119",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    109.0,
+    111.0,
+    116.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    113.0
+   ],
+   "speed_mbps": 141.4169909058741,
+   "name": "n0113"
+  }
+ },
+ "ss|169.197.142.68|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "169.197.142.68",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-169.197.142.68-0142",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    122.0,
+    123.0,
+    130.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    221.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0260"
+  }
+ },
+ "vless|38.145.220.193|443|07a4351f-f5c8-4739-b70a-f76c08c9c9a0": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "38.145.220.193",
+   "port": 443,
+   "uuid": "07a4351f-f5c8-4739-b70a-f76c08c9c9a0",
+   "password": "",
+   "method": "",
+   "sni": "www.cloudflare.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY",
+    "short-id": "446efed1ff571486"
+   },
+   "alpn": "",
+   "remark": "YFZ 590 @Outline_Vpn",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    132.0,
+    131.0,
+    133.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    202.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0171"
+  }
+ },
+ "vmess|38.91.107.49|18000|f8c8dc3d-0d37-46b0-8b34-a7232882fcfe": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "38.91.107.49",
+   "port": 18000,
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "password": "",
+   "method": "",
+   "sni": "38.91.107.49",
+   "net": "tcp",
+   "path": "",
+   "host": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@flyv2ray",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    156.0,
+    122.0,
+    138.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    276.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0145"
+  }
+ },
+ "vmess|84.17.41.2|18000|f8c8dc3d-0d37-46b0-8b34-a7232882fcfe": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "84.17.41.2",
+   "port": 18000,
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray ",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    156.0,
+    179.0,
+    167.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    409.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0165"
+  }
+ },
+ "vless|15.204.97.216|23576|48ff2b70-e180-582f-8866-d9a2edeed5f5": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "15.204.97.216",
+   "port": 23576,
+   "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
+   "password": "",
+   "method": "",
+   "sni": "fuck.rkn",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+    "short-id": "01"
+   },
+   "alpn": "",
+   "remark": "🪔69@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    189.0,
+    171.0,
+    178.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    268.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0198"
+  }
+ },
+ "ss|137.184.89.151|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "137.184.89.151",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸US-137.184.89.151-0125",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    152.0,
+    385.0,
+    140.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1271.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0105"
+  }
+ },
+ "ss|185.176.204.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "185.176.204.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌟 @MTproxy22_v2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    235.0,
+    231.0,
+    229.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    365.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0128"
+  }
+ },
+ "ss|151.241.19.29|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "151.241.19.29",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇦🇪AE-151.241.19.29-0165",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    234.0,
+    237.0,
+    245.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    381.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0150"
+  }
+ },
+ "ss|108.181.124.226|443|6daLqV3AjUb3": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "108.181.124.226",
+   "port": 443,
+   "uuid": "",
+   "password": "6daLqV3AjUb3",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇳🇱NL-108.181.124.226-5143",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    239.0,
+    243.0,
+    243.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    496.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0146"
+  }
+ },
+ "ss|151.241.19.36|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "151.241.19.36",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇦🇪AE-151.241.19.36-0150",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    240.0,
+    244.0,
+    241.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    364.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0167"
+  }
+ },
+ "hysteria2|146.103.102.187|443|9acefc01-f649-42f8-a09e-9d62414f140b": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "146.103.102.187",
+   "port": 443,
+   "uuid": "",
+   "password": "9acefc01-f649-42f8-a09e-9d62414f140b",
+   "method": "",
+   "sni": "docs.blog-forme.ru",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🕹️31@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    426.0,
+    153.0,
+    156.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    295.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0441"
+  }
+ },
+ "ss|109.201.152.181|443|shadowsocks": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "109.201.152.181",
+   "port": 443,
+   "uuid": "",
+   "password": "shadowsocks",
+   "method": "aes-128-cfb",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇳🇱NL-109.201.152.181-0210",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    236.0,
+    239.0,
+    263.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    390.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0188"
+  }
+ },
+ "hysteria2|31.58.118.183|443|cf4bb54a-7b88-4edf-962b-8068c7ecfffa": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "31.58.118.183",
+   "port": 443,
+   "uuid": "",
+   "password": "cf4bb54a-7b88-4edf-962b-8068c7ecfffa",
+   "method": "",
+   "sni": "dc1.evilnet.lat",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🚹11@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    416.0,
+    157.0,
+    172.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    293.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0390"
+  }
+ },
+ "ss|82.38.31.212|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.212",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.212-0183",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    240.0,
+    254.0,
+    253.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    389.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0196"
+  }
+ },
+ "ss|82.38.31.213|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.213",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.213-0153",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    251.0,
+    247.0,
+    251.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    383.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0182"
+  }
+ },
+ "ss|82.38.31.214|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.214",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.214-0151",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    267.0,
+    238.0,
+    247.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    399.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0212"
+  }
+ },
+ "ss|82.38.31.46|8080|oZIoA69Q8yhcQV8ka3Pa3A": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.46",
+   "port": 8080,
+   "uuid": "",
+   "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇳🇱@FreakConfig",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    247.0,
+    250.0,
+    259.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    379.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0270"
+  }
+ },
+ "ss|8.209.80.18|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.80.18",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@ICV2RAY",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    253.0,
+    247.0,
+    258.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    388.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0744"
+  }
+ },
+ "ss|15.204.233.41|8882|kDWvXYZoTBcGkC4": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "15.204.233.41",
+   "port": 8882,
+   "uuid": "",
+   "password": "kDWvXYZoTBcGkC4",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@v2raybaaz ¹",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    197.0,
+    476.0,
+    87.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1425.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0258"
+  }
+ },
+ "ss|47.245.160.112|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.245.160.112",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@proxy_online_net",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    262.0,
+    253.0,
+    254.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    392.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0609"
+  }
+ },
+ "ss|8.209.118.36|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.118.36",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪| ⚡Telegram =@vpnbaz",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    247.0,
+    256.0,
+    269.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    929.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0393"
+  }
+ },
+ "ss|82.38.31.187|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.187",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "v2ray_dalghak",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    271.0,
+    244.0,
+    261.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    433.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0318"
+  }
+ },
+ "ss|193.29.139.198|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "193.29.139.198",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇳🇱NL-193.29.139.198-0179",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    254.0,
+    272.0,
+    254.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    403.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0206"
+  }
+ },
+ "ss|8.211.33.153|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.33.153",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@hex_proxy",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    258.0,
+    263.0,
+    259.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    360.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0758"
+  }
+ },
+ "ss|15.188.83.244|443|+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "15.188.83.244",
+   "port": 443,
+   "uuid": "",
+   "password": "+Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@proxy_online_net",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    265.0,
+    249.0,
+    267.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    385.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0528"
+  }
+ },
+ "ss|47.245.180.177|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.245.180.177",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    263.0,
+    263.0,
+    258.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    381.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0622"
+  }
+ },
+ "ss|8.220.81.25|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.220.81.25",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "𝐂𝐡𝐚𝐧𝐧𝐞𝐥:",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    260.0,
+    262.0,
+    264.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    393.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0515"
+  }
+ },
+ "ss|47.91.74.232|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.74.232",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Shh_Proxy-New⁶",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    258.0,
+    269.0,
+    260.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    419.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0685"
+  }
+ },
+ "ss|47.91.77.165|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.77.165",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@OutlineReleasedKey",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    260.0,
+    261.0,
+    267.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    405.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0579"
+  }
+ },
+ "ss|8.211.48.219|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.48.219",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@hex_proxy",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    257.0,
+    256.0,
+    276.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    402.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0768"
+  }
+ },
+ "ss|82.38.31.193|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.193",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.193-0188",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    259.0,
+    260.0,
+    271.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    400.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0202"
+  }
+ },
+ "ss|82.38.31.194|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.194",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.194-0166",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    264.0,
+    261.0,
+    265.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    395.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0217"
+  }
+ },
+ "ss|82.38.31.186|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.186",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "[",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    258.0,
+    275.0,
+    263.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    419.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0190"
+  }
+ },
+ "ss|202.50.253.36|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.36",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇹IT-202.50.253.36-0149",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    287.0,
+    259.0,
+    254.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    450.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0268"
+  }
+ },
+ "ss|82.38.31.192|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.192",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.192-0167",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    272.0,
+    276.0,
+    253.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    382.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0235"
+  }
+ },
+ "ss|47.91.73.73|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.73.73",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    274.0,
+    267.0,
+    265.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    394.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0133"
+  }
+ },
+ "ss|82.38.31.203|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.203",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@v2raybaaz ³",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    261.0,
+    270.0,
+    278.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2220.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0216"
+  }
+ },
+ "ss|82.38.31.202|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.202",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.202-0141",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    277.0,
+    268.0,
+    269.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    393.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0246"
+  }
+ },
+ "ss|8.209.100.119|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.100.119",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@VPsave",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    274.0,
+    278.0,
+    267.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    392.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0581"
+  }
+ },
+ "ss|47.91.75.127|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.75.127",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "13791@proxy_online_net",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    274.0,
+    271.0,
+    281.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    422.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0687"
+  }
+ },
+ "ss|202.50.253.90|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.90",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "未知 SS-07 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    275.0,
+    279.0,
+    273.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    466.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0119"
+  }
+ },
+ "ss|202.50.253.99|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.99",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇹IT-202.50.253.99-0159",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    278.0,
+    282.0,
+    271.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    477.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0253"
+  }
+ },
+ "ss|202.50.253.45|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.45",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "未知 SS-06 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    271.0,
+    271.0,
+    295.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    468.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0114"
+  }
+ },
+ "ss|202.50.253.72|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.72",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇹IT-202.50.253.72-0154",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    284.0,
+    283.0,
+    270.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    475.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0243"
+  }
+ },
+ "ss|8.211.8.225|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.8.225",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@ghand_sheken",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    301.0,
+    270.0,
+    269.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    396.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0788"
+  }
+ },
+ "ss|202.50.253.27|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.27",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "未知 SS-05 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    288.0,
+    288.0,
+    267.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    502.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0106"
+  }
+ },
+ "ss|156.67.120.205|51628|29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "156.67.120.205",
+   "port": 51628,
+   "uuid": "",
+   "password": "29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🌟 @MTproxy22_v2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    272.0,
+    284.0,
+    288.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0240"
+  }
+ },
+ "ss|202.50.253.18|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.18",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "未知 SS-04 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    292.0,
+    288.0,
+    278.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    459.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0099"
+  }
+ },
+ "ss|47.245.167.223|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.245.167.223",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "Tel-@ProxyMtAlpha🏞️",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    288.0,
+    293.0,
+    278.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    401.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0611"
+  }
+ },
+ "ss|202.50.253.81|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.81",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "未知 SS-01 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    295.0,
+    290.0,
+    284.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    463.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0074"
+  }
+ },
+ "ss|202.50.253.63|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.63",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇹IT-202.50.253.63-0161",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    291.0,
+    287.0,
+    291.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    489.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0249"
+  }
+ },
+ "ss|202.50.253.54|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "202.50.253.54",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇮🇹IT-202.50.253.54-0180",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    285.0,
+    302.0,
+    310.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    490.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0238"
+  }
+ },
+ "ss|47.254.149.216|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.149.216",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    263.0,
+    336.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0572"
+  }
+ },
+ "ss|47.254.169.3|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.169.3",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "vpnbaz",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    412.0,
+    264.0,
+    254.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0336"
+  }
+ },
+ "ss|8.211.53.194|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.53.194",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "0359 | 🇩🇪 NetFreedom0",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    264.0,
+    344.0,
+    346.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    429.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0144"
+  }
+ },
+ "ss|8.211.14.247|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.14.247",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "0826 | 🇩🇪 NetFreedm0",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    294.0,
+    350.0,
+    311.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    515.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0156"
+  }
+ },
+ "ss|47.91.78.232|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.78.232",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    300.0,
+    357.0,
+    304.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0698"
+  }
+ },
+ "ss|108.181.121.170|443|qItG8SueYQcP": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "108.181.121.170",
+   "port": 443,
+   "uuid": "",
+   "password": "qItG8SueYQcP",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@VIPV2rayNGNP5",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    324.0,
+    328.0,
+    324.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    807.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0266"
+  }
+ },
+ "ss|8.211.50.195|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.50.195",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2raySaman",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    261.0,
+    318.0,
+    460.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    423.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0770"
+  }
+ },
+ "ss|47.254.149.88|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.149.88",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    456.0,
+    277.0,
+    310.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0574"
+  }
+ },
+ "ss|47.245.174.186|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.245.174.186",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@ICV2RAY",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    374.0,
+    348.0,
+    363.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    639.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0618"
+  }
+ },
+ "ss|8.209.65.214|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.65.214",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2rayNGVPN",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    389.0,
+    445.0,
+    260.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    435.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0584"
+  }
+ },
+ "vmess|46.105.222.157|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "46.105.222.157",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2ray_Alpha🥌 10",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    359.0,
+    383.0,
+    359.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    499.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0191"
+  }
+ },
+ "vless|196.240.125.26|8443|3b6238aa-cd74-4798-8166-c57795a80c12": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "196.240.125.26",
+   "port": 8443,
+   "uuid": "3b6238aa-cd74-4798-8166-c57795a80c12",
+   "password": "",
+   "method": "",
+   "sni": "api-v1-6b186820.sirius.com.de",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "ios",
+   "reality_opts": {},
+   "alpn": "h2",
+   "remark": "📟31@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    400.0,
+    381.0,
+    340.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    472.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0303"
+  }
+ },
+ "vless|51.158.206.34|23576|48ff2b70-e180-582f-8866-d9a2edeed5f5": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "51.158.206.34",
+   "port": 23576,
+   "uuid": "48ff2b70-e180-582f-8866-d9a2edeed5f5",
+   "password": "",
+   "method": "",
+   "sni": "fuck.rkn",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s",
+    "short-id": "01"
+   },
+   "alpn": "",
+   "remark": "📟35@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    367.0,
+    368.0,
+    390.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    546.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0311"
+  }
+ },
+ "vmess|38.110.1.246|18000|f8c8dc3d-0d37-46b0-8b34-a7232882fcfe": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "38.110.1.246",
+   "port": 18000,
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2ray_Alpha🧣 7",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    831.0,
+    147.0,
+    152.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    238.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0097"
+  }
+ },
+ "ss|79.127.184.75|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "79.127.184.75",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇨🇭 Zurich, ZH, Switzerland",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    387.0,
+    369.0,
+    377.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    610.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0078"
+  }
+ },
+ "vless|216.106.187.170|443|03fcc618-b93d-6796-6aed-8a38c975d581": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "216.106.187.170",
+   "port": 443,
+   "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+   "password": "",
+   "method": "",
+   "sni": "kuruish.org",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "chrome",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🚦8@oneclickvpnkeys",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    383.0,
+    375.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0348"
+  }
+ },
+ "ss|47.254.128.109|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.128.109",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    274.0,
+    427.0,
+    444.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0567"
+  }
+ },
+ "vless|nl.alpheratzz.org|8443|adef9c8a-7d40-45c6-86a5-83aa26990e25": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "nl.alpheratzz.org",
+   "port": 8443,
+   "uuid": "adef9c8a-7d40-45c6-86a5-83aa26990e25",
+   "password": "",
+   "method": "",
+   "sni": "api-v2-6b128932.vmagnum.win",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🪔11@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    386.0,
+    380.0,
+    384.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    556.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0531"
+  }
+ },
+ "ss|82.38.31.205|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.205",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.205-0176",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    266.0,
+    328.0,
+    558.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1653.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0178"
+  }
+ },
+ "vless|n-eu-kdcs.cedarloopsync.com|8443|88896e1e-f57f-4756-8b8c-03c957c52638": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "n-eu-kdcs.cedarloopsync.com",
+   "port": 8443,
+   "uuid": "88896e1e-f57f-4756-8b8c-03c957c52638",
+   "password": "",
+   "method": "",
+   "sni": "n-eu-kdcs.cedarloopsync.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "-pP_Mp8kCBEGi61JzGMBpoibEHT8DM2OdYfduztguRc",
+    "short-id": "05f38d9594e5b99b"
+   },
+   "alpn": "",
+   "remark": "🪔63@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    392.0,
+    389.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    540.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0168"
+  }
+ },
+ "vless|ov-germany1.09vpn.com|80|7d90f043-ed7f-40c9-ac2f-352987904958": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "ov-germany1.09vpn.com",
+   "port": 80,
+   "uuid": "7d90f043-ed7f-40c9-ac2f-352987904958",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "ws",
+   "path": "/vless/",
+   "host": "",
+   "security": "none",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🪔14@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    401.0,
+    389.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0536"
+  }
+ },
+ "vless|177.1.187.187|443|5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "177.1.187.187",
+   "port": 443,
+   "uuid": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
+   "password": "",
+   "method": "",
+   "sni": "mcde.67resserv67.info",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "4hvjCaGIMlFeWxMYoAWTNHQOaZkGvGQREOjB3Unn7iE",
+    "short-id": "29455a3a790acbd0"
+   },
+   "alpn": "",
+   "remark": "📟3@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    400.0,
+    398.0,
+    392.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    514.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0278"
+  }
+ },
+ "vless|n-eu-kdcs.cedarloopsync.com|3444|ec55cce3-9349-42a5-a90e-75755f636a4a": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "n-eu-kdcs.cedarloopsync.com",
+   "port": 3444,
+   "uuid": "ec55cce3-9349-42a5-a90e-75755f636a4a",
+   "password": "",
+   "method": "",
+   "sni": "cdn.jsdelivr.net",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "-pP_Mp8kCBEGi61JzGMBpoibEHT8DM2OdYfduztguRc",
+    "short-id": "ee51be1a0a1a8ca7"
+   },
+   "alpn": "",
+   "remark": "🪔41@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    435.0,
+    397.0,
+    385.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    546.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0141"
+  }
+ },
+ "vless|91.217.206.61|443|4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "91.217.206.61",
+   "port": 443,
+   "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+   "password": "",
+   "method": "",
+   "sni": "no2.starmy.store",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "dKvUWTu7FLs8g46_N_-FSMeGd9OWBFH3x9NrS71bNFM",
+    "short-id": "e956f10dc81ca4e0"
+   },
+   "alpn": "",
+   "remark": "🚹43@oneclickvpnkeys",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    451.0,
+    369.0,
+    401.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0386"
+  }
+ },
+ "vless|45.82.120.18|443|93f3ef27-7198-4e03-a78c-2065f987d7c1": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "45.82.120.18",
+   "port": 443,
+   "uuid": "93f3ef27-7198-4e03-a78c-2065f987d7c1",
+   "password": "",
+   "method": "",
+   "sni": "moskva.machinavremeni.sbs",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "JT6HOPcYZC8o7eq0OhsvY45HxwopmF-jl9oKS7acbzY"
+   },
+   "alpn": "",
+   "remark": "📟1@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    404.0,
+    421.0,
+    404.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    556.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0274"
+  }
+ },
+ "ss|8.211.51.108|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.51.108",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2rayNGVPN",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    303.0,
+    394.0,
+    535.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    536.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0593"
+  }
+ },
+ "trojan|208.69.78.33|443|0ab6c98dae3b48e8b9c4a776b6c9c19a": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "208.69.78.33",
+   "port": 443,
+   "uuid": "",
+   "password": "0ab6c98dae3b48e8b9c4a776b6c9c19a",
+   "method": "",
+   "sni": "courses.yourultimateprofessionalcareerhub.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇨🇭CH_5",
+   "source": "tg:SSRSUB",
+   "latencies": [
+    420.0,
+    418.0,
+    404.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0233"
+  }
+ },
+ "vmess|134.195.196.211|18000|f8c8dc3d-0d37-46b0-8b34-a7232882fcfe": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "134.195.196.211",
+   "port": 18000,
+   "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2ray_Alpha💎 11",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    72.0,
+    74.0,
+    1104.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    162.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0257"
+  }
+ },
+ "vmess|62.93.166.184|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "62.93.166.184",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "YFZ 309 @Outline_Vpn",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    421.0,
+    413.0,
+    425.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    640.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0134"
+  }
+ },
+ "ss|8.209.110.244|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.110.244",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2rayNGVPN",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    541.0,
+    456.0,
+    289.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    456.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0583"
+  }
+ },
+ "vless|196.240.125.26|8443|842932c4-0abc-49b0-8110-9a0f5340f6dd": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "196.240.125.26",
+   "port": 8443,
+   "uuid": "842932c4-0abc-49b0-8110-9a0f5340f6dd",
+   "password": "",
+   "method": "",
+   "sni": "api-v1-6b186784.sirius.com.de",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "edge",
+   "reality_opts": {},
+   "alpn": "h2",
+   "remark": "📟32@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    419.0,
+    422.0,
+    447.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    735.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0307"
+  }
+ },
+ "vmess|103.14.27.207|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "103.14.27.207",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "BR 🇧🇷 | @Raydikalx | 79BC7F",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    429.0,
+    430.0,
+    456.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    625.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0326"
+  }
+ },
+ "vless|fr3.starmy.store|443|4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "fr3.starmy.store",
+   "port": 443,
+   "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+   "password": "",
+   "method": "",
+   "sni": "fr3.starmy.store",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "7KmX7ziCeEfp7FL1KrkPToi8LCI3HdVMq3C30_BZdj0",
+    "short-id": "ee91aef543760cea"
+   },
+   "alpn": "",
+   "remark": "🕹️38@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    430.0,
+    424.0,
+    462.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    476.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0453"
+  }
+ },
+ "vless|178.254.168.56|443|23330bd9-62f9-0001-b0a2-41c7951bb51b": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "178.254.168.56",
+   "port": 443,
+   "uuid": "23330bd9-62f9-0001-b0a2-41c7951bb51b",
+   "password": "",
+   "method": "",
+   "sni": "brointelengence.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "chrome",
+   "reality_opts": {
+    "public-key": "6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY",
+    "short-id": "1c3e8241a8743df9"
+   },
+   "alpn": "",
+   "remark": "🇳🇱8@exclavevpn",
+   "source": "tg:exclavevpn",
+   "latencies": [
+    372.0,
+    409.0,
+    553.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    563.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0086"
+  }
+ },
+ "ss|47.91.91.123|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.91.123",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@hex_proxy",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    283.0,
+    273.0,
+    792.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    3238.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0701"
+  }
+ },
+ "ss|47.254.148.169|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.148.169",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2rayNGVPN",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    280.0,
+    276.0,
+    810.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0569"
+  }
+ },
+ "vless|9.205.153.93|443|4001213f-540e-42b3-8b70-b812a6ae981f": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "9.205.153.93",
+   "port": 443,
+   "uuid": "4001213f-540e-42b3-8b70-b812a6ae981f",
+   "password": "",
+   "method": "",
+   "sni": "www.msftconnecttest.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "2aaXoXf7hqQi_f0vYkhu_1oAcxrwwf4F6h51ljvz-lg",
+    "short-id": "3e58f1cd0d95a553"
+   },
+   "alpn": "",
+   "remark": "📟40@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    417.0,
+    500.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    4404.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0324"
+  }
+ },
+ "vless|216.57.105.110|443|4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "216.57.105.110",
+   "port": 443,
+   "uuid": "4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11",
+   "password": "",
+   "method": "",
+   "sni": "nl2.nfnpx.online",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "dWUKzsWndrLpQtQo70Nm55KblSYTC2GEYWFYGPFn60I",
+    "short-id": "76fcb5564b425e62"
+   },
+   "alpn": "",
+   "remark": "🕹️5@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    472.0,
+    461.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0419"
+  }
+ },
+ "ss|8.220.83.236|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.220.83.236",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪@FreakConfig",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    293.0,
+    819.0,
+    301.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0328"
+  }
+ },
+ "vmess|103.88.232.55|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "103.88.232.55",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "",
+   "sni": "xmfhlpy.com",
+   "net": "tcp",
+   "path": "",
+   "host": "xmfhlpy.com",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2ray_Alpha🏚️ 4",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    512.0,
+    462.0,
+    452.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    597.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0248"
+  }
+ },
+ "ss|8.211.56.24|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.56.24",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    732.0,
+    252.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    517.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0381"
+  }
+ },
+ "ss|82.38.31.210|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.210",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.210-0145",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    251.0,
+    268.0,
+    973.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    909.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0174"
+  }
+ },
+ "ss|79.127.184.104|19999|ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "79.127.184.104",
+   "port": 19999,
+   "uuid": "",
+   "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@F1lterbreakerbot-7 | 🇨🇭",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    528.0,
+    478.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    716.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0223"
+  }
+ },
+ "vless|n-eu-kdcs.cedarloopsync.com|10443|ec55cce3-9349-42a5-a90e-75755f636a4a": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "n-eu-kdcs.cedarloopsync.com",
+   "port": 10443,
+   "uuid": "ec55cce3-9349-42a5-a90e-75755f636a4a",
+   "password": "",
+   "method": "",
+   "sni": "n-eu-kdcs.cedarloopsync.com",
+   "net": "ws",
+   "path": "/ws-vless-free",
+   "host": "n-eu-kdcs.cedarloopsync.com",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "chrome",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "📟68@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    519.0,
+    514.0,
+    525.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    659.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0346"
+  }
+ },
+ "vless|195.216.168.101|9543|54b7761a-113d-4f4c-8552-95cf3e314f15": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "195.216.168.101",
+   "port": 9543,
+   "uuid": "54b7761a-113d-4f4c-8552-95cf3e314f15",
+   "password": "",
+   "method": "",
+   "sni": "storage.yandexcloud.net",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+    "short-id": "123abcdf"
+   },
+   "alpn": "",
+   "remark": "🪔15@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    540.0,
+    528.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0269"
+  }
+ },
+ "ss|8.220.90.125|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.220.90.125",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪@FreakConfig",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    752.0,
+    474.0,
+    380.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    440.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0334"
+  }
+ },
+ "vless|159.195.207.238|49313|855c7aaa-e7d6-463e-971e-d36032744428": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "159.195.207.238",
+   "port": 49313,
+   "uuid": "855c7aaa-e7d6-463e-971e-d36032744428",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "none",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "YFZ 680 @Outline_Vpn",
+   "source": "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
+   "latencies": [
+    670.0,
+    275.0,
+    685.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2102.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0434"
+  }
+ },
+ "vless|212.2.36.103|443|ba93203b-4f07-4bd1-a170-6f19d93665bf": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "212.2.36.103",
+   "port": 443,
+   "uuid": "ba93203b-4f07-4bd1-a170-6f19d93665bf",
+   "password": "",
+   "method": "",
+   "sni": "aa4de5t.se-p1.hopnode.icu",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "bCmM5vFTSM0HqujNeaoxOqOJu3taLdV3pQ94evfSYGU",
+    "short-id": "227f99523234d6c5"
+   },
+   "alpn": "",
+   "remark": "🪔43@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    605.0,
+    473.0,
+    635.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    919.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0148"
+  }
+ },
+ "vmess|154.47.19.225|1270|5c040f1d-45db-43bd-8d46-e4950e433735": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "154.47.19.225",
+   "port": 1270,
+   "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "xmfhlpy.com",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@vpnbaz",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    565.0,
+    424.0,
+    742.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    624.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0112"
+  }
+ },
+ "vmess|104.16.6.70|443|6a89a215-22bf-4bd7-9642-b95b2e09583a": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.16.6.70",
+   "port": 443,
+   "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+   "password": "",
+   "method": "",
+   "sni": "guanwang.awsno.com",
+   "net": "ws",
+   "path": "/hls/cctv5phd.m3u8",
+   "host": "guanwang.awsno.com",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 42F915",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    604.0,
+    523.0,
+    622.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0378"
+  }
+ },
+ "vless|portal-usa.peregrine-sub.net|25037|53a44f0c-a480-4042-802c-92e796ed77c9": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "portal-usa.peregrine-sub.net",
+   "port": 25037,
+   "uuid": "53a44f0c-a480-4042-802c-92e796ed77c9",
+   "password": "",
+   "method": "",
+   "sni": "portal-usa.peregrine-sub.net",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "m7JF6O88EoPkM45KPMKxVz5mTzH94Mpv-bDH8bcFIxw",
+    "short-id": "c25cd373738c2b47"
+   },
+   "alpn": "",
+   "remark": "🕹️73@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    660.0,
+    577.0,
+    578.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    801.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0487"
+  }
+ },
+ "vless|149.88.106.72|52014|652c1a22-1b2a-42f0-8b01-16de5ca99da3": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "149.88.106.72",
+   "port": 52014,
+   "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+   "password": "",
+   "method": "",
+   "sni": "cloudflare.com",
+   "net": "tcp",
+   "path": "",
+   "host": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "random",
+   "reality_opts": {
+    "public-key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+    "short-id": "d4b7e8c1a9f2b3e5"
+   },
+   "alpn": "",
+   "remark": "🚀@flyv2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    607.0,
+    615.0,
+    603.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    851.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0330"
+  }
+ },
+ "vless|2.27.12.161|443|1b62ebfb-0329-42c5-b26c-358c9efa8a14": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "2.27.12.161",
+   "port": 443,
+   "uuid": "1b62ebfb-0329-42c5-b26c-358c9efa8a14",
+   "password": "",
+   "method": "",
+   "sni": "www.bing.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA",
+    "short-id": "be7988e8"
+   },
+   "alpn": "",
+   "remark": "📟9@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    450.0,
+    442.0,
+    950.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1935.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0288"
+  }
+ },
+ "trojan|sclass-c2.catcat321.com|20003|ca71cf46-cebd-42f1-8c1f-42f60dac6246": {
+  "fails": 0,
+  "node": {
+   "type": "trojan",
+   "server": "sclass-c2.catcat321.com",
+   "port": 20003,
+   "uuid": "",
+   "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
+   "method": "",
+   "sni": "hk.catxstar.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🚹61@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    662.0,
+    601.0,
+    610.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    791.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0397"
+  }
+ },
+ "vless|163.128.98.104|443|ea4aec36-df85-4369-b8f1-1d8da83ab1c7": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "163.128.98.104",
+   "port": 443,
+   "uuid": "ea4aec36-df85-4369-b8f1-1d8da83ab1c7",
+   "password": "",
+   "method": "",
+   "sni": "www.apple.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "fWP9KP0Wscz-lyLv3xq36KCSM6vdVtvG2zWu66wHZVs",
+    "short-id": "147ee475565ba91c"
+   },
+   "alpn": "",
+   "remark": "🕹️98@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    608.0,
+    623.0,
+    661.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    871.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0505"
+  }
+ },
+ "vmess|104.18.42.163|443|6a89a215-22bf-4bd7-9642-b95b2e09583a": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.18.42.163",
+   "port": 443,
+   "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+   "password": "",
+   "method": "",
+   "sni": "guanwang.awsno.com",
+   "net": "ws",
+   "path": "/hls/cctv5phd.m3u8",
+   "host": "guanwang.awsno.com",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | E20903",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    949.0,
+    446.0,
+    501.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0477"
+  }
+ },
+ "vless|82.139.242.104|35738|399c9cc0-6b40-4e09-a1c6-be1aaecedbfe": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "82.139.242.104",
+   "port": 35738,
+   "uuid": "399c9cc0-6b40-4e09-a1c6-be1aaecedbfe",
+   "password": "",
+   "method": "",
+   "sni": "www.ebay.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "CM0vAEuuLqfexrGRaaVquGcGU2udn4Y8FbmWVxlYVAo"
+   },
+   "alpn": "",
+   "remark": "📟6@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    415.0,
+    932.0,
+    569.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    763.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0284"
+  }
+ },
+ "ss|8.211.38.164|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.38.164",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Shh_Proxy-New⁸",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    850.0,
+    282.0,
+    843.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0283"
+  }
+ },
+ "ss|47.91.91.33|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.91.91.33",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    598.0,
+    963.0,
+    430.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1594.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0279"
+  }
+ },
+ "ss|82.38.31.215|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.215",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@proxy_kafee 🚇",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1067.0,
+    263.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    387.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0325"
+  }
+ },
+ "vless|9a7c6ct.msk5.hopnode.icu|443|45e66283-51ea-4184-8104-bef27b73b989": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "9a7c6ct.msk5.hopnode.icu",
+   "port": 443,
+   "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
+   "password": "",
+   "method": "",
+   "sni": "9a7c6ct.msk5.hopnode.icu",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "lVM40OLZvRWajtVCTFyPY7fZpy0xtAO_w39kNS52Wj4",
+    "short-id": "2c88f347d4db6b6c"
+   },
+   "alpn": "",
+   "remark": "🕹️94@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    857.0,
+    601.0,
+    592.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    916.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0497"
+  }
+ },
+ "ss|8.211.38.49|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.38.49",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "Channel id: @ShadowProxy66 🇩🇪",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    300.0,
+    474.0,
+    1346.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0139"
+  }
+ },
+ "vless|23.175.24.80|443|1666cdd5-b83f-4dfd-bc46-3af4325e5d87": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "23.175.24.80",
+   "port": 443,
+   "uuid": "1666cdd5-b83f-4dfd-bc46-3af4325e5d87",
+   "password": "",
+   "method": "",
+   "sni": "www.apple.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "Nb6KtUoSPcJeZHjPLVto3FRbS3nhNrHRT_0_7H9h-QE",
+    "short-id": "9c29d5bf24cadfba"
+   },
+   "alpn": "",
+   "remark": "🪔72@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    425.0,
+    418.0,
+    1439.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    591.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0213"
+  }
+ },
+ "ss|8.211.56.132|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.56.132",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    833.0,
+    1177.0,
+    272.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0310"
+  }
+ },
+ "vless|147.45.61.144|443|04812b68-47ad-48ee-b96d-ab9127679634": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "147.45.61.144",
+   "port": 443,
+   "uuid": "04812b68-47ad-48ee-b96d-ab9127679634",
+   "password": "",
+   "method": "",
+   "sni": "s2.frenchymyrsep.click",
+   "net": "tcp",
+   "path": "",
+   "host": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs",
+    "short-id": "b725584749527b07"
+   },
+   "alpn": "",
+   "remark": "Tel@V2rayng_Fast 🫀",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1030.0,
+    524.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2697.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0164"
+  }
+ },
+ "vless|46.62.152.237|8009|d5d738da-85e7-5ed0-fad0-491488c77ccf": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "46.62.152.237",
+   "port": 8009,
+   "uuid": "d5d738da-85e7-5ed0-fad0-491488c77ccf",
+   "password": "",
+   "method": "",
+   "sni": "hy.cksurge.ir",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "edge",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "سرور رایگان و پرسرعت: v2rayvpno@",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    574.0,
+    965.0,
+    883.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    803.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0341"
+  }
+ },
+ "vless|196.198.111.198|8443|adef9c8a-7d40-45c6-86a5-83aa26990e25": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "196.198.111.198",
+   "port": 8443,
+   "uuid": "adef9c8a-7d40-45c6-86a5-83aa26990e25",
+   "password": "",
+   "method": "",
+   "sni": "6b128932-v4.cervantes.org.uk",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "edge",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🪔38@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    958.0,
+    942.0,
+    524.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1245.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0123"
+  }
+ },
+ "vless|160.21.74.16|2087|3ea00657-d287-4e4b-ba44-b109345c09ea": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "160.21.74.16",
+   "port": 2087,
+   "uuid": "3ea00657-d287-4e4b-ba44-b109345c09ea",
+   "password": "",
+   "method": "",
+   "sni": "gateway.icloud.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "firefox",
+   "reality_opts": {
+    "public-key": "3BWvKdhOGM2tYjRGTbKEU4TtQrvig_Ur6Z_wPCEjyCk",
+    "short-id": "147372bc4990246a"
+   },
+   "alpn": "",
+   "remark": "🇯🇵  9@exclavevpn",
+   "source": "tg:exclavevpn",
+   "latencies": [
+    851.0,
+    848.0,
+    867.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1093.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0127"
+  }
+ },
+ "ss|8.209.115.219|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.115.219",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    307.0,
+    731.0,
+    1687.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1198.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0276"
+  }
+ },
+ "vless|static.237.152.62.46.clients.your-server.de|8009|d5d738da-85e7-5ed0-fad0-491488c77ccf": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "static.237.152.62.46.clients.your-server.de",
+   "port": 8009,
+   "uuid": "d5d738da-85e7-5ed0-fad0-491488c77ccf",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "YFZ 637 @Outline_Vpn",
+   "source": "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
+   "latencies": [
+    1367.0,
+    656.0,
+    811.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    865.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0407"
+  }
+ },
+ "vless|nl-egl-1.opentun.net|443|1b62ebfb-0329-42c5-b26c-358c9efa8a14": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "nl-egl-1.opentun.net",
+   "port": 443,
+   "uuid": "1b62ebfb-0329-42c5-b26c-358c9efa8a14",
+   "password": "",
+   "method": "",
+   "sni": "www.bing.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA",
+    "short-id": "be7988e8"
+   },
+   "alpn": "",
+   "remark": "🪔8@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    943.0,
+    421.0,
+    1563.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1731.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0264"
+  }
+ },
+ "ss|8.211.31.20|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.31.20",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1948.0,
+    436.0,
+    801.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0360"
+  }
+ },
+ "ss|8.209.72.224|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.72.224",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Selinc",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    2692.0,
+    280.0,
+    270.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    413.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0737"
+  }
+ },
+ "vless|191.217.215.186|2053|fbe22815-0718-4eae-816f-e91c67d15b54": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "191.217.215.186",
+   "port": 2053,
+   "uuid": "fbe22815-0718-4eae-816f-e91c67d15b54",
+   "password": "",
+   "method": "",
+   "sni": "191.217.215.186",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "tls",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "firefox",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "Channel : @Daily_Configs",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    400.0,
+    2470.0,
+    396.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    550.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0301"
+  }
+ },
+ "vless|de-fra-2.opentun.net|443|faf1e445-794c-4c2d-8838-ccd886c99e8b": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "de-fra-2.opentun.net",
+   "port": 443,
+   "uuid": "faf1e445-794c-4c2d-8838-ccd886c99e8b",
+   "password": "",
+   "method": "",
+   "sni": "www.bing.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "6B80eGvZTu3nok29MYn4INX5PGYYreEMi_Y6uuxVaBA",
+    "short-id": "be7988e8"
+   },
+   "alpn": "",
+   "remark": "📟73@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    656.0,
+    455.0,
+    2240.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1489.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0355"
+  }
+ },
+ "vless|77.83.247.149|443|22ddd10f-c3c9-5f31-a315-1b8928b4a38c": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "77.83.247.149",
+   "port": 443,
+   "uuid": "22ddd10f-c3c9-5f31-a315-1b8928b4a38c",
+   "password": "",
+   "method": "",
+   "sni": "www.cloudflare.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA",
+    "short-id": "1b430b2d"
+   },
+   "alpn": "",
+   "remark": "YFZ 654 @Outline_Vpn",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1724.0,
+    537.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1965.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0261"
+  }
+ },
+ "vmess|avgobeat.org|443|ee716238-0808-4db5-a6be-145dab475114": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "avgobeat.org",
+   "port": 443,
+   "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+   "password": "",
+   "method": "",
+   "sni": "avgobeat.org",
+   "net": "ws",
+   "path": "/linkvws",
+   "host": "avgobeat.org",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸 6@exclavevpn",
+   "source": "tg:exclavevpn",
+   "latencies": [
+    1260.0,
+    1019.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    975.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0170"
+  }
+ },
+ "ss|47.254.174.203|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.174.203",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Selinc",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1501.0,
+    789.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0667"
+  }
+ },
+ "ss|82.38.31.208|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.208",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@V2raysCollector 🏵️",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1093.0,
+    1259.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    497.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0181"
+  }
+ },
+ "vless|177.3.209.36|443|31bb50c4-06cf-43f0-a599-71cc3e76dc10": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "177.3.209.36",
+   "port": 443,
+   "uuid": "31bb50c4-06cf-43f0-a599-71cc3e76dc10",
+   "password": "",
+   "method": "",
+   "sni": "se3.mmgse.dynv6.net",
+   "net": "ws",
+   "path": "/ws-direct-se3",
+   "host": "se3.mmgse.dynv6.net",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "chrome",
+   "reality_opts": {},
+   "alpn": "http/1.1",
+   "remark": "未知 VLESS-10 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    870.0,
+    1822.0,
+    861.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2390.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0135"
+  }
+ },
+ "ss|8.209.106.54|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.106.54",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@AZARBAYJB1🧐",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    2666.0,
+    312.0,
+    637.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    569.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0707"
+  }
+ },
+ "vless|196.196.148.227|443|2d0e52a0-2600-46a2-9b98-14ac868ce341": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "196.196.148.227",
+   "port": 443,
+   "uuid": "2d0e52a0-2600-46a2-9b98-14ac868ce341",
+   "password": "",
+   "method": "",
+   "sni": "6d0d3ct.se5.h1clayd.shop",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "",
+   "client_fingerprint": "firefox",
+   "reality_opts": {
+    "public-key": "N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k",
+    "short-id": "5d790b096b251cd7"
+   },
+   "alpn": "",
+   "remark": "未知 VLESS-02 | free-nodes",
+   "source": "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub",
+   "latencies": [
+    1333.0,
+    1504.0,
+    859.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1219.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0082"
+  }
+ },
+ "vmess|104.25.0.1|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.25.0.1",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 0647A8",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    712.0,
+    1821.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0786"
+  }
+ },
+ "ss|8.209.96.89|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.96.89",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@ICV2RAY",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1636.0,
+    1824.0,
+    487.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    405.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0752"
+  }
+ },
+ "ss|8.209.119.13|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.119.13",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Shh_Proxy-New¹⁰",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    932.0,
+    1670.0,
+    1566.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0356"
+  }
+ },
+ "ss|208.69.78.133|443|ncIkubmoDGslAA": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "208.69.78.133",
+   "port": 443,
+   "uuid": "",
+   "password": "ncIkubmoDGslAA",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇨🇭 Zurich, ZH, Switzerland",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    2216.0,
+    1402.0,
+    677.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    619.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0291"
+  }
+ },
+ "vmess|204.28.128.85|443|ee716238-0808-4db5-a6be-145dab475114": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "204.28.128.85",
+   "port": 443,
+   "uuid": "ee716238-0808-4db5-a6be-145dab475114",
+   "password": "",
+   "method": "",
+   "sni": "avgobeat.org",
+   "net": "ws",
+   "path": "/linkvws",
+   "host": "avgobeat.org",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇲8@exclavevpn",
+   "source": "tg:exclavevpn",
+   "latencies": [
+    3895.0,
+    207.0,
+    208.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    297.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0095"
+  }
+ },
+ "ss|47.254.183.65|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.183.65",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪240314",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    3347.0,
+    431.0,
+    942.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    682.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0511"
+  }
+ },
+ "vless|136.148.213.56|443|aa6585db-b3fc-471b-9bff-3edbf7d24151": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "136.148.213.56",
+   "port": 443,
+   "uuid": "aa6585db-b3fc-471b-9bff-3edbf7d24151",
+   "password": "",
+   "method": "",
+   "sni": "e9cc2et.se-p1.hopnode.icu",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8",
+    "short-id": "a712c20c9ae9fc24"
+   },
+   "alpn": "",
+   "remark": "📟44@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    453.0,
+    4046.0,
+    525.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0333"
+  }
+ },
+ "ss|47.254.143.251|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.254.143.251",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Shh_Proxy-New⁹",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    3099.0,
+    271.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0365"
+  }
+ },
+ "ss|47.245.170.82|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "47.245.170.82",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@Shh_Proxy-New⁵",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    3259.0,
+    263.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0236"
+  }
+ },
+ "vmess|104.16.0.1|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.16.0.1",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 4DAF77",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    2549.0,
+    1009.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0353"
+  }
+ },
+ "vless|ee-tcp.h1.vpnprime.ru|443|63752397-93b6-4508-960e-d02af372e220": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "ee-tcp.h1.vpnprime.ru",
+   "port": 443,
+   "uuid": "63752397-93b6-4508-960e-d02af372e220",
+   "password": "",
+   "method": "",
+   "sni": "4d4f0et.ee5.safetunn.shop",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "ZBj8ykmGgOh2RDDt2Lw-EdhPo_H2mfmTRVGJ2mfTMzI",
+    "short-id": "e8295d03424ff37a"
+   },
+   "alpn": "",
+   "remark": "🚹91@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    1919.0,
+    1047.0,
+    2395.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1643.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0362"
+  }
+ },
+ "vless|5.39.223.19|443|390117f1-8962-4d27-a904-a6cbfbb4b81d": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "5.39.223.19",
+   "port": 443,
+   "uuid": "390117f1-8962-4d27-a904-a6cbfbb4b81d",
+   "password": "",
+   "method": "",
+   "sni": "dl.google.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "BeEUQshz_u54FTx8_szLoiIgeC8oOB2faHrE9m4_SG0",
+    "short-id": "2f"
+   },
+   "alpn": "",
+   "remark": "🚹7@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    2559.0,
+    2016.0,
+    901.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1173.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0385"
+  }
+ },
+ "vless|144.31.62.205|443|5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "144.31.62.205",
+   "port": 443,
+   "uuid": "5cc1ab60-c507-4dc8-ab31-83b5c2ee5a92",
+   "password": "",
+   "method": "",
+   "sni": "31cge.67resserv67.info",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "ev-NKBEGGWsoiRwEuzzU-3SV5XsFyjSyDTi4F601MH0",
+    "short-id": "29455a3a790acbd0"
+   },
+   "alpn": "",
+   "remark": "📟2@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    2218.0,
+    1257.0,
+    2086.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    1078.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0275"
+  }
+ },
+ "vless|151.241.173.79|443|9be4a83d-3717-418d-a845-e49147cf7d63": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "151.241.173.79",
+   "port": 443,
+   "uuid": "9be4a83d-3717-418d-a845-e49147cf7d63",
+   "password": "",
+   "method": "",
+   "sni": "www.apple.com",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "2xM5VDhb-h96TPPJ68J9oTt8PI6bBPGT7Alz0N60qlw",
+    "short-id": "c0129ed0f372d951"
+   },
+   "alpn": "",
+   "remark": "🕹️33@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    3386.0,
+    382.0,
+    1793.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    541.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0442"
+  }
+ },
+ "vless|130.12.242.106|443|bc058e69-0444-4c7b-98da-bd67f0b143da": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "130.12.242.106",
+   "port": 443,
+   "uuid": "bc058e69-0444-4c7b-98da-bd67f0b143da",
+   "password": "",
+   "method": "",
+   "sni": "deepl.com",
+   "net": "tcp",
+   "path": "",
+   "host": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "chrome",
+   "reality_opts": {
+    "public-key": "vnjp7zIK2H3CGdjSis_79KXqS6IG-opmpbETPUD-EC8",
+    "short-id": "15affa0af66dfc79"
+   },
+   "alpn": "",
+   "remark": "Tel@V2rayng_Fast 🇳🇱",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1594.0,
+    2298.0,
+    1884.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2096.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0211"
+  }
+ },
+ "hysteria2|img.chesslore.wiki|443|106a7dd1-8701-4016-82fb-eb75226390ff": {
+  "fails": 0,
+  "node": {
+   "type": "hysteria2",
+   "server": "img.chesslore.wiki",
+   "port": 443,
+   "uuid": "",
+   "password": "106a7dd1-8701-4016-82fb-eb75226390ff",
+   "method": "",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇺🇸9@exclavevpn",
+   "source": "tg:exclavevpn",
+   "latencies": [
+    1456.0,
+    2682.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    443.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0132"
+  }
+ },
+ "vmess|104.21.91.53|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.21.91.53",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 738F81",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    1240.0,
+    738.0,
+    4253.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0773"
+  }
+ },
+ "vless|82.202.180.133|443|ada7e824-5efe-46f9-bbe9-0568f7798800": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "82.202.180.133",
+   "port": 443,
+   "uuid": "ada7e824-5efe-46f9-bbe9-0568f7798800",
+   "password": "",
+   "method": "",
+   "sni": "smart-api02.burevestnik.io",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "reality",
+   "flow": "xtls-rprx-vision",
+   "client_fingerprint": "",
+   "reality_opts": {
+    "public-key": "miAzzpf234iyPJChEahIpLp_VPl9ACPDbJ5ByzRzigI"
+   },
+   "alpn": "",
+   "remark": "🪔66@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    759.0,
+    1817.0,
+    3989.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0184"
+  }
+ },
+ "vmess|104.17.0.1|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.17.0.1",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | C972B5",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    516.0,
+    4022.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0404"
+  }
+ },
+ "ss|82.38.31.180|8080|k1dBOmOB4oqi7Ump37a1bQ": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "82.38.31.180",
+   "port": 8080,
+   "uuid": "",
+   "password": "k1dBOmOB4oqi7Ump37a1bQ",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇬🇧GB-82.38.31.180-0143",
+   "source": "https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity",
+   "latencies": [
+    4285.0,
+    480.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0263"
+  }
+ },
+ "vmess|104.24.0.1|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.24.0.1",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 89FD67",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    814.0,
+    1983.0,
+    4481.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0778"
+  }
+ },
+ "ss|136.176.66.193|443|SWBJ2eOCrLJkAAA": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "136.176.66.193",
+   "port": 443,
+   "uuid": "",
+   "password": "SWBJ2eOCrLJkAAA",
+   "method": "chacha20-ietf-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🇩🇪 Frankfurt am Main, HE, Germany",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    587.0,
+    4294.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    3475.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0071"
+  }
+ },
+ "ss|15.204.247.206|4444|pKEW8JPByTVTLtM": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "15.204.247.206",
+   "port": 4444,
+   "uuid": "",
+   "password": "pKEW8JPByTVTLtM",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@iguanaVPN-12",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    1972.0,
+    651.0,
+    4800.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    3725.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0256"
+  }
+ },
+ "ss|8.211.56.98|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.211.56.98",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@MDvpnSEC",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    3345.0,
+    1791.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0777"
+  }
+ },
+ "ss|8.209.81.101|443|8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "8.209.81.101",
+   "port": 443,
+   "uuid": "",
+   "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+   "method": "2022-blake3-chacha20-poly1305",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    633.0,
+    4836.0,
+    2297.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    461.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0160"
+  }
+ },
+ "vmess|104.18.37.116|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.18.37.116",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 619116",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    3635.0,
+    1543.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0473"
+  }
+ },
+ "vless|res.plumstatic.com|443|397ed0a1-5afd-472b-b3d8-3112146bceef": {
+  "fails": 0,
+  "node": {
+   "type": "vless",
+   "server": "res.plumstatic.com",
+   "port": 443,
+   "uuid": "397ed0a1-5afd-472b-b3d8-3112146bceef",
+   "password": "",
+   "method": "",
+   "sni": "res.plumstatic.com",
+   "net": "ws",
+   "path": "/ws",
+   "host": "",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "chrome",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "🪔73@oneclickvpnkeys",
+   "source": "tg:oneclickvpnkeys",
+   "latencies": [
+    2298.0,
+    4923.0,
+    605.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    798.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0219"
+  }
+ },
+ "vmess|104.21.57.84|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.21.57.84",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | C7986A",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    2873.0,
+    926.0,
+    4402.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0754"
+  }
+ },
+ "vmess|104.26.0.1|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.26.0.1",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | 5A4B00",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    965.0,
+    4554.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0790"
+  }
+ },
+ "ss|213.176.92.148|40647|DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=": {
+  "fails": 0,
+  "node": {
+   "type": "ss",
+   "server": "213.176.92.148",
+   "port": 40647,
+   "uuid": "",
+   "password": "DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=",
+   "method": "aes-256-gcm",
+   "sni": "",
+   "net": "tcp",
+   "path": "",
+   "host": "",
+   "security": "",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "@FarazV2ray",
+   "source": "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt",
+   "latencies": [
+    4409.0,
+    2648.0,
+    1708.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [
+    2859.0
+   ],
+   "speed_mbps": 0.0,
+   "name": "n0227"
+  }
+ },
+ "vmess|104.18.19.2|8443|60441548-b68e-43b2-8191-e3b884be4b3c": {
+  "fails": 0,
+  "node": {
+   "type": "vmess",
+   "server": "104.18.19.2",
+   "port": 8443,
+   "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+   "password": "",
+   "method": "",
+   "sni": "v2ray1.dozapp.xyz",
+   "net": "ws",
+   "path": "/lMnsZUN4/",
+   "host": "v2ray1.dozapp.xyz",
+   "security": "tls",
+   "flow": "",
+   "client_fingerprint": "",
+   "reality_opts": {},
+   "alpn": "",
+   "remark": "US 🇺🇸 | @Raydikalx | C6BB00",
+   "source": "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt",
+   "latencies": [
+    4026.0,
+    1964.0
+   ],
+   "rounds_tested": 3,
+   "github_delays": [],
+   "speed_mbps": 0.0,
+   "name": "n0465"
+  }
+ }
+}
