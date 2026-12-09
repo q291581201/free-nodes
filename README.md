@@ -1,5 +1,7 @@
 # free-nodes
 
+[![更新状态](https://github.com/q291581201/free-nodes/actions/workflows/update.yml/badge.svg)](https://github.com/q291581201/free-nodes/actions/workflows/update.yml)
+
 自动抓取公开分享的免费节点，用 mihomo 内核实测延迟、GitHub 可达性和下载吞吐，过滤后生成 Clash / mihomo 订阅。每 30 分钟更新一次。
 
 ## 订阅地址
