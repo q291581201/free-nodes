@@ -18,31 +18,66 @@ sources:
   # 只保留域名 + CDN 端口（443/2053/2083/2087/2096/8443）的节点
   cdn_only: true
 
-  # Telegram 频道：靠「节点备注里出现的频道名」反查得来，命中率远高于猜名字
-  # （40 个候选 39 个有产出）。sharev2ray、vmessvless、nodeshare 等只发裸 IP，已移除
+  # Telegram 频道：从节点备注反查得来，按 CDN 型产出排序取前 55 个
+  # （164 个频道共 2543 个 CDN 节点，这些覆盖约 75%%；加满会到 330 次请求/轮）
   telegram:
-    - VPsave              # 475 条，CDN 型 91
-    - v2ray313            # 333 / 70
-    - v2ray_configs_pools # 281 / 63
-    - filembad            # 221 / 58
-    - Outline_Vpn         # 354 / 56
-    - meliproxyy          # 354 / 56
-    - Tarkshodeh          # 344 / 50
-    - B2Hub               # 174 / 48
-    - v2rayng3            # 374 / 42
-    - prrofile_purple     # 303 / 42
-    - oneclickvpnkeys
-    - ShareCentrePro
-    - ConfigV2RayNG
-    - V2ray_Alpha
-    - appsooner
-    - VPNine1
-    - v2raynodes
-    - SSRSUB
-    - v2ray_config
-  # 20 个频道 × 2 页，请求数控制在 40 次左右；页数再多会拖慢 Actions
+    - vpsave                # CDN 型 91
+    - v2ray313              # CDN 型 70
+    - v2ray_configs_pools   # CDN 型 63
+    - kafing_2              # CDN 型 61
+    - v2ray_dalghak         # CDN 型 58
+    - filembad              # CDN 型 57
+    - outline_vpn           # CDN 型 56
+    - meliproxyy            # CDN 型 56
+    - tarkshodeh            # CDN 型 50
+    - soskeynet             # CDN 型 49
+    - itv2ray               # CDN 型 47
+    - daily_configs         # CDN 型 46
+    - b2hub                 # CDN 型 46
+    - ex_proxies            # CDN 型 45
+    - v2rayng3              # CDN 型 42
+    - prrofile_purple       # CDN 型 42
+    - oneclickvpnkeys       # CDN 型 40
+    - mtmvpn                # CDN 型 39
+    - shh_proxy             # CDN 型 38
+    - configv2rayng         # CDN 型 37
+    - v2ray_alpha           # CDN 型 36
+    - chillguy_vpn          # CDN 型 34
+    - appsooner             # CDN 型 33
+    - vpnine1               # CDN 型 31
+    - mehrosaboran          # CDN 型 31
+    - webshecan             # CDN 型 31
+    - configprxy            # CDN 型 30
+    - nofiltering2          # CDN 型 30
+    - nap_v2ray             # CDN 型 30
+    - icv2ray               # CDN 型 29
+    - planb_net             # CDN 型 29
+    - nexgozar              # CDN 型 29
+    - v2raysaman            # CDN 型 28
+    - v2ray_confiig         # CDN 型 28
+    - confiig_hub           # CDN 型 26
+    - configforvpn          # CDN 型 26
+    - bored_vpn             # CDN 型 25
+    - unboundwave           # CDN 型 25
+    - farah_vpn             # CDN 型 24
+    - vegaas_vpn            # CDN 型 24
+    - v2ray_phoenix         # CDN 型 23
+    - vistav2ray            # CDN 型 23
+    - vmesskhodam           # CDN 型 23
+    - faultpass             # CDN 型 23
+    - mdvpnsec              # CDN 型 22
+    - customvpnserver       # CDN 型 21
+    - tehranargo            # CDN 型 21
+    - migmigvpnshop         # CDN 型 20
+    - farazv2ray            # CDN 型 19
+    - freakconfig           # CDN 型 19
+    - azarbayjab1           # CDN 型 19
+    - v2ray1_ng             # CDN 型 18
+    - marambashi            # CDN 型 18
+    - hope_net              # CDN 型 18
+    - leviconfigs           # CDN 型 18
+  # 每个频道翻几页，一页约 20 条消息。55 个频道 × 2 页 ≈ 110 次请求
   telegram_pages: 2
-  # 每个频道翻几页，一页约 20 条消息
 
   # GitHub 代码搜索，需要 GITHUB_TOKEN 环境变量
   github_search:
