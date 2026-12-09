@@ -4,14 +4,17 @@
 
 ## 订阅地址
 
-| 场景 | 地址 |
-|---|---|
-| 代理可用时（推荐） | `https://raw.githubusercontent.com/q291581201/free-nodes/main/output/clash.yaml` |
-| raw 连不上时备用 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/clash.yaml` |
+| 优先级 | 场景 | 地址 |
+|---|---|---|
+| 1 | 代理可用时（最快） | `https://raw.githubusercontent.com/q291581201/free-nodes/main/output/clash.yaml` |
+| 2 | raw 不通时首选 | `https://gh.zrfme.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/clash.yaml` |
+| 3 | 前两个都挂时兜底 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/clash.yaml` |
 
 导入方法：Clash Verge → 配置 → 新建 → 类型选「远程」→ 粘贴地址 → 导入。
 
-`raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况换第二行的镜像地址。镜像有 60 秒缓存，不影响更新频率。
+`raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况按 2、3 顺序往下换。两个镜像都是即时代理、不落缓存，不会给你旧版本。
+
+镜像都是第三方服务，随时可能失效。如果订阅里出现没见过的节点或规则，先用文件大小和 raw 地址对比，确认内容有没有被改写。
 
 ## 订阅内容
 
