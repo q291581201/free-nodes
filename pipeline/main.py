@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import ipaddress
 import os
 import sys
 from itertools import zip_longest
@@ -17,6 +18,20 @@ from .models import Node
 from .parse import nodes_from_clash
 from .probe import kernel_ready, probe_nodes
 from .render import build_config, now_iso, write_outputs
+
+
+CDN_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
+
+
+def is_cdn_node(node: Node) -> bool:
+    """域名 + CDN 常用 TLS 端口，这类节点走 Cloudflare 边缘，国内可达性远高于裸 IP。"""
+    if node.port not in CDN_PORTS:
+        return False
+    try:
+        ipaddress.ip_address(node.host)
+        return False
+    except ValueError:
+        return True
 
 
 def load_previous(cfg: dict[str, Any]) -> list[Node]:
@@ -96,6 +111,11 @@ def load_config(path: Path) -> dict[str, Any]:
 async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
     print("== 采集 ==")
     collected = await collect_all(cfg, os.environ.get("GITHUB_TOKEN", ""))
+    sources = cfg.get("sources") or {}
+    if sources.get("cdn_only"):
+        before = len(collected)
+        collected = [node for node in collected if is_cdn_node(node)]
+        print(f"CDN 优先过滤：{before} → {len(collected)} 个（域名 + 443/2053/2083/2087/2096/8443）")
     fresh = dedupe(interleave_by_source(collected))
     print(f"采集 {len(collected)} 条，去重后 {len(fresh)} 个")
 

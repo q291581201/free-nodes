@@ -31,7 +31,7 @@ python -m pipeline                 # 完整流程
 python -m pipeline --no-probe      # 只采集，全部进备用组，用于调采集源
 ```
 
-`config.yaml` 目前只用 Telegram 源（9 个频道）。静态仓库已弃用：节点大面积过期，本机可达率 1.4%（1/70），而 TG 源抽样 93%（28/30）。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写；Actions 里直连可用，不会触发回退。`--no-probe` 不需要内核，可直接验证采集链路。
+`config.yaml` 走 CDN 型源：4 个仓库 + `sources.cdn_only: true` 过滤（只留域名 + 443/2053/2083/2087/2096/8443）。实测裸 IP 源本机 TCP 可达 0/70，CDN 源 243/1840，这是国内可用性的决定性差异；但 CDN 节点的真实代理成功率仍只有 ~1.2%（本地 3/257），所以 Actions 的存活数对国内用户仍是高估。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写；Actions 里直连可用，不会触发回退。`--no-probe` 不需要内核，可直接验证采集链路。
 
 ## 关键约定
 

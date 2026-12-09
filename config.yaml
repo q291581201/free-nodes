@@ -6,8 +6,15 @@ sources:
   # raw.githubusercontent.com 直连失败时自动改走此镜像，GitHub Actions 里用不到
   mirror: https://gh-proxy.com/
 
-  subscriptions: []
-  # 静态仓库已弃用：节点大面积过期，本机可达率 1.4%（1/70），远低于 Telegram 源
+  subscriptions:
+    # CDN 型节点池：服务器是域名 + TLS 端口，走 Cloudflare 边缘，国内可达性远高于裸 IP
+    # 实测：裸 IP 源 TCP 可达 0/70，CDN 源可达 243/1840
+    - https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+    - https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity
+    - https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
+    - https://raw.githubusercontent.com/freefq/free/master/v2
+  # 只保留域名 + CDN 端口（443/2053/2083/2087/2096/8443）的节点
+  cdn_only: true
 
   # Telegram 频道（走 t.me/s/ 预览页，不需要登录）
   # 实测有产出的频道；vpnhat、ripaojiedian、mianfeifq 只发图或广告，抓不到节点
