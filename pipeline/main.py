@@ -24,11 +24,12 @@ CDN_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
 
 
 def is_cdn_node(node: Node) -> bool:
-    """域名 + CDN 常用 TLS 端口，这类节点走 Cloudflare 边缘，国内可达性远高于裸 IP。"""
+    """连接地址是域名且落在 CDN 常用 TLS 端口。注意用的是 server 而不是 host：
+    host 是 WebSocket 的 Host 头，用它判断会把裸 IP 节点当成 CDN 节点。"""
     if node.port not in CDN_PORTS:
         return False
     try:
-        ipaddress.ip_address(node.host)
+        ipaddress.ip_address(node.server)
         return False
     except ValueError:
         return True
