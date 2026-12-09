@@ -10,19 +10,69 @@ import yaml
 from .models import Node, guess_flag
 
 SELECT_GROUP = "🚀 节点选择"
-VIDEO_GROUP = "📺 视频"
-GITHUB_GROUP = "🐙 GitHub"
-AI_GROUP = "🤖 AI 服务"
-BACKUP_GROUP = "♻️ 备用"
+AUTO_GROUP = "♻️ 自动选择"
+MANUAL_GROUP = "☑️ 手动切换"
+HK_GROUP = "🇭🇰 香港节点"
+US_GROUP = "🇺🇲 美国节点"
+YOUTUBE_GROUP = "📹 油管视频"
+NETFLIX_GROUP = "🎥 奈飞视频"
+MEDIA_GROUP = "🌍 国外媒体"
+TELEGRAM_GROUP = "📲 电报信息"
+AI_GROUP = "🤖 OpenAi"
+MICROSOFT_GROUP = "Ⓜ️ 微软服务"
+APPLE_GROUP = "🍎 苹果服务"
+FCM_GROUP = "📢 谷歌FCM"
+DIRECT_GROUP = "🎯 全球直连"
+AD_GROUP = "🛑 全球拦截"
+CLEAN_GROUP = "🍃 应用净化"
+FINAL_GROUP = "🐟 漏网之鱼"
+
+# ACL4SSR 规则集，行为均为 classical；国内拉取失败时 mihomo 会把该集合视为空，
+# 后续的 GEOIP,CN 与 MATCH 仍能兜底，不会导致配置加载失败。
+RULE_PROVIDERS: list[tuple[str, str, str]] = [
+    ("PlayStore", "https://raw.githubusercontent.com/cmliu/ACL4SSR/refs/heads/main/Clash/PlayStore.list", SELECT_GROUP),
+    ("LocalAreaNetwork", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list", DIRECT_GROUP),
+    ("UnBan", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list", DIRECT_GROUP),
+    ("BanAD", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list", AD_GROUP),
+    ("BanProgramAD", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list", CLEAN_GROUP),
+    ("GoogleFCM", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list", FCM_GROUP),
+    ("GoogleCN", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list", SELECT_GROUP),
+    ("SteamCN", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list", DIRECT_GROUP),
+    ("Microsoft", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list", MICROSOFT_GROUP),
+    ("Apple", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list", APPLE_GROUP),
+    ("Telegram", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list", TELEGRAM_GROUP),
+    ("OpenAi", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list", AI_GROUP),
+    ("Claude", "https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/Claude.list", AI_GROUP),
+    ("YouTube", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list", YOUTUBE_GROUP),
+    ("Netflix", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list", NETFLIX_GROUP),
+    ("ProxyMedia", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list", MEDIA_GROUP),
+    ("ProxyLite", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list", SELECT_GROUP),
+    ("ChinaDomain", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list", DIRECT_GROUP),
+    ("ChinaCompanyIp", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list", DIRECT_GROUP),
+]
+
+# 模板里靠节点名匹配地区，这里改成解析国旗反推出的 ISO 代码，更不容易误判
+REGION_GROUPS = {"HK": HK_GROUP, "US": US_GROUP}
+
+
+def flag_to_code(flag: str) -> str:
+    """把国旗 emoji 还原成两位国家代码，例如 🇭🇰 -> HK。"""
+    codes = []
+    for ch in flag:
+        point = ord(ch)
+        if 0x1F1E6 <= point <= 0x1F1FF:
+            codes.append(chr(point - 0x1F1E6 + ord("A")))
+    return "".join(codes)
 
 
 def assign_names(nodes: list[Node]) -> None:
-    """生成可读且唯一的节点名，客户端里一眼能看出延迟和吞吐。"""
+    """生成可读且唯一的节点名，带国家代码方便地区分组。"""
     used: set[str] = set()
     for node in nodes:
         flag = guess_flag(node.remark)
+        code = flag_to_code(flag)
         proto = node.type.upper()
-        parts = [f"{flag} {proto}"]
+        parts = [f"{flag} {code} {proto}".replace("  ", " ").strip()]
         if node.delay:
             parts.append(f"{node.delay:.0f}ms")
         if node.speed_mbps >= 0.1:
@@ -37,6 +87,10 @@ def assign_names(nodes: list[Node]) -> None:
         node.name = name
 
 
+def _select(name: str, members: list[str]) -> dict[str, Any]:
+    return {"name": name, "type": "select", "proxies": members}
+
+
 def build_config(
     video: list[Node], web: list[Node], backup: list[Node], cfg: dict[str, Any]
 ) -> dict[str, Any]:
@@ -44,105 +98,84 @@ def build_config(
     assign_names(assigned)
 
     probes = cfg.get("probe") or {}
-    output = cfg.get("output") or {}
-    latency_url = probes.get("latency_url", "https://www.gstatic.com/generate_204")
+    latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
+
+    by_region: dict[str, list[str]] = {}
+    for node in assigned:
+        code = flag_to_code(guess_flag(node.remark))
+        if code in REGION_GROUPS:
+            by_region.setdefault(code, []).append(node.name)
 
     groups: list[dict[str, Any]] = []
-    selected = [
-        name
-        for name, items in (
-            (VIDEO_GROUP, video),
-            (GITHUB_GROUP, web),
-            (AI_GROUP, web or video or backup),
-            (BACKUP_GROUP, backup),
-        )
-        if items
-    ]
+    if MANUAL_GROUP:
+        groups.append(_select(MANUAL_GROUP, [node.name for node in assigned]))
     groups.append(
         {
-            "name": SELECT_GROUP,
-            "type": "select",
-            "proxies": selected + ["DIRECT"],
+            "name": AUTO_GROUP,
+            "type": "url-test",
+            "url": latency_url,
+            "interval": 300,
+            "tolerance": 50,
+            "lazy": True,
+            "proxies": [node.name for node in assigned],
         }
     )
-    if video:
+
+    region_members: list[str] = []
+    for code, group_name in REGION_GROUPS.items():
+        members = by_region.get(code) or []
+        if not members:
+            continue
         groups.append(
             {
-                "name": VIDEO_GROUP,
-                "type": "url-test",
-                "url": "https://www.youtube.com/generate_204",
-                "interval": 300,
-                "tolerance": 80,
-                "proxies": [node.name for node in video],
-            }
-        )
-    if web:
-        groups.append(
-            {
-                "name": GITHUB_GROUP,
-                "type": "fallback",
-                "url": probes.get("github_url", "https://github.com"),
-                "interval": 300,
-                "proxies": [node.name for node in web],
-            }
-        )
-    ai_nodes = (web or video or backup)[:10]
-    if ai_nodes:
-        groups.append(
-            {
-                "name": AI_GROUP,
-                "type": "select",
-                "proxies": [node.name for node in ai_nodes],
-            }
-        )
-    if backup:
-        groups.append(
-            {
-                "name": BACKUP_GROUP,
-                "type": "url-test",
+                "name": group_name,
+                "type": "load-balance",
                 "url": latency_url,
                 "interval": 300,
-                "tolerance": 100,
-                "proxies": [node.name for node in backup],
+                "strategy": "consistent-hashing",
+                "lazy": True,
+                "proxies": members,
             }
         )
+        region_members.append(group_name)
 
-    video_target = VIDEO_GROUP if video else SELECT_GROUP
-    github_target = GITHUB_GROUP if web else SELECT_GROUP
-    ai_target = AI_GROUP if ai_nodes else SELECT_GROUP
+    groups.append(
+        _select(SELECT_GROUP, [AUTO_GROUP] + region_members + [MANUAL_GROUP, "DIRECT"])
+    )
 
-    rules = [
-        "DOMAIN-SUFFIX,github.com,%s" % github_target,
-        "DOMAIN-SUFFIX,githubusercontent.com,%s" % github_target,
-        "DOMAIN-SUFFIX,githubassets.com,%s" % github_target,
-        "DOMAIN-SUFFIX,github.io,%s" % github_target,
-        "DOMAIN-SUFFIX,ghcr.io,%s" % github_target,
-        "DOMAIN-SUFFIX,openai.com,%s" % ai_target,
-        "DOMAIN-SUFFIX,chatgpt.com,%s" % ai_target,
-        "DOMAIN-SUFFIX,anthropic.com,%s" % ai_target,
-        "DOMAIN-SUFFIX,claude.ai,%s" % ai_target,
-        "DOMAIN-SUFFIX,gemini.google.com,%s" % ai_target,
-        "DOMAIN-SUFFIX,aistudio.google.com,%s" % ai_target,
-        "DOMAIN-KEYWORD,youtube,%s" % video_target,
-        "DOMAIN-SUFFIX,googlevideo.com,%s" % video_target,
-        "DOMAIN-SUFFIX,ytimg.com,%s" % video_target,
-        "DOMAIN-SUFFIX,ggpht.com,%s" % video_target,
-        "DOMAIN-SUFFIX,netflix.com,%s" % video_target,
-        "DOMAIN-SUFFIX,nflxvideo.net,%s" % video_target,
-        "DOMAIN-SUFFIX,disneyplus.com,%s" % video_target,
-        "DOMAIN-SUFFIX,bahamut.com.tw,%s" % video_target,
-        "DOMAIN-SUFFIX,telegram.org,%s" % SELECT_GROUP,
-        "DOMAIN-SUFFIX,t.me,%s" % SELECT_GROUP,
-        "DOMAIN-SUFFIX,telesco.pe,%s" % SELECT_GROUP,
-        "IP-CIDR,91.108.4.0/22,%s,no-resolve" % SELECT_GROUP,
-        "IP-CIDR,91.108.8.0/22,%s,no-resolve" % SELECT_GROUP,
-        "IP-CIDR,91.108.16.0/22,%s,no-resolve" % SELECT_GROUP,
-        "IP-CIDR,91.108.56.0/22,%s,no-resolve" % SELECT_GROUP,
-        "IP-CIDR,149.154.160.0/20,%s,no-resolve" % SELECT_GROUP,
-        "IP-CIDR,185.76.151.0/24,%s,no-resolve" % SELECT_GROUP,
-        "GEOIP,CN,DIRECT",
-        "MATCH,%s" % SELECT_GROUP,
+    ai_members = [SELECT_GROUP, AUTO_GROUP]
+    if US_GROUP in region_members:
+        ai_members.insert(0, US_GROUP)
+    ai_members += [MANUAL_GROUP, "DIRECT"]
+
+    groups += [
+        _select(YOUTUBE_GROUP, [SELECT_GROUP, AUTO_GROUP, MANUAL_GROUP, "DIRECT"]),
+        _select(NETFLIX_GROUP, [SELECT_GROUP, AUTO_GROUP, MANUAL_GROUP, "DIRECT"]),
+        _select(MEDIA_GROUP, [SELECT_GROUP, AUTO_GROUP, DIRECT_GROUP]),
+        _select(TELEGRAM_GROUP, [SELECT_GROUP, DIRECT_GROUP]),
+        _select(AI_GROUP, ai_members),
+        _select(MICROSOFT_GROUP, [DIRECT_GROUP, SELECT_GROUP, AUTO_GROUP]),
+        _select(APPLE_GROUP, [SELECT_GROUP, DIRECT_GROUP]),
+        _select(FCM_GROUP, [SELECT_GROUP, AUTO_GROUP, DIRECT_GROUP]),
+        _select(DIRECT_GROUP, ["DIRECT", SELECT_GROUP, AUTO_GROUP]),
+        _select(AD_GROUP, ["REJECT", "DIRECT"]),
+        _select(CLEAN_GROUP, ["REJECT", "DIRECT"]),
+        _select(FINAL_GROUP, [SELECT_GROUP, DIRECT_GROUP, AUTO_GROUP]),
     ]
+
+    providers = {
+        name: {
+            "type": "http",
+            "behavior": "classical",
+            "url": url,
+            "path": f"./ruleset/{name}.yaml",
+            "interval": 86400,
+        }
+        for name, url, _ in RULE_PROVIDERS
+    }
+
+    rules = [f"RULE-SET,{name},{target}" for name, _, target in RULE_PROVIDERS]
+    rules += ["GEOIP,CN,%s" % DIRECT_GROUP, "MATCH,%s" % FINAL_GROUP]
 
     return {
         "mixed-port": 7890,
@@ -152,6 +185,7 @@ def build_config(
         "ipv6": True,
         "proxies": [node.to_clash() for node in assigned],
         "proxy-groups": groups,
+        "rule-providers": providers,
         "rules": rules,
         "profile": {"store-selected": True},
     }
@@ -169,8 +203,7 @@ def write_outputs(
 
     header = (
         f"# 更新时间：{summary['updated_at']}\n"
-        f"# 视频组 {summary['video']} 个 / GitHub 组 {summary['web']} 个 / "
-        f"备用 {summary['backup']} 个\n"
+        f"# 节点 {len(config['proxies'])} 个，分组结构参照 ACL4SSR_Online_MultiCountry\n"
         "# 由 pipeline 自动生成，请勿手动修改\n"
     )
     body = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=10_000)

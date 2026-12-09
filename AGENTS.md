@@ -43,7 +43,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **先复用上次订阅**：`load_previous` 读回 `output/clash.yaml` 里的节点，和新采的节点合并后一起测活，旧节点排在最前面、优先占用 `max_nodes` 配额，避免上次还能用的节点这轮没采到就被覆盖丢失。`output.reuse_previous: false` 可关闭；旧节点最多占 `max_nodes / 5`（不低于 20），防止把配额吃光。
 - **按来源轮流取**：`interleave_by_source` 在去重前把各源节点交叉排列，`max_nodes` 截断时每个源都能分到配额。顺序拼接会让第一个大源吃掉全部配额，不要退回去。
 - **`max_nodes` 是耗时的唯一开关**：测活时间约等于 `节点数 × 轮数 / 并发 × 超时`，302 个节点 3 轮约 3 分钟。加源之后优先调这个，但别指望靠加节点提升产出——免费节点存活率只有个位数。
-- **分组语义**：`📺 视频` 按吞吐排序的 url-test；`🐙 GitHub` 按 GitHub 可达延迟排序的 fallback；`🤖 AI 服务` 是 select（AI 站换 IP 会重新验证，不能自动切）；`♻️ 备用` 兜底。节点只进一个组，避免重名冲突。
+- **分组语义**：结构对齐 ACL4SSR_Online_MultiCountry。`🚀 节点选择` 总入口；`♻️ 自动选择` 全节点 url-test；`🇭🇰 香港节点`/`🇺🇲 美国节点` 按国旗反推的 ISO 代码分地区，用 load-balance，无对应节点时不生成该组；`🤖 OpenAi` 用 select（AI 站换 IP 会重新验证）；其余为按服务分流的 select。规则用 `rule-providers` 引 19 个 ACL4SSR 规则集，末尾 `GEOIP,CN` + `MATCH` 兜底。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
