@@ -12,6 +12,7 @@ from .models import Node, guess_flag
 SELECT_GROUP = "🚀 节点选择"
 VIDEO_GROUP = "📺 视频"
 GITHUB_GROUP = "🐙 GitHub"
+AI_GROUP = "🤖 AI 服务"
 BACKUP_GROUP = "♻️ 备用"
 
 
@@ -49,7 +50,12 @@ def build_config(
     groups: list[dict[str, Any]] = []
     selected = [
         name
-        for name, items in ((VIDEO_GROUP, video), (GITHUB_GROUP, web), (BACKUP_GROUP, backup))
+        for name, items in (
+            (VIDEO_GROUP, video),
+            (GITHUB_GROUP, web),
+            (AI_GROUP, web or video or backup),
+            (BACKUP_GROUP, backup),
+        )
         if items
     ]
     groups.append(
@@ -80,6 +86,15 @@ def build_config(
                 "proxies": [node.name for node in web],
             }
         )
+    ai_nodes = (web or video or backup)[:10]
+    if ai_nodes:
+        groups.append(
+            {
+                "name": AI_GROUP,
+                "type": "select",
+                "proxies": [node.name for node in ai_nodes],
+            }
+        )
     if backup:
         groups.append(
             {
@@ -94,6 +109,7 @@ def build_config(
 
     video_target = VIDEO_GROUP if video else SELECT_GROUP
     github_target = GITHUB_GROUP if web else SELECT_GROUP
+    ai_target = AI_GROUP if ai_nodes else SELECT_GROUP
 
     rules = [
         "DOMAIN-SUFFIX,github.com,%s" % github_target,
@@ -101,10 +117,29 @@ def build_config(
         "DOMAIN-SUFFIX,githubassets.com,%s" % github_target,
         "DOMAIN-SUFFIX,github.io,%s" % github_target,
         "DOMAIN-SUFFIX,ghcr.io,%s" % github_target,
+        "DOMAIN-SUFFIX,openai.com,%s" % ai_target,
+        "DOMAIN-SUFFIX,chatgpt.com,%s" % ai_target,
+        "DOMAIN-SUFFIX,anthropic.com,%s" % ai_target,
+        "DOMAIN-SUFFIX,claude.ai,%s" % ai_target,
+        "DOMAIN-SUFFIX,gemini.google.com,%s" % ai_target,
+        "DOMAIN-SUFFIX,aistudio.google.com,%s" % ai_target,
         "DOMAIN-KEYWORD,youtube,%s" % video_target,
         "DOMAIN-SUFFIX,googlevideo.com,%s" % video_target,
         "DOMAIN-SUFFIX,ytimg.com,%s" % video_target,
         "DOMAIN-SUFFIX,ggpht.com,%s" % video_target,
+        "DOMAIN-SUFFIX,netflix.com,%s" % video_target,
+        "DOMAIN-SUFFIX,nflxvideo.net,%s" % video_target,
+        "DOMAIN-SUFFIX,disneyplus.com,%s" % video_target,
+        "DOMAIN-SUFFIX,bahamut.com.tw,%s" % video_target,
+        "DOMAIN-SUFFIX,telegram.org,%s" % SELECT_GROUP,
+        "DOMAIN-SUFFIX,t.me,%s" % SELECT_GROUP,
+        "DOMAIN-SUFFIX,telesco.pe,%s" % SELECT_GROUP,
+        "IP-CIDR,91.108.4.0/22,%s,no-resolve" % SELECT_GROUP,
+        "IP-CIDR,91.108.8.0/22,%s,no-resolve" % SELECT_GROUP,
+        "IP-CIDR,91.108.16.0/22,%s,no-resolve" % SELECT_GROUP,
+        "IP-CIDR,91.108.56.0/22,%s,no-resolve" % SELECT_GROUP,
+        "IP-CIDR,149.154.160.0/20,%s,no-resolve" % SELECT_GROUP,
+        "IP-CIDR,185.76.151.0/24,%s,no-resolve" % SELECT_GROUP,
         "GEOIP,CN,DIRECT",
         "MATCH,%s" % SELECT_GROUP,
     ]
