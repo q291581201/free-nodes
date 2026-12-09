@@ -1,5 +1,5 @@
-# 更新时间：2026-12-09 22:06:58 中国标准时间
-# 视频组 0 个 / GitHub 组 2 个 / 备用 5 个
+# 更新时间：2026-12-09 14:43:09 UTC
+# 视频组 20 个 / GitHub 组 20 个 / 备用 30 个
 # 由 pipeline 自动生成，请勿手动修改
 mixed-port: 7890
 allow-lan: false
@@ -7,7 +7,170 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 🇺🇸 VLESS | 1161ms
+- name: 🇺🇸 SS | 25ms | 170.0M
+  type: ss
+  server: 38.143.66.146
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 69ms | 134.5M
+  type: ss
+  server: 23.150.152.38
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 120ms | 97.4M
+  type: ss
+  server: 38.64.138.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 178ms | 94.6M
+  type: vmess
+  server: 162.251.61.46
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 121ms | 94.0M
+  type: ss
+  server: 216.106.178.169
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 125ms | 90.8M
+  type: ss
+  server: 38.128.66.32
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 160ms | 80.6M
+  type: ss
+  server: 38.121.43.225
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 153ms | 80.5M
+  type: ss
+  server: 38.121.43.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 160ms | 80.0M
+  type: ss
+  server: 38.22.17.139
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 229ms | 78.6M
+  type: vmess
+  server: 167.88.63.47
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 160ms | 78.5M
+  type: ss
+  server: 38.22.17.219
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 163ms | 78.2M
+  type: ss
+  server: 172.111.36.123
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 163ms | 77.7M
+  type: ss
+  server: 167.88.63.39
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 169ms | 76.8M
+  type: ss
+  server: 167.88.63.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 228ms | 76.4M
+  type: vmess
+  server: 172.111.36.137
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 159ms | 76.0M
+  type: ss
+  server: 38.22.17.214
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 226ms | 73.3M
+  type: vmess
+  server: 172.111.36.147
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 168ms | 68.8M
+  type: ss
+  server: 38.91.107.57
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 SS | 156ms | 68.5M
+  type: ss
+  server: 169.197.140.247
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 161ms | 67.5M
+  type: ss
+  server: 38.91.107.19
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 1637ms
+  type: ss
+  server: 137.184.89.151
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VLESS | 258ms
   type: vless
   server: 38.55.158.126
   port: 443
@@ -18,91 +181,471 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 VLESS | 1668ms | 0.1M
-  type: vless
-  server: 199.102.217.41
-  port: 443
-  uuid: eafa9bd1-1cad-4815-9cdf-6a44b30f18d6
+- name: 🇺🇸 VMESS | 100ms
+  type: vmess
+  server: 169.197.142.68
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   udp: true
   tls: true
-  servername: www.microsoft.com
-  client-fingerprint: chrome
+  servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇹🇼 TROJAN | 582ms
-  type: trojan
-  server: zhilegelian444.bpca2026.top
-  port: 443
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  udp: true
-  sni: zhilegelian444.bpca2026.top
-  skip-cert-verify: true
-- name: 🇩🇪 SS | 780ms
+- name: 🇺🇸 SS | 171ms | 63.6M
   type: ss
-  server: 47.254.149.88
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  server: 38.91.100.39
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇩🇪 SS | 1065ms
+- name: 🇺🇸 SS | 158ms
   type: ss
-  server: 47.254.149.216
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  server: 38.121.43.231
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇩🇪 TROJAN | 1541ms | 0.2M
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+- name: 🇺🇸 SS | 157ms
+  type: ss
+  server: 38.22.17.129
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  sni: hk.catxstar.com
-  skip-cert-verify: true
-- name: 🇷🇺 VLESS | 2265ms | 0.5M
-  type: vless
-  server: 81.177.219.9
-  port: 443
-  uuid: c7cfb9df-6669-0001-b067-a6cebd156aa9
+- name: 🇺🇸 SS | 172ms | 66.2M
+  type: ss
+  server: 149.40.57.138
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 164ms
+  type: ss
+  server: 149.40.57.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 167ms
+  type: ss
+  server: 149.40.57.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 169ms | 65.0M
+  type: ss
+  server: 149.40.57.133
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 1679ms
+  type: vmess
+  server: 162.251.60.97
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   udp: true
   tls: true
-  servername: qospnctxoflmacqsro.fcloudservices.site
-  client-fingerprint: chrome
+  servername: xmfhlpy.com
   skip-cert-verify: true
+- name: 🇺🇸 VMESS | 232ms | 65.6M
+  type: vmess
+  server: 142.202.48.87
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 VMESS | 239ms | 45.9M
+  type: vmess
+  server: 172.111.36.126
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 169ms
+  type: ss
+  server: 162.251.62.31
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 HYSTERIA2 | 274ms
+  type: hysteria2
+  server: 50.7.38.243
+  port: 443
+  password: d4ca9415f0eac7897472e1e5b86d2e96
+  sni: promo.betust.net
+- name: 🇮🇳 HYSTERIA2 | 302ms
+  type: hysteria2
+  server: 128.254.186.163
+  port: 13337
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+- name: 🇺🇸 VMESS | 256ms
+  type: vmess
+  server: 172.111.36.253
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 SS | 180ms | 67.0M
+  type: ss
+  server: 66.163.125.120
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇮🇳 HYSTERIA2 | 304ms
+  type: hysteria2
+  server: 128.254.186.190
+  port: 13337
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+- name: 🌐 HYSTERIA2 | 256ms
+  type: hysteria2
+  server: 45.139.196.59
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: proxy.oneokser.com
+- name: 🇺🇸 SS | 164ms | 65.0M
+  type: ss
+  server: 38.91.107.188
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 SS | 210ms | 56.1M
+  type: ss
+  server: 84.20.27.183
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 VMESS | 245ms | 63.9M
+  type: vmess
+  server: 216.106.182.225
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇺🇸 VMESS | 250ms
+  type: vmess
+  server: 162.251.62.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🌐 HYSTERIA2 | 251ms | 34.0M
+  type: hysteria2
+  server: 45.139.196.56
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: edge1.oneokser.com
+- name: 🌐 HYSTERIA2 | 252ms | 0.8M
+  type: hysteria2
+  server: 45.139.196.60
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: cache.oneokser.com
+- name: 🇺🇸 VMESS | 253ms | 54.9M
+  type: vmess
+  server: 162.251.62.42
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🌐 HYSTERIA2 | 255ms | 0.8M
+  type: hysteria2
+  server: 45.139.196.53
+  port: 443
+  password: 409d337a-0b96-44a4-a034-ff0febbbd2a5
+  sni: us.oneokser.com
+- name: 🇺🇸 VMESS | 267ms
+  type: vmess
+  server: 162.251.62.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇬🇧 SS | 283ms
+  type: ss
+  server: 185.176.206.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇬🇧 SS | 289ms
+  type: ss
+  server: 198.244.201.129
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇬🇧 VLESS | 290ms
+  type: vless
+  server: 57.129.131.200
+  port: 4443
+  uuid: d300b913-0df9-47f9-a3eb-fec6bb879872
+  udp: true
+  skip-cert-verify: true
+- name: 🇳🇱 SS | 293ms
+  type: ss
+  server: 151.241.19.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇩🇪 SS | 301ms
+  type: ss
+  server: 193.108.116.98
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 HYSTERIA2 | 301ms
+  type: hysteria2
+  server: dc1.evilnet.lat
+  port: 443
+  password: cf4bb54a-7b88-4edf-962b-8068c7ecfffa
+  sni: dc1.evilnet.lat
+- name: 🌐 HYSTERIA2 | 302ms
+  type: hysteria2
+  server: 146.103.102.187
+  port: 443
+  password: 9acefc01-f649-42f8-a09e-9d62414f140b
+  sni: docs.blog-forme.ru
+- name: 🇫🇷 SS | 306ms
+  type: ss
+  server: 167.17.64.22
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇮🇳 HYSTERIA2 | 308ms
+  type: hysteria2
+  server: 128.254.186.38
+  port: 13337
+  password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe
+  sni: mother-earth.fyi
+- name: 🇳🇱 SS | 314ms
+  type: ss
+  server: 151.241.19.29
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇫🇷 SS | 314ms
+  type: ss
+  server: 23.162.152.22
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇫🇷 SS | 317ms
+  type: ss
+  server: 167.17.64.175
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇳🇱 SS | 318ms
+  type: ss
+  server: 82.38.31.213
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: 🇳🇱 SS | 319ms
+  type: ss
+  server: 193.29.139.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: 🇳🇱 SS | 320ms
+  type: ss
+  server: 82.38.31.46
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+- name: 🇫🇷 SS | 320ms
+  type: ss
+  server: 167.17.64.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇮🇳 HYSTERIA2 | 322ms
+  type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+- name: 🇨🇭 SS | 322ms
+  type: ss
+  server: 186.190.215.251
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇫🇷 SS | 323ms
+  type: ss
+  server: 172.99.189.142
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇳🇱 SS | 325ms
+  type: ss
+  server: 82.38.31.216
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+- name: 🇨🇭 SS | 326ms
+  type: ss
+  server: 23.166.88.127
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 proxy-groups:
 - name: 🚀 节点选择
   type: select
   proxies:
+  - 📺 视频
   - 🐙 GitHub
   - ♻️ 备用
   - DIRECT
+- name: 📺 视频
+  type: url-test
+  url: https://www.youtube.com/generate_204
+  interval: 300
+  tolerance: 80
+  proxies:
+  - 🇺🇸 SS | 25ms | 170.0M
+  - 🇺🇸 SS | 69ms | 134.5M
+  - 🇺🇸 SS | 120ms | 97.4M
+  - 🇺🇸 VMESS | 178ms | 94.6M
+  - 🇺🇸 SS | 121ms | 94.0M
+  - 🇺🇸 SS | 125ms | 90.8M
+  - 🇺🇸 SS | 160ms | 80.6M
+  - 🇺🇸 SS | 153ms | 80.5M
+  - 🇺🇸 SS | 160ms | 80.0M
+  - 🇺🇸 VMESS | 229ms | 78.6M
+  - 🇺🇸 SS | 160ms | 78.5M
+  - 🇺🇸 SS | 163ms | 78.2M
+  - 🇺🇸 SS | 163ms | 77.7M
+  - 🇺🇸 SS | 169ms | 76.8M
+  - 🇺🇸 VMESS | 228ms | 76.4M
+  - 🇺🇸 SS | 159ms | 76.0M
+  - 🇺🇸 VMESS | 226ms | 73.3M
+  - 🇺🇸 SS | 168ms | 68.8M
+  - 🌐 SS | 156ms | 68.5M
+  - 🇺🇸 SS | 161ms | 67.5M
 - name: 🐙 GitHub
   type: fallback
   url: https://github.com
   interval: 300
   proxies:
-  - 🇺🇸 VLESS | 1161ms
-  - 🇺🇸 VLESS | 1668ms | 0.1M
+  - 🇺🇸 SS | 1637ms
+  - 🇺🇸 VLESS | 258ms
+  - 🇺🇸 VMESS | 100ms
+  - 🇺🇸 SS | 171ms | 63.6M
+  - 🇺🇸 SS | 158ms
+  - 🇺🇸 SS | 157ms
+  - 🇺🇸 SS | 172ms | 66.2M
+  - 🇺🇸 SS | 164ms
+  - 🇺🇸 SS | 167ms
+  - 🇺🇸 SS | 169ms | 65.0M
+  - 🇺🇸 VMESS | 1679ms
+  - 🇺🇸 VMESS | 232ms | 65.6M
+  - 🇺🇸 VMESS | 239ms | 45.9M
+  - 🇺🇸 SS | 169ms
+  - 🌐 HYSTERIA2 | 274ms
+  - 🇮🇳 HYSTERIA2 | 302ms
+  - 🇺🇸 VMESS | 256ms
+  - 🇺🇸 SS | 180ms | 67.0M
+  - 🇮🇳 HYSTERIA2 | 304ms
+  - 🌐 HYSTERIA2 | 256ms
 - name: ♻️ 备用
   type: url-test
   url: http://cp.cloudflare.com/generate_204
   interval: 300
   tolerance: 100
   proxies:
-  - 🇹🇼 TROJAN | 582ms
-  - 🇩🇪 SS | 780ms
-  - 🇩🇪 SS | 1065ms
-  - 🇩🇪 TROJAN | 1541ms | 0.2M
-  - 🇷🇺 VLESS | 2265ms | 0.5M
+  - 🇺🇸 SS | 164ms | 65.0M
+  - 🇺🇸 SS | 210ms | 56.1M
+  - 🇺🇸 VMESS | 245ms | 63.9M
+  - 🇺🇸 VMESS | 250ms
+  - 🌐 HYSTERIA2 | 251ms | 34.0M
+  - 🌐 HYSTERIA2 | 252ms | 0.8M
+  - 🇺🇸 VMESS | 253ms | 54.9M
+  - 🌐 HYSTERIA2 | 255ms | 0.8M
+  - 🇺🇸 VMESS | 267ms
+  - 🇬🇧 SS | 283ms
+  - 🇬🇧 SS | 289ms
+  - 🇬🇧 VLESS | 290ms
+  - 🇳🇱 SS | 293ms
+  - 🇩🇪 SS | 301ms
+  - 🌐 HYSTERIA2 | 301ms
+  - 🌐 HYSTERIA2 | 302ms
+  - 🇫🇷 SS | 306ms
+  - 🇮🇳 HYSTERIA2 | 308ms
+  - 🇳🇱 SS | 314ms
+  - 🇫🇷 SS | 314ms
+  - 🇫🇷 SS | 317ms
+  - 🇳🇱 SS | 318ms
+  - 🇳🇱 SS | 319ms
+  - 🇳🇱 SS | 320ms
+  - 🇫🇷 SS | 320ms
+  - 🇮🇳 HYSTERIA2 | 322ms
+  - 🇨🇭 SS | 322ms
+  - 🇫🇷 SS | 323ms
+  - 🇳🇱 SS | 325ms
+  - 🇨🇭 SS | 326ms
 rules:
 - DOMAIN-SUFFIX,github.com,🐙 GitHub
 - DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub
 - DOMAIN-SUFFIX,githubassets.com,🐙 GitHub
 - DOMAIN-SUFFIX,github.io,🐙 GitHub
 - DOMAIN-SUFFIX,ghcr.io,🐙 GitHub
-- DOMAIN-KEYWORD,youtube,🚀 节点选择
-- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
-- DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
-- DOMAIN-SUFFIX,ggpht.com,🚀 节点选择
+- DOMAIN-KEYWORD,youtube,📺 视频
+- DOMAIN-SUFFIX,googlevideo.com,📺 视频
+- DOMAIN-SUFFIX,ytimg.com,📺 视频
+- DOMAIN-SUFFIX,ggpht.com,📺 视频
 - GEOIP,CN,DIRECT
 - MATCH,🚀 节点选择
 profile:
