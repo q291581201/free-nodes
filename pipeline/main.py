@@ -5,8 +5,12 @@ from __future__ import annotations
 import argparse
 import asyncio
 import ipaddress
+import json
 import os
+import socket
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
 from itertools import zip_longest
 from pathlib import Path
 from typing import Any
@@ -52,6 +56,59 @@ def load_previous(cfg: dict[str, Any]) -> list[Node]:
         return []
     nodes = nodes_from_clash(proxies, "previous")
     return [node for node in nodes if is_usable(node)]
+
+
+def load_pool(cfg: dict[str, Any]) -> tuple[list[Node], dict[str, int]]:
+    """读取历史可用池，返回（节点列表，指纹→连续失败轮数）。"""
+    output = cfg.get("output") or {}
+    path = Path(output.get("pool_path", "output/pool.json"))
+    if not path.is_file():
+        return [], {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return [], {}
+    nodes: list[Node] = []
+    fails: dict[str, int] = {}
+    for fp, item in (data or {}).items():
+        try:
+            node = Node(**item["node"])
+        except (TypeError, KeyError):
+            continue
+        if not is_usable(node):
+            continue
+        nodes.append(node)
+        fails[fp] = int(item.get("fails", 0))
+    return nodes, fails
+
+
+def save_pool(cfg: dict[str, Any], entries: dict[str, dict[str, Any]]) -> None:
+    output = cfg.get("output") or {}
+    path = Path(output.get("pool_path", "output/pool.json"))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def tcp_prefilter(nodes: list[Node], cfg: dict[str, Any]) -> list[Node]:
+    """并发做 TCP 握手，剔掉端口不通的节点。测活配额有限，先砍掉大部分必死的。"""
+    sources = cfg.get("sources") or {}
+    if not sources.get("tcp_prefilter", True) or not nodes:
+        return nodes
+    timeout = float(sources.get("tcp_timeout", 3))
+    workers = int(sources.get("tcp_concurrency", 64))
+
+    def reachable(node: Node) -> bool:
+        try:
+            with socket.create_connection((node.server, int(node.port)), timeout=timeout):
+                return True
+        except OSError:
+            return False
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(reachable, nodes))
+    kept = [node for node, ok in zip(nodes, results) if ok]
+    print(f"TCP 预筛：{len(nodes)} → {len(kept)} 个可达")
+    return kept
 
 
 def interleave_by_source(nodes: list[Node]) -> list[Node]:
@@ -121,10 +178,19 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
     print(f"采集 {len(collected)} 条，去重后 {len(fresh)} 个")
 
     previous = load_previous(cfg)
+    pool_nodes, pool_fails = load_pool(cfg)
+    if pool_nodes:
+        pool_fp = {node.fingerprint for node in pool_nodes}
+        previous = [node for node in previous if node.fingerprint not in pool_fp]
+        fresh = [node for node in fresh if node.fingerprint not in pool_fp]
+        previous = pool_nodes + previous
+        print(f"历史池 {len(pool_nodes)} 个节点，优先测活")
     if previous:
         known = {node.fingerprint for node in previous}
         fresh = [node for node in fresh if node.fingerprint not in known]
         print(f"复用上次订阅 {len(previous)} 个节点，优先测活")
+
+    fresh = tcp_prefilter(fresh, cfg)
     nodes = previous + fresh
     deduped_total = len(nodes)
 
@@ -133,8 +199,8 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         return 1
 
     max_nodes = int((cfg.get("probe") or {}).get("max_nodes", 800))
-    # 旧节点不能把配额吃光，否则新节点永远没机会
-    reuse_limit = max(20, max_nodes // 5)
+    # 旧节点不能把配额吃光，否则新节点永远没机会；有历史池时放宽，池里都是验证过的
+    reuse_limit = max(40, max_nodes // 2) if pool_nodes else max(20, max_nodes // 5)
     if len(previous) > reuse_limit:
         print(f"旧节点超过上限 {reuse_limit}，只保留前 {reuse_limit} 个")
         previous = previous[:reuse_limit]
@@ -158,6 +224,25 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
             print(binary)
             return 2
         candidates = await probe_nodes(nodes, binary, cfg.get("probe") or {})
+
+        # 累积式维护：通过的清零失败计数，未通过的累加，连续失败达上限才淘汰。
+        # 必须放在“没可用节点就退出”之前，否则全灭的那轮不会记账。
+        passed = {node.fingerprint: node for node in candidates}
+        limit = int((cfg.get("output") or {}).get("pool_fail_limit", 3))
+        entries: dict[str, dict[str, Any]] = {}
+        for node in previous:
+            key = node.fingerprint
+            if key in passed:
+                entries[key] = {"fails": 0, "node": asdict(passed[key])}
+            else:
+                nxt = pool_fails.get(key, 0) + 1
+                if nxt < limit:
+                    entries[key] = {"fails": nxt, "node": asdict(node)}
+        for key, node in passed.items():
+            entries.setdefault(key, {"fails": 0, "node": asdict(node)})
+        save_pool(cfg, entries)
+        print(f"历史池：保留 {len(entries)} 个（连续失败 {limit} 轮淘汰）")
+
         if not candidates:
             print("测活后没有可用节点")
             return 3
