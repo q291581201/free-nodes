@@ -49,6 +49,22 @@ sources:
       - '"trojan://" extension:yaml'
     max_items_per_query: 8
 
+  # 公共 SOCKS5 代理池，单独成组「🌐 公共代理」，默认不选中。
+  # 列表源按其最近检测时间排序，但实测整体真可用率只有 0.5% 左右
+  # （400 个候选过 2 轮真内核只有 2 个活），所以 max_nodes 给大一点攒样本；
+  # 每源轮流取，单个源不会吃掉配额。mihomo 没有 socks4 类型，socks4 池也按
+  # socks5 试；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过。
+  proxy_pools:
+    enabled: true
+    urls:
+      - https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks5&proxy_format=ipport&format=text&timeout=10000
+      - https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt
+      - https://www.proxy-list.download/api/v1/get?type=socks5
+      - https://vakhov.github.io/fresh-proxy-list/socks5.txt
+      - https://proxy.scdn.io/api/get_proxy.php?protocol=socks5&count=40
+      - https://proxy.scdn.io/api/get_proxy.php?protocol=socks4&count=40
+    max_nodes: 300         # 测活约 2 分钟，产物少时不会生成公共代理组
+
 # 测活参数
 probe:
   rounds: 3                 # 延迟测试轮数，用于算成功率与抖动

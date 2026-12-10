@@ -4,7 +4,9 @@ import asyncio
 import html as htmllib
 import ipaddress
 import re
+from itertools import zip_longest
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 import yaml
@@ -250,6 +252,58 @@ async def collect_github_search(
     return nodes
 
 
+IP_PORT_RE = re.compile(r"((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})")
+
+
+def _proxy_nodes_from_text(text: str, source: str) -> list[Node]:
+    """代理池接口有的返回 JSON（data.proxies），有的直接返回 ip:port 行，统一用正则抓。"""
+    nodes: list[Node] = []
+    for host, port in IP_PORT_RE.findall(text):
+        try:
+            ip = ipaddress.ip_address(host)
+        except ValueError:
+            continue
+        if not ip.is_global or not (0 < int(port) < 65536):
+            continue
+        # mihomo 没有 socks4 类型，socks4 端点大多也能接受 socks5 握手，统一按 socks5 写
+        nodes.append(Node(type="socks5", server=host, port=int(port), source=source))
+    return nodes
+
+
+async def collect_proxy_pools(client: httpx.AsyncClient, pools: dict[str, Any]) -> list[Node]:
+    """公共 SOCKS5 代理池。明文代理，只在独立分组里用，不进主订阅。"""
+    if not pools.get("enabled"):
+        return []
+    urls = pools.get("urls") or []
+    limit = int(pools.get("max_nodes", 80))
+
+    async def one(url: str) -> list[Node]:
+        try:
+            resp = await client.get(url)
+            resp.raise_for_status()
+            found = _proxy_nodes_from_text(resp.text, f"proxy:{urlsplit(url).netloc}")
+        except Exception as exc:
+            print(f"  [跳过] 代理池 {url} -> {type(exc).__name__}")
+            return []
+        print(f"  {url} -> {len(found)} 个 SOCKS5")
+        return found
+
+    results = await asyncio.gather(*(one(url) for url in urls))
+    seen: set[str] = set()
+    unique: list[Node] = []
+    # 各源轮流取，避免排在前面的源把 max_nodes 配额吃光
+    for row in zip_longest(*(items for items in results)):
+        for node in row:
+            if node is None:
+                continue
+            key = f"{node.server}:{node.port}"
+            if key in seen:
+                continue
+            seen.add(key)
+            unique.append(node)
+    return unique[:limit]
+
+
 async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
     sources = cfg.get("sources") or {}
     timeout = httpx.Timeout(20.0, connect=10.0)
@@ -268,6 +322,7 @@ async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
                 sources.get("telegram") or [],
                 int(sources.get("telegram_pages", 1)),
             ),
+            collect_proxy_pools(client, sources.get("proxy_pools") or {}),
         ]
         gh = sources.get("github_search") or {}
         if gh.get("enabled"):

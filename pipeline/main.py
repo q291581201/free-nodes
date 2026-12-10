@@ -26,6 +26,9 @@ from .render import build_config, now_iso, write_outputs
 
 CDN_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
 
+# 公共代理池来的节点，单独成组，不参与视频/GitHub 分组
+PROXY_TYPES = {"socks5", "http"}
+
 
 def is_cdn_node(node: Node) -> bool:
     """连接地址是域名且落在 CDN 常用 TLS 端口。注意用的是 server 而不是 host：
@@ -172,10 +175,14 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
     sources = cfg.get("sources") or {}
     if sources.get("cdn_only"):
         before = len(collected)
-        collected = [node for node in collected if is_cdn_node(node)]
+        collected = [
+            node for node in collected if node.type in PROXY_TYPES or is_cdn_node(node)
+        ]
         print(f"CDN 优先过滤：{before} → {len(collected)} 个（域名 + 443/2053/2083/2087/2096/8443）")
     fresh = dedupe(interleave_by_source(collected))
-    print(f"采集 {len(collected)} 条，去重后 {len(fresh)} 个")
+    public_nodes = [node for node in fresh if node.type in PROXY_TYPES]
+    fresh = [node for node in fresh if node.type not in PROXY_TYPES]
+    print(f"采集 {len(collected)} 条，去重后 {len(fresh)} 个，公共代理 {len(public_nodes)} 个")
 
     previous = load_previous(cfg)
     pool_nodes, pool_fails = load_pool(cfg)
@@ -191,6 +198,7 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         print(f"复用上次订阅 {len(previous)} 个节点，优先测活")
 
     fresh = tcp_prefilter(fresh, cfg)
+    public_nodes = tcp_prefilter(public_nodes, cfg)
     nodes = previous + fresh
     deduped_total = len(nodes)
 
@@ -212,6 +220,7 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         nodes = previous + fresh[:budget]
         print(f"截断到前 {max_nodes} 个节点（旧节点 {len(previous)} / 新节点 {min(budget, len(fresh))}）")
 
+    public_alive: list[Node] = public_nodes
     if skip_probe:
         candidates = nodes
         print("== 跳过测活（--no-probe），全部节点进备用组 ==")
@@ -248,7 +257,17 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
             return 3
         video, web, backup = split_groups(candidates, cfg)
 
-    config = build_config(video, web, backup, cfg)
+        if public_nodes:
+            # 公共代理单独测活：只测延迟，不测吞吐，也不计入历史池。
+            # 免费 socks5 抖动大，放宽延迟上限与成功率下限，否则几乎全被筛掉。
+            proxy_probe = dict(cfg.get("probe") or {})
+            proxy_probe.update(
+                {"rounds": 2, "speed_url": "", "max_delay_ms": 4000, "min_success_rate": 0.5}
+            )
+            public_alive = await probe_nodes(public_nodes, binary, proxy_probe)
+            print(f"公共代理可用 {len(public_alive)} / {len(public_nodes)} 个")
+
+    config = build_config(video, web, backup, cfg, public_alive)
     summary = {
         "updated_at": now_iso(),
         "collected": len(collected),
@@ -258,13 +277,15 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         "video": len(video),
         "web": len(web),
         "backup": len(backup),
-        "protocols": _protocol_stats(video + web + backup),
+        "public": len(public_alive),
+        "protocols": _protocol_stats(video + web + backup + public_alive),
     }
     write_outputs(config, summary, cfg)
 
     print("== 结果 ==")
     print(f"  采集 {summary['collected']} / 去重 {summary['deduped']} / 存活 {summary['alive']}")
     print(f"  视频组 {summary['video']} / GitHub 组 {summary['web']} / 备用 {summary['backup']}")
+    print(f"  公共代理 {summary['public']} 个（独立分组，默认不选中）")
     print(f"  协议分布 {summary['protocols']}")
     return 0
 

@@ -26,6 +26,7 @@ DIRECT_GROUP = "🎯 全球直连"
 AD_GROUP = "🛑 全球拦截"
 CLEAN_GROUP = "🍃 应用净化"
 FINAL_GROUP = "🐟 漏网之鱼"
+PUBLIC_GROUP = "🌐 公共代理"
 
 # ACL4SSR 规则集，行为均为 classical；国内拉取失败时 mihomo 会把该集合视为空，
 # 后续的 GEOIP,CN 与 MATCH 仍能兜底，不会导致配置加载失败。
@@ -92,10 +93,16 @@ def _select(name: str, members: list[str]) -> dict[str, Any]:
 
 
 def build_config(
-    video: list[Node], web: list[Node], backup: list[Node], cfg: dict[str, Any]
+    video: list[Node],
+    web: list[Node],
+    backup: list[Node],
+    cfg: dict[str, Any],
+    public: list[Node] | None = None,
 ) -> dict[str, Any]:
+    public = public or []
     assigned = video + web + backup
-    assign_names(assigned)
+    # 一起命名，避免公共代理和主节点重名
+    assign_names(assigned + public)
 
     probes = cfg.get("probe") or {}
     latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
@@ -139,9 +146,25 @@ def build_config(
         )
         region_members.append(group_name)
 
-    groups.append(
-        _select(SELECT_GROUP, [AUTO_GROUP] + region_members + [MANUAL_GROUP, "DIRECT"])
-    )
+    # 公共代理单独成组：明文转发，不混进自动选择的 url-test，也不进地区组，
+    # 只能在 🚀 节点选择 里手动切过去
+    if public:
+        groups.append(
+            {
+                "name": PUBLIC_GROUP,
+                "type": "url-test",
+                "url": latency_url,
+                "interval": 300,
+                "tolerance": 100,
+                "lazy": True,
+                "proxies": [node.name for node in public],
+            }
+        )
+
+    select_members = [AUTO_GROUP] + region_members + [MANUAL_GROUP, "DIRECT"]
+    if public:
+        select_members.append(PUBLIC_GROUP)
+    groups.append(_select(SELECT_GROUP, select_members))
 
     ai_members = [SELECT_GROUP, AUTO_GROUP]
     if US_GROUP in region_members:
@@ -183,7 +206,7 @@ def build_config(
         "mode": "rule",
         "log-level": "info",
         "ipv6": True,
-        "proxies": [node.to_clash() for node in assigned],
+        "proxies": [node.to_clash() for node in assigned + public],
         "proxy-groups": groups,
         "rule-providers": providers,
         "rules": rules,

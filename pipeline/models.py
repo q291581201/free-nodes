@@ -113,12 +113,19 @@ class Node:
             base.update({"password": self.password})
             if self.sni:
                 base["sni"] = self.sni
+        elif self.type in ("socks5", "http"):
+            # 免费公共代理基本都是无认证的，有凭据时一并写回
+            base.update({"udp": False})
+            if self.uuid:
+                base["username"] = self.uuid
+            if self.password:
+                base["password"] = self.password
         elif self.type == "tuic":
             base.update({"uuid": self.uuid, "password": self.password, "udp": True})
             if self.sni:
                 base["sni"] = self.sni
 
-        if self.type not in ("ss", "hysteria2", "tuic"):
+        if self.type not in ("ss", "hysteria2", "tuic", "socks5", "http"):
             base["skip-cert-verify"] = True
 
         transport = _transport(self)

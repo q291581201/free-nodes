@@ -13,7 +13,7 @@ requirements.txt         httpx + pyyaml
 pipeline/
   models.py              Node 数据类、转 Clash 字典、从备注猜国旗
   parse.py               各协议 URI 解析、订阅 base64 解码、Clash proxies 转换
-  collect.py             订阅 / Telegram 预览页 / GitHub 代码搜索三种采集
+  collect.py             订阅 / Telegram 预览页 / GitHub 代码搜索 / 公共 SOCKS5 池四种采集
   probe.py               mihomo 单内核测延迟、GitHub 可达、吞吐
   render.py              Clash 配置生成（分组、规则、命名）
   main.py                编排：采集 → 去重 → 测活 → 分组 → 落盘
@@ -35,6 +35,8 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 
 `output.pool_path` 是累积式历史池（每轮可用节点并入，某轮失败只加一次 `fails`，连续 `pool_fail_limit`（默认 3）轮失败才淘汰），池中节点优先占测活配额且 `reuse_limit` 放宽到 `max_nodes/2`。池更新必须写在「测活后没有可用节点就退出」之前，否则全灭那轮不记账。
 
+`sources.proxy_pools` 采公共 SOCKS5 列表（proxyscrape v4、monosans、proxy-list.download、vakhov；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过）。实测这批列表真可用率只有 0.5%（400 个候选过 2 轮真内核剩 2 个），所以 `max_nodes` 给到 300 攒样本。这些节点只进 `🌐 公共代理` 组、单独测活（2 轮、不测吞吐、延迟上限 4000ms）、不进历史池，`main.py` 用 `PROXY_TYPES` 和 CF 节点分流。
+
 ## 关键约定
 
 - **测活用单个 mihomo 内核**：全部节点写进一份临时配置，`mode: global`，通过 `/proxies/{name}/delay` 测延迟、`PUT /proxies/GLOBAL` 切换后再经本地 mixed-port 下载测吞吐。不要改成为每个节点起进程。
@@ -48,7 +50,8 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **分组语义**：结构对齐 ACL4SSR_Online_MultiCountry。`🚀 节点选择` 总入口；`♻️ 自动选择` 全节点 url-test；`🇭🇰 香港节点`/`🇺🇲 美国节点` 按国旗反推的 ISO 代码分地区，用 load-balance，无对应节点时不生成该组；`🤖 OpenAi` 用 select（AI 站换 IP 会重新验证）；其余为按服务分流的 select。规则用 `rule-providers` 引 19 个 ACL4SSR 规则集，末尾 `GEOIP,CN` + `MATCH` 兜底。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
-- 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
+- **公共代理单独成组**：`🌐 公共代理` 是 socks5 的 url-test，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和地区组——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
+- 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
 - **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。
 - **TG 翻页**：从 HTML 里的 `data-post="频道/id"` 取最早消息 id，用 `?before=<id>` 往前翻，页数由 `sources.telegram_pages` 控制（默认 2）；id 不再变小时立即停止，防止重复请求同一页。本机 t.me 不可达，只在 Actions 或开代理时有效。
