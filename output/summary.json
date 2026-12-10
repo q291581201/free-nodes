@@ -1,18 +1,19 @@
 {
-  "updated_at": "2026-12-11 02:18:49 中国标准时间",
+  "updated_at": "2026-12-10 18:30:50 UTC",
   "collected": 15804,
-  "deduped": 8072,
-  "reused": 185,
-  "alive": 69,
+  "deduped": 4052,
+  "reused": 195,
+  "alive": 100,
   "video": 20,
   "web": 20,
-  "backup": 29,
-  "public": 2,
+  "backup": 30,
+  "public": 75,
   "protocols": {
-    "vless": 27,
-    "ss": 23,
-    "vmess": 4,
+    "vless": 11,
+    "ss": 32,
+    "vmess": 9,
+    "hysteria2": 3,
     "trojan": 15,
-    "socks5": 2
+    "socks5": 75
   }
 }
