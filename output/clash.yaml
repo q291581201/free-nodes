@@ -1,4 +1,4 @@
-# 更新时间：2026-12-10 01:25:07 UTC
+# 更新时间：2026-12-10 05:38:44 UTC
 # 节点 70 个，分组结构参照 ACL4SSR_Online_MultiCountry
 # 由 pipeline 自动生成，请勿手动修改
 mixed-port: 7890
@@ -7,56 +7,39 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 🇺🇸 US SS | 41ms | 516.5M
-  type: ss
-  server: 185.230.230.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇺🇸 US VMESS | 81ms | 335.3M
+  type: vmess
+  server: 162.251.60.97
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   udp: true
-- name: 🇺🇸 US SS | 46ms | 407.3M
+  tls: true
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+- name: 🇮🇳 IN SS | 43ms | 301.1M
   type: ss
-  server: 45.86.51.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 67.220.73.247
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: DGjtV63aPW3E
   udp: true
-- name: 🇺🇸 US SS | 78ms | 302.7M
-  type: ss
-  server: 193.151.163.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 72ms | 228.9M
-  type: ss
-  server: 149.40.57.138
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 86ms | 208.4M
-  type: ss
-  server: 149.40.57.133
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 65ms | 194.2M
+- name: 🇺🇸 US SS | 49ms | 282.3M
   type: ss
   server: 38.128.66.32
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 83ms | 189.4M
+- name: 🇺🇸 US SS | 44ms | 248.5M
   type: ss
-  server: 149.40.57.134
+  server: 185.230.230.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VMESS | 85ms | 171.3M
+- name: 🇺🇸 US VMESS | 66ms | 204.7M
   type: vmess
   server: 162.251.61.46
   port: 1270
@@ -67,91 +50,112 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 232ms | 166.9M
+- name: 🇺🇸 US SS | 75ms | 202.5M
   type: ss
-  server: 216.106.178.169
+  server: 193.151.163.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 82ms | 164.6M
+- name: 🇨🇦 CA SS | 46ms | 192.8M
+  type: ss
+  server: 137.184.174.93
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: 🇺🇸 US SS | 81ms | 180.5M
   type: ss
   server: 38.91.100.39
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 80ms | 162.2M
+- name: 🇺🇸 US SS | 165ms | 166.9M
+  type: ss
+  server: 216.106.178.169
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 77ms | 148.7M
   type: ss
   server: 193.151.160.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 SS | 86ms | 156.0M
-  type: ss
-  server: 169.197.140.247
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 80ms | 148.0M
+- name: 🇺🇸 US SS | 76ms | 145.6M
   type: ss
   server: 193.151.160.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 96ms | 139.3M
-  type: ss
-  server: 38.91.107.19
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 107ms | 132.6M
-  type: ss
-  server: 38.22.17.219
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 106ms | 131.0M
+- name: 🇺🇸 US SS | 102ms | 144.8M
   type: ss
   server: 38.121.43.231
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 104ms | 129.3M
+- name: 🇺🇸 US SS | 102ms | 143.3M
   type: ss
-  server: 149.40.57.135
+  server: 38.121.43.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 101ms | 127.4M
+- name: 🇺🇸 US SS | 102ms | 141.2M
+  type: ss
+  server: 38.22.17.219
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 98ms | 141.1M
   type: ss
   server: 38.22.17.139
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 105ms | 126.4M
+- name: 🇺🇸 US SS | 101ms | 140.4M
   type: ss
-  server: 38.22.17.214
+  server: 167.88.63.39
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 106ms | 122.9M
+- name: 🇺🇸 US SS | 44ms | 139.5M
   type: ss
-  server: 38.22.17.129
+  server: 45.86.51.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 VMESS | 553ms
+- name: 🌐 SS | 70ms | 138.8M
+  type: ss
+  server: 108.181.88.2
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: 6yzcGxLalx0T
+  udp: true
+- name: 🇺🇸 US SS | 83ms | 138.6M
+  type: ss
+  server: 38.91.107.57
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 91ms | 137.4M
+  type: ss
+  server: 38.91.107.188
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 VMESS | 366ms
   type: vmess
   server: 67.220.95.3
   port: 18000
@@ -160,14 +164,14 @@ proxies:
   cipher: auto
   udp: true
   skip-cert-verify: true
-- name: 🌐 SS | 63ms
+- name: 🌐 SS | 58ms | 2.4M
   type: ss
   server: 198.98.53.130
   port: 443
   cipher: chacha20-ietf-poly1305
   password: eDfN7SODQceIOmIAbtJJtK
   udp: true
-- name: 🌐 VLESS | 259ms
+- name: 🌐 VLESS | 256ms
   type: vless
   server: 198.202.211.1
   port: 2096
@@ -181,14 +185,14 @@ proxies:
     path: /eyJqdW5rIjoidUJSNEdPeWpZQWwwcyIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
     headers:
       Host: zyx4stgz71g3etl.zuga36jzvs.workers.dev
-- name: 🌐 SS | 1285ms
+- name: 🌐 SS | 1438ms
   type: ss
   server: 15.204.247.206
   port: 4444
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
   udp: true
-- name: 🇺🇸 US VMESS | 318ms
+- name: 🇺🇸 US VMESS | 245ms
   type: vmess
   server: 142.202.48.87
   port: 1270
@@ -199,7 +203,14 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🌐 VMESS | 234ms
+- name: 🌐 SS | 107ms
+  type: ss
+  server: 15.204.233.41
+  port: 8882
+  cipher: aes-256-gcm
+  password: kDWvXYZoTBcGkC4
+  udp: true
+- name: 🌐 VMESS | 168ms
   type: vmess
   server: 134.195.196.211
   port: 18000
@@ -208,7 +219,57 @@ proxies:
   cipher: auto
   udp: true
   skip-cert-verify: true
-- name: 🌐 VLESS | 113ms
+- name: 🇺🇸 US SS | 86ms | 114.2M
+  type: ss
+  server: 149.40.57.133
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 SS | 65ms | 53.1M
+  type: ss
+  server: 15.204.247.244
+  port: 443
+  cipher: aes-256-gcm
+  password: pKEW8JPByTVTLtM
+  udp: true
+- name: 🇺🇸 US SS | 75ms | 109.6M
+  type: ss
+  server: 149.40.57.138
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 83ms | 120.5M
+  type: ss
+  server: 149.40.57.134
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US VMESS | 2851ms
+  type: vmess
+  server: 104.18.0.1
+  port: 80
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  udp: true
+  servername: vmess.lbw666.dpdns.org
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /ws?ed=2048
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 🇺🇸 US SS | 93ms | 123.8M
+  type: ss
+  server: 149.40.57.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🌐 VLESS | 105ms
   type: vless
   server: 66.163.113.9
   port: 443
@@ -217,102 +278,49 @@ proxies:
   tls: true
   servername: kuruish.org
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 309ms
+- name: 🇺🇸 US SS | 215ms
   type: ss
   server: 38.64.138.135
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 113ms
-  type: ss
-  server: 172.111.36.123
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🌐 SS | 46ms
-  type: ss
-  server: 15.204.247.244
-  port: 443
-  cipher: aes-256-gcm
-  password: pKEW8JPByTVTLtM
-  udp: true
-- name: 🇺🇸 US SS | 103ms | 122.5M
+- name: 🇺🇸 US SS | 99ms | 130.3M
   type: ss
   server: 38.121.43.225
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 110ms
+- name: 🇺🇸 US SS | 101ms | 52.0M
   type: ss
-  server: 167.88.63.99
+  server: 38.22.17.214
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 108ms
+  type: ss
+  server: 172.111.36.123
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: 🇺🇸 US SS | 105ms
   type: ss
-  server: 167.88.63.39
+  server: 167.88.63.99
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 106ms | 121.3M
+- name: 🇺🇸 US SS | 103ms | 134.2M
   type: ss
-  server: 38.121.43.18
+  server: 38.22.17.129
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🌐 SS | 75ms | 112.9M
-  type: ss
-  server: 108.181.88.2
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6yzcGxLalx0T
-  udp: true
-- name: 🇺🇸 US SS | 88ms
-  type: ss
-  server: 38.91.107.57
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 142ms
-  type: ss
-  server: 173.244.56.6
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-  udp: true
-- name: 🌐 SS | 140ms
-  type: ss
-  server: 173.244.56.9
-  port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
-  udp: true
-- name: 🇺🇸 US SS | 124ms | 107.7M
-  type: ss
-  server: 38.143.66.146
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US VMESS | 137ms
-  type: vmess
-  server: 172.111.36.137
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 58ms
+- name: 🇹🇷 TR TROJAN | 40ms
   type: trojan
   server: 216.152.155.176
   port: 443
@@ -320,7 +328,7 @@ proxies:
   udp: true
   sni: blog.nextjobopportunityandclaimyouridealrole.com
   skip-cert-verify: true
-- name: '🇹🇷 TR TROJAN | 58ms #2'
+- name: 🇹🇷 TR TROJAN | 41ms
   type: trojan
   server: 216.152.155.23
   port: 443
@@ -328,14 +336,7 @@ proxies:
   udp: true
   sni: courses.nextjobopportunityandclaimyouridealrole.com
   skip-cert-verify: true
-- name: 🇮🇳 IN SS | 60ms
-  type: ss
-  server: 67.220.73.247
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: DGjtV63aPW3E
-  udp: true
-- name: 🇮🇳 IN TROJAN | 60ms
+- name: 🇮🇳 IN TROJAN | 42ms
   type: trojan
   server: 216.152.155.158
   port: 443
@@ -343,7 +344,7 @@ proxies:
   udp: true
   sni: resources.nextjobopportunityandclaimyouridealrole.com
   skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 67ms
+- name: 🇹🇷 TR TROJAN | 56ms
   type: trojan
   server: 170.101.101.53
   port: 443
@@ -351,7 +352,7 @@ proxies:
   udp: true
   sni: www.explorecreativejobsandenhanceyourcareerportfolio.com
   skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 73ms
+- name: 🇹🇷 TR TROJAN | 62ms
   type: trojan
   server: 216.152.147.74
   port: 443
@@ -359,7 +360,7 @@ proxies:
   udp: true
   sni: api.connectingpeoplewithgreatjobs.com
   skip-cert-verify: true
-- name: 🇩🇪 DE TROJAN | 85ms
+- name: 🇩🇪 DE TROJAN | 70ms
   type: trojan
   server: 216.152.147.85
   port: 443
@@ -367,14 +368,21 @@ proxies:
   udp: true
   sni: cdn.connectingpeoplewithgreatjobs.com
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 95ms
+- name: 🌐 SS | 81ms | 135.9M
   type: ss
-  server: 162.251.62.31
+  server: 169.197.140.247
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇷 TR TROJAN | 96ms
+- name: 🇺🇸 US SS | 89ms | 94.7M
+  type: ss
+  server: 38.91.107.19
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇹🇷 TR TROJAN | 93ms
   type: trojan
   server: 216.152.156.81
   port: 443
@@ -382,7 +390,14 @@ proxies:
   udp: true
   sni: www.healthcarejobshubenhancemedicalprofessionalskillstoday.com
   skip-cert-verify: true
-- name: 🇮🇳 IN TROJAN | 98ms
+- name: 🇺🇸 US SS | 94ms | 113.0M
+  type: ss
+  server: 162.251.62.31
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇮🇳 IN TROJAN | 94ms
   type: trojan
   server: 216.152.156.159
   port: 443
@@ -390,29 +405,21 @@ proxies:
   udp: true
   sni: resources.healthcarejobshubenhancemedicalprofessionalskillstoday.com
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 102ms
+- name: 🇺🇸 US SS | 103ms | 132.6M
   type: ss
-  server: 38.91.107.188
+  server: 66.163.125.120
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 103ms | 74.2M
+- name: 🇺🇸 US SS | 104ms | 74.2M
   type: ss
   server: 79.110.53.169
   port: 8080
   cipher: rc4-md5
   password: 14fFPrbezE3HDZzsMOr6
   udp: true
-- name: 🇩🇪 DE TROJAN | 106ms
-  type: trojan
-  server: 169.197.140.214
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  sni: courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com
-  skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 107ms
+- name: 🇹🇷 TR TROJAN | 104ms
   type: trojan
   server: 169.197.140.245
   port: 443
@@ -420,18 +427,15 @@ proxies:
   udp: true
   sni: www.discoverfreshgraduatejobsstartyourprofessionaljourney.com
   skip-cert-verify: true
-- name: 🇺🇸 US VMESS | 107ms
-  type: vmess
-  server: 162.251.60.97
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+- name: 🇩🇪 DE TROJAN | 104ms
+  type: trojan
+  server: 169.197.140.214
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
   udp: true
-  tls: true
-  servername: xmfhlpy.com
+  sni: courses.discoverfreshgraduatejobsstartyourprofessionaljourney.com
   skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 110ms
+- name: 🇹🇷 TR TROJAN | 106ms
   type: trojan
   server: 169.197.140.218
   port: 443
@@ -439,35 +443,7 @@ proxies:
   udp: true
   sni: learn.discoverfreshgraduatejobsstartyourprofessionaljourney.com
   skip-cert-verify: true
-- name: '🇺🇸 US SS | 110ms #2'
-  type: ss
-  server: 66.163.125.120
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 110ms | 98.9M
-  type: ss
-  server: 95.215.201.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '🇺🇸 US SS | 113ms #2'
-  type: ss
-  server: 84.20.27.183
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 117ms | 90.5M
-  type: ss
-  server: 23.150.152.38
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🌐 VMESS | 120ms
+- name: 🌐 VMESS | 107ms
   type: vmess
   server: 38.91.107.49
   port: 18000
@@ -477,7 +453,35 @@ proxies:
   udp: true
   servername: 38.91.107.49
   skip-cert-verify: true
-- name: 🇺🇸 US VMESS | 134ms
+- name: 🇺🇸 US SS | 112ms | 90.5M
+  type: ss
+  server: 23.150.152.38
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 113ms | 98.9M
+  type: ss
+  server: 95.215.201.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 115ms
+  type: ss
+  server: 84.20.27.183
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 116ms | 107.7M
+  type: ss
+  server: 38.143.66.146
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US VMESS | 129ms
   type: vmess
   server: 162.251.62.35
   port: 1270
@@ -488,7 +492,7 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇺🇸 US VMESS | 135ms
+- name: 🇺🇸 US VMESS | 131ms
   type: vmess
   server: 216.106.182.225
   port: 1270
@@ -499,22 +503,25 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 138ms
-  type: trojan
-  server: 66.163.112.13
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+- name: 🇺🇸 US VMESS | 133ms
+  type: vmess
+  server: 172.111.36.137
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   udp: true
-  sni: blog.unlockyourfuturefindyourperfectcareer.com
+  tls: true
+  servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🌐 SS | 138ms
+- name: 🇺🇸 US SS | 135ms
   type: ss
-  server: 15.204.233.41
-  port: 8882
+  server: 169.197.142.68
+  port: 19999
   cipher: aes-256-gcm
-  password: kDWvXYZoTBcGkC4
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VMESS | 138ms
+- name: 🇺🇸 US VMESS | 136ms
   type: vmess
   server: 172.111.36.147
   port: 1270
@@ -525,24 +532,9 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇹🇷 TR TROJAN | 140ms
-  type: trojan
-  server: 66.163.112.121
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  udp: true
-  sni: www.unlockyourfuturefindyourperfectcareer.com
-  skip-cert-verify: true
-- name: 🇺🇸 US SS | 140ms
-  type: ss
-  server: 169.197.142.68
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US VMESS | 147ms
+- name: 🇺🇸 US VMESS | 139ms
   type: vmess
-  server: 167.88.63.47
+  server: 162.251.62.44
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -551,9 +543,23 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇺🇸 US VMESS | 149ms
+- name: 🌐 SS | 141ms
+  type: ss
+  server: 173.244.56.9
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
+- name: 🇺🇸 US SS | 141ms
+  type: ss
+  server: 173.244.56.6
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
+- name: 🇺🇸 US VMESS | 142ms
   type: vmess
-  server: 162.251.62.44
+  server: 162.251.62.42
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -566,76 +572,76 @@ proxy-groups:
 - name: ☑️ 手动切换
   type: select
   proxies:
-  - 🇺🇸 US SS | 41ms | 516.5M
-  - 🇺🇸 US SS | 46ms | 407.3M
-  - 🇺🇸 US SS | 78ms | 302.7M
-  - 🇺🇸 US SS | 72ms | 228.9M
-  - 🇺🇸 US SS | 86ms | 208.4M
-  - 🇺🇸 US SS | 65ms | 194.2M
-  - 🇺🇸 US SS | 83ms | 189.4M
-  - 🇺🇸 US VMESS | 85ms | 171.3M
-  - 🇺🇸 US SS | 232ms | 166.9M
-  - 🇺🇸 US SS | 82ms | 164.6M
-  - 🇺🇸 US SS | 80ms | 162.2M
-  - 🌐 SS | 86ms | 156.0M
-  - 🇺🇸 US SS | 80ms | 148.0M
-  - 🇺🇸 US SS | 96ms | 139.3M
-  - 🇺🇸 US SS | 107ms | 132.6M
-  - 🇺🇸 US SS | 106ms | 131.0M
-  - 🇺🇸 US SS | 104ms | 129.3M
-  - 🇺🇸 US SS | 101ms | 127.4M
-  - 🇺🇸 US SS | 105ms | 126.4M
-  - 🇺🇸 US SS | 106ms | 122.9M
-  - 🌐 VMESS | 553ms
-  - 🌐 SS | 63ms
-  - 🌐 VLESS | 259ms
-  - 🌐 SS | 1285ms
-  - 🇺🇸 US VMESS | 318ms
-  - 🌐 VMESS | 234ms
-  - 🌐 VLESS | 113ms
-  - 🇺🇸 US SS | 309ms
-  - 🇺🇸 US SS | 113ms
-  - 🌐 SS | 46ms
-  - 🇺🇸 US SS | 103ms | 122.5M
-  - 🇺🇸 US SS | 110ms
+  - 🇺🇸 US VMESS | 81ms | 335.3M
+  - 🇮🇳 IN SS | 43ms | 301.1M
+  - 🇺🇸 US SS | 49ms | 282.3M
+  - 🇺🇸 US SS | 44ms | 248.5M
+  - 🇺🇸 US VMESS | 66ms | 204.7M
+  - 🇺🇸 US SS | 75ms | 202.5M
+  - 🇨🇦 CA SS | 46ms | 192.8M
+  - 🇺🇸 US SS | 81ms | 180.5M
+  - 🇺🇸 US SS | 165ms | 166.9M
+  - 🇺🇸 US SS | 77ms | 148.7M
+  - 🇺🇸 US SS | 76ms | 145.6M
+  - 🇺🇸 US SS | 102ms | 144.8M
+  - 🇺🇸 US SS | 102ms | 143.3M
+  - 🇺🇸 US SS | 102ms | 141.2M
+  - 🇺🇸 US SS | 98ms | 141.1M
+  - 🇺🇸 US SS | 101ms | 140.4M
+  - 🇺🇸 US SS | 44ms | 139.5M
+  - 🌐 SS | 70ms | 138.8M
+  - 🇺🇸 US SS | 83ms | 138.6M
+  - 🇺🇸 US SS | 91ms | 137.4M
+  - 🌐 VMESS | 366ms
+  - 🌐 SS | 58ms | 2.4M
+  - 🌐 VLESS | 256ms
+  - 🌐 SS | 1438ms
+  - 🇺🇸 US VMESS | 245ms
+  - 🌐 SS | 107ms
+  - 🌐 VMESS | 168ms
+  - 🇺🇸 US SS | 86ms | 114.2M
+  - 🌐 SS | 65ms | 53.1M
+  - 🇺🇸 US SS | 75ms | 109.6M
+  - 🇺🇸 US SS | 83ms | 120.5M
+  - 🇺🇸 US VMESS | 2851ms
+  - 🇺🇸 US SS | 93ms | 123.8M
+  - 🌐 VLESS | 105ms
+  - 🇺🇸 US SS | 215ms
+  - 🇺🇸 US SS | 99ms | 130.3M
+  - 🇺🇸 US SS | 101ms | 52.0M
+  - 🇺🇸 US SS | 108ms
   - 🇺🇸 US SS | 105ms
-  - 🇺🇸 US SS | 106ms | 121.3M
-  - 🌐 SS | 75ms | 112.9M
-  - 🇺🇸 US SS | 88ms
-  - 🇺🇸 US SS | 142ms
-  - 🌐 SS | 140ms
-  - 🇺🇸 US SS | 124ms | 107.7M
-  - 🇺🇸 US VMESS | 137ms
-  - 🇹🇷 TR TROJAN | 58ms
-  - '🇹🇷 TR TROJAN | 58ms #2'
-  - 🇮🇳 IN SS | 60ms
-  - 🇮🇳 IN TROJAN | 60ms
-  - 🇹🇷 TR TROJAN | 67ms
-  - 🇹🇷 TR TROJAN | 73ms
-  - 🇩🇪 DE TROJAN | 85ms
-  - 🇺🇸 US SS | 95ms
-  - 🇹🇷 TR TROJAN | 96ms
-  - 🇮🇳 IN TROJAN | 98ms
-  - 🇺🇸 US SS | 102ms
-  - 🇺🇸 US SS | 103ms | 74.2M
-  - 🇩🇪 DE TROJAN | 106ms
-  - 🇹🇷 TR TROJAN | 107ms
-  - 🇺🇸 US VMESS | 107ms
-  - 🇹🇷 TR TROJAN | 110ms
-  - '🇺🇸 US SS | 110ms #2'
-  - 🇺🇸 US SS | 110ms | 98.9M
-  - '🇺🇸 US SS | 113ms #2'
-  - 🇺🇸 US SS | 117ms | 90.5M
-  - 🌐 VMESS | 120ms
-  - 🇺🇸 US VMESS | 134ms
-  - 🇺🇸 US VMESS | 135ms
-  - 🇹🇷 TR TROJAN | 138ms
-  - 🌐 SS | 138ms
-  - 🇺🇸 US VMESS | 138ms
-  - 🇹🇷 TR TROJAN | 140ms
-  - 🇺🇸 US SS | 140ms
-  - 🇺🇸 US VMESS | 147ms
-  - 🇺🇸 US VMESS | 149ms
+  - 🇺🇸 US SS | 103ms | 134.2M
+  - 🇹🇷 TR TROJAN | 40ms
+  - 🇹🇷 TR TROJAN | 41ms
+  - 🇮🇳 IN TROJAN | 42ms
+  - 🇹🇷 TR TROJAN | 56ms
+  - 🇹🇷 TR TROJAN | 62ms
+  - 🇩🇪 DE TROJAN | 70ms
+  - 🌐 SS | 81ms | 135.9M
+  - 🇺🇸 US SS | 89ms | 94.7M
+  - 🇹🇷 TR TROJAN | 93ms
+  - 🇺🇸 US SS | 94ms | 113.0M
+  - 🇮🇳 IN TROJAN | 94ms
+  - 🇺🇸 US SS | 103ms | 132.6M
+  - 🇺🇸 US SS | 104ms | 74.2M
+  - 🇹🇷 TR TROJAN | 104ms
+  - 🇩🇪 DE TROJAN | 104ms
+  - 🇹🇷 TR TROJAN | 106ms
+  - 🌐 VMESS | 107ms
+  - 🇺🇸 US SS | 112ms | 90.5M
+  - 🇺🇸 US SS | 113ms | 98.9M
+  - 🇺🇸 US SS | 115ms
+  - 🇺🇸 US SS | 116ms | 107.7M
+  - 🇺🇸 US VMESS | 129ms
+  - 🇺🇸 US VMESS | 131ms
+  - 🇺🇸 US VMESS | 133ms
+  - 🇺🇸 US SS | 135ms
+  - 🇺🇸 US VMESS | 136ms
+  - 🇺🇸 US VMESS | 139ms
+  - 🌐 SS | 141ms
+  - 🇺🇸 US SS | 141ms
+  - 🇺🇸 US VMESS | 142ms
 - name: ♻️ 自动选择
   type: url-test
   url: http://cp.cloudflare.com/generate_204
@@ -643,76 +649,76 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇺🇸 US SS | 41ms | 516.5M
-  - 🇺🇸 US SS | 46ms | 407.3M
-  - 🇺🇸 US SS | 78ms | 302.7M
-  - 🇺🇸 US SS | 72ms | 228.9M
-  - 🇺🇸 US SS | 86ms | 208.4M
-  - 🇺🇸 US SS | 65ms | 194.2M
-  - 🇺🇸 US SS | 83ms | 189.4M
-  - 🇺🇸 US VMESS | 85ms | 171.3M
-  - 🇺🇸 US SS | 232ms | 166.9M
-  - 🇺🇸 US SS | 82ms | 164.6M
-  - 🇺🇸 US SS | 80ms | 162.2M
-  - 🌐 SS | 86ms | 156.0M
-  - 🇺🇸 US SS | 80ms | 148.0M
-  - 🇺🇸 US SS | 96ms | 139.3M
-  - 🇺🇸 US SS | 107ms | 132.6M
-  - 🇺🇸 US SS | 106ms | 131.0M
-  - 🇺🇸 US SS | 104ms | 129.3M
-  - 🇺🇸 US SS | 101ms | 127.4M
-  - 🇺🇸 US SS | 105ms | 126.4M
-  - 🇺🇸 US SS | 106ms | 122.9M
-  - 🌐 VMESS | 553ms
-  - 🌐 SS | 63ms
-  - 🌐 VLESS | 259ms
-  - 🌐 SS | 1285ms
-  - 🇺🇸 US VMESS | 318ms
-  - 🌐 VMESS | 234ms
-  - 🌐 VLESS | 113ms
-  - 🇺🇸 US SS | 309ms
-  - 🇺🇸 US SS | 113ms
-  - 🌐 SS | 46ms
-  - 🇺🇸 US SS | 103ms | 122.5M
-  - 🇺🇸 US SS | 110ms
+  - 🇺🇸 US VMESS | 81ms | 335.3M
+  - 🇮🇳 IN SS | 43ms | 301.1M
+  - 🇺🇸 US SS | 49ms | 282.3M
+  - 🇺🇸 US SS | 44ms | 248.5M
+  - 🇺🇸 US VMESS | 66ms | 204.7M
+  - 🇺🇸 US SS | 75ms | 202.5M
+  - 🇨🇦 CA SS | 46ms | 192.8M
+  - 🇺🇸 US SS | 81ms | 180.5M
+  - 🇺🇸 US SS | 165ms | 166.9M
+  - 🇺🇸 US SS | 77ms | 148.7M
+  - 🇺🇸 US SS | 76ms | 145.6M
+  - 🇺🇸 US SS | 102ms | 144.8M
+  - 🇺🇸 US SS | 102ms | 143.3M
+  - 🇺🇸 US SS | 102ms | 141.2M
+  - 🇺🇸 US SS | 98ms | 141.1M
+  - 🇺🇸 US SS | 101ms | 140.4M
+  - 🇺🇸 US SS | 44ms | 139.5M
+  - 🌐 SS | 70ms | 138.8M
+  - 🇺🇸 US SS | 83ms | 138.6M
+  - 🇺🇸 US SS | 91ms | 137.4M
+  - 🌐 VMESS | 366ms
+  - 🌐 SS | 58ms | 2.4M
+  - 🌐 VLESS | 256ms
+  - 🌐 SS | 1438ms
+  - 🇺🇸 US VMESS | 245ms
+  - 🌐 SS | 107ms
+  - 🌐 VMESS | 168ms
+  - 🇺🇸 US SS | 86ms | 114.2M
+  - 🌐 SS | 65ms | 53.1M
+  - 🇺🇸 US SS | 75ms | 109.6M
+  - 🇺🇸 US SS | 83ms | 120.5M
+  - 🇺🇸 US VMESS | 2851ms
+  - 🇺🇸 US SS | 93ms | 123.8M
+  - 🌐 VLESS | 105ms
+  - 🇺🇸 US SS | 215ms
+  - 🇺🇸 US SS | 99ms | 130.3M
+  - 🇺🇸 US SS | 101ms | 52.0M
+  - 🇺🇸 US SS | 108ms
   - 🇺🇸 US SS | 105ms
-  - 🇺🇸 US SS | 106ms | 121.3M
-  - 🌐 SS | 75ms | 112.9M
-  - 🇺🇸 US SS | 88ms
-  - 🇺🇸 US SS | 142ms
-  - 🌐 SS | 140ms
-  - 🇺🇸 US SS | 124ms | 107.7M
-  - 🇺🇸 US VMESS | 137ms
-  - 🇹🇷 TR TROJAN | 58ms
-  - '🇹🇷 TR TROJAN | 58ms #2'
-  - 🇮🇳 IN SS | 60ms
-  - 🇮🇳 IN TROJAN | 60ms
-  - 🇹🇷 TR TROJAN | 67ms
-  - 🇹🇷 TR TROJAN | 73ms
-  - 🇩🇪 DE TROJAN | 85ms
-  - 🇺🇸 US SS | 95ms
-  - 🇹🇷 TR TROJAN | 96ms
-  - 🇮🇳 IN TROJAN | 98ms
-  - 🇺🇸 US SS | 102ms
-  - 🇺🇸 US SS | 103ms | 74.2M
-  - 🇩🇪 DE TROJAN | 106ms
-  - 🇹🇷 TR TROJAN | 107ms
-  - 🇺🇸 US VMESS | 107ms
-  - 🇹🇷 TR TROJAN | 110ms
-  - '🇺🇸 US SS | 110ms #2'
-  - 🇺🇸 US SS | 110ms | 98.9M
-  - '🇺🇸 US SS | 113ms #2'
-  - 🇺🇸 US SS | 117ms | 90.5M
-  - 🌐 VMESS | 120ms
-  - 🇺🇸 US VMESS | 134ms
-  - 🇺🇸 US VMESS | 135ms
-  - 🇹🇷 TR TROJAN | 138ms
-  - 🌐 SS | 138ms
-  - 🇺🇸 US VMESS | 138ms
-  - 🇹🇷 TR TROJAN | 140ms
-  - 🇺🇸 US SS | 140ms
-  - 🇺🇸 US VMESS | 147ms
-  - 🇺🇸 US VMESS | 149ms
+  - 🇺🇸 US SS | 103ms | 134.2M
+  - 🇹🇷 TR TROJAN | 40ms
+  - 🇹🇷 TR TROJAN | 41ms
+  - 🇮🇳 IN TROJAN | 42ms
+  - 🇹🇷 TR TROJAN | 56ms
+  - 🇹🇷 TR TROJAN | 62ms
+  - 🇩🇪 DE TROJAN | 70ms
+  - 🌐 SS | 81ms | 135.9M
+  - 🇺🇸 US SS | 89ms | 94.7M
+  - 🇹🇷 TR TROJAN | 93ms
+  - 🇺🇸 US SS | 94ms | 113.0M
+  - 🇮🇳 IN TROJAN | 94ms
+  - 🇺🇸 US SS | 103ms | 132.6M
+  - 🇺🇸 US SS | 104ms | 74.2M
+  - 🇹🇷 TR TROJAN | 104ms
+  - 🇩🇪 DE TROJAN | 104ms
+  - 🇹🇷 TR TROJAN | 106ms
+  - 🌐 VMESS | 107ms
+  - 🇺🇸 US SS | 112ms | 90.5M
+  - 🇺🇸 US SS | 113ms | 98.9M
+  - 🇺🇸 US SS | 115ms
+  - 🇺🇸 US SS | 116ms | 107.7M
+  - 🇺🇸 US VMESS | 129ms
+  - 🇺🇸 US VMESS | 131ms
+  - 🇺🇸 US VMESS | 133ms
+  - 🇺🇸 US SS | 135ms
+  - 🇺🇸 US VMESS | 136ms
+  - 🇺🇸 US VMESS | 139ms
+  - 🌐 SS | 141ms
+  - 🇺🇸 US SS | 141ms
+  - 🇺🇸 US VMESS | 142ms
 - name: 🇺🇲 美国节点
   type: load-balance
   url: http://cp.cloudflare.com/generate_204
@@ -720,50 +726,51 @@ proxy-groups:
   strategy: consistent-hashing
   lazy: true
   proxies:
-  - 🇺🇸 US SS | 41ms | 516.5M
-  - 🇺🇸 US SS | 46ms | 407.3M
-  - 🇺🇸 US SS | 78ms | 302.7M
-  - 🇺🇸 US SS | 72ms | 228.9M
-  - 🇺🇸 US SS | 86ms | 208.4M
-  - 🇺🇸 US SS | 65ms | 194.2M
-  - 🇺🇸 US SS | 83ms | 189.4M
-  - 🇺🇸 US VMESS | 85ms | 171.3M
-  - 🇺🇸 US SS | 232ms | 166.9M
-  - 🇺🇸 US SS | 82ms | 164.6M
-  - 🇺🇸 US SS | 80ms | 162.2M
-  - 🇺🇸 US SS | 80ms | 148.0M
-  - 🇺🇸 US SS | 96ms | 139.3M
-  - 🇺🇸 US SS | 107ms | 132.6M
-  - 🇺🇸 US SS | 106ms | 131.0M
-  - 🇺🇸 US SS | 104ms | 129.3M
-  - 🇺🇸 US SS | 101ms | 127.4M
-  - 🇺🇸 US SS | 105ms | 126.4M
-  - 🇺🇸 US SS | 106ms | 122.9M
-  - 🇺🇸 US VMESS | 318ms
-  - 🇺🇸 US SS | 309ms
-  - 🇺🇸 US SS | 113ms
-  - 🇺🇸 US SS | 103ms | 122.5M
-  - 🇺🇸 US SS | 110ms
+  - 🇺🇸 US VMESS | 81ms | 335.3M
+  - 🇺🇸 US SS | 49ms | 282.3M
+  - 🇺🇸 US SS | 44ms | 248.5M
+  - 🇺🇸 US VMESS | 66ms | 204.7M
+  - 🇺🇸 US SS | 75ms | 202.5M
+  - 🇺🇸 US SS | 81ms | 180.5M
+  - 🇺🇸 US SS | 165ms | 166.9M
+  - 🇺🇸 US SS | 77ms | 148.7M
+  - 🇺🇸 US SS | 76ms | 145.6M
+  - 🇺🇸 US SS | 102ms | 144.8M
+  - 🇺🇸 US SS | 102ms | 143.3M
+  - 🇺🇸 US SS | 102ms | 141.2M
+  - 🇺🇸 US SS | 98ms | 141.1M
+  - 🇺🇸 US SS | 101ms | 140.4M
+  - 🇺🇸 US SS | 44ms | 139.5M
+  - 🇺🇸 US SS | 83ms | 138.6M
+  - 🇺🇸 US SS | 91ms | 137.4M
+  - 🇺🇸 US VMESS | 245ms
+  - 🇺🇸 US SS | 86ms | 114.2M
+  - 🇺🇸 US SS | 75ms | 109.6M
+  - 🇺🇸 US SS | 83ms | 120.5M
+  - 🇺🇸 US VMESS | 2851ms
+  - 🇺🇸 US SS | 93ms | 123.8M
+  - 🇺🇸 US SS | 215ms
+  - 🇺🇸 US SS | 99ms | 130.3M
+  - 🇺🇸 US SS | 101ms | 52.0M
+  - 🇺🇸 US SS | 108ms
   - 🇺🇸 US SS | 105ms
-  - 🇺🇸 US SS | 106ms | 121.3M
-  - 🇺🇸 US SS | 88ms
-  - 🇺🇸 US SS | 142ms
-  - 🇺🇸 US SS | 124ms | 107.7M
-  - 🇺🇸 US VMESS | 137ms
-  - 🇺🇸 US SS | 95ms
-  - 🇺🇸 US SS | 102ms
-  - 🇺🇸 US SS | 103ms | 74.2M
-  - 🇺🇸 US VMESS | 107ms
-  - '🇺🇸 US SS | 110ms #2'
-  - 🇺🇸 US SS | 110ms | 98.9M
-  - '🇺🇸 US SS | 113ms #2'
-  - 🇺🇸 US SS | 117ms | 90.5M
-  - 🇺🇸 US VMESS | 134ms
-  - 🇺🇸 US VMESS | 135ms
-  - 🇺🇸 US VMESS | 138ms
-  - 🇺🇸 US SS | 140ms
-  - 🇺🇸 US VMESS | 147ms
-  - 🇺🇸 US VMESS | 149ms
+  - 🇺🇸 US SS | 103ms | 134.2M
+  - 🇺🇸 US SS | 89ms | 94.7M
+  - 🇺🇸 US SS | 94ms | 113.0M
+  - 🇺🇸 US SS | 103ms | 132.6M
+  - 🇺🇸 US SS | 104ms | 74.2M
+  - 🇺🇸 US SS | 112ms | 90.5M
+  - 🇺🇸 US SS | 113ms | 98.9M
+  - 🇺🇸 US SS | 115ms
+  - 🇺🇸 US SS | 116ms | 107.7M
+  - 🇺🇸 US VMESS | 129ms
+  - 🇺🇸 US VMESS | 131ms
+  - 🇺🇸 US VMESS | 133ms
+  - 🇺🇸 US SS | 135ms
+  - 🇺🇸 US VMESS | 136ms
+  - 🇺🇸 US VMESS | 139ms
+  - 🇺🇸 US SS | 141ms
+  - 🇺🇸 US VMESS | 142ms
 - name: 🚀 节点选择
   type: select
   proxies:
