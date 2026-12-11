@@ -262,20 +262,36 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
         github_ok = sum(1 for node in candidates if node.github_ok)
         print(f"  GitHub 可达：{github_ok} 个")
 
-        speed_url = cfg.get("speed_url", "")
+        speed_url = str(cfg.get("speed_url") or "").strip()
+        speed_urls = ([speed_url] if speed_url else []) + [
+            str(u).strip() for u in (cfg.get("speed_urls") or []) if str(u).strip()
+        ]
         targets = candidates[: int(cfg.get("speed_top_n", 40))]
-        if speed_url and targets:
+        if speed_urls and targets:
             speed_seconds = float(cfg.get("speed_seconds", 8))
             speed_bytes = int(cfg.get("speed_max_bytes", 8_000_000))
-            print(f"[3/3] 吞吐测速：{len(targets)} 个节点")
-            for index, node in enumerate(targets, start=1):
-                node.speed_mbps = await probe.speed(
-                    node.name, speed_url, speed_seconds, speed_bytes
+            # 先用最快的节点试一轮，挑出真正能下的测速目标，
+            # 否则某个目标被墙时会所有节点都测出 0Mbps
+            target = ""
+            for url in speed_urls:
+                probe_ms = await probe.speed(
+                    targets[0].name, url, min(speed_seconds, 4.0), speed_bytes
                 )
-                print(
-                    f"  {index}/{len(targets)} {node.type} {node.server}:{node.port} "
-                    f"{node.delay:.0f}ms {node.speed_mbps:.2f}Mbps"
-                )
+                if probe_ms > 0:
+                    target = url
+                    break
+            if not target:
+                print("[3/3] 测速目标全部不可用，跳过吞吐测试")
+            else:
+                print(f"[3/3] 吞吐测速：{len(targets)} 个节点（目标 {target}）")
+                for index, node in enumerate(targets, start=1):
+                    node.speed_mbps = await probe.speed(
+                        node.name, target, speed_seconds, speed_bytes
+                    )
+                    print(
+                        f"  {index}/{len(targets)} {node.type} {node.server}:{node.port} "
+                        f"{node.delay:.0f}ms {node.speed_mbps:.2f}Mbps"
+                    )
     return candidates
 
 

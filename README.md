@@ -51,6 +51,8 @@
 
 GitHub Actions 每 30 分钟跑一次，流程是：采集公开源 → 去重 → mihomo 三轮延迟测试 → GitHub 可达性 → 吞吐测速 → 生成订阅。
 
+吞吐测速目标按 `probe.speed_urls` 顺序回退（speed.cloudflare → cachefly → ovh），先用最快的节点探一轮挑出真正能下载的那个；三个都不通就跳过测速，不会把节点全记成 0Mbps。想要最准的吞吐数据，可以放一个自有静态文件（例如 `https://speed.自己的域名/10mb.bin`，把该子域 CNAME 到 Vercel / OSS 之类静态托管）并加到列表最前面。
+
 结果写入 `output/clash.yaml`、`output/socks5.yaml` 和 `output/summary.json`，后者记录本轮采集数、存活数、各分组数量和协议分布。
 
 上一轮订阅里的节点会被读回来一起重测，避免某个节点这轮没被采集到就直接丢失。

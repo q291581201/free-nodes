@@ -43,7 +43,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **reality 节点必须带 `reality-opts`**：vless 的 `pbk`/`sid` 解析成 `reality-opts.public-key` / `short-id`，缺 `public-key` 的 reality 节点直接判为不可用，否则一定握手失败。
 - **延迟探测默认用 `http://cp.cloudflare.com/generate_204`**：比 https 目标通过率高，https 留给 GitHub 可达性那一步。
 - **写配置前必须校验**：`mihomo -t -f` 失败时用二分法定位并剔除坏节点（`MihomoProbe._filter_valid`），一个非法代理会让整份配置加载失败。
-- **筛选阈值在 `probe` 段**：`max_delay_ms`、`min_success_rate`、`speed_top_n`（只对延迟最好的前 N 个测吞吐，控制耗时）。
+- **筛选阈值在 `probe` 段**：`max_delay_ms`、`min_success_rate`、`speed_top_n`（只对延迟最好的前 N 个测吞吐，控制耗时）。测速目标用 `speed_urls` 列表按序回退（cloudflare → cachefly → ovh），先用最快的节点探一轮挑出真能下的那个；目标全不通时跳过吞吐测试，别让所有节点都记成 0Mbps。想最准就把自有静态文件（如 `https://speed.你的域名/10mb.bin`，域名 CNAME 到 Vercel/OSS）放在列表最前面。
 - **先复用上次订阅**：`load_previous` 读回 `output/clash.yaml` 里的节点，和新采的节点合并后一起测活，旧节点排在最前面、优先占用 `max_nodes` 配额，避免上次还能用的节点这轮没采到就被覆盖丢失。`output.reuse_previous: false` 可关闭；旧节点最多占 `max_nodes / 5`（不低于 20），防止把配额吃光。
 - **按来源轮流取**：`interleave_by_source` 在去重前把各源节点交叉排列，`max_nodes` 截断时每个源都能分到配额。顺序拼接会让第一个大源吃掉全部配额，不要退回去。
 - **`max_nodes` 是耗时的唯一开关**：测活时间约等于 `节点数 × 轮数 / 并发 × 超时`，302 个节点 3 轮约 3 分钟。加源之后优先调这个，但别指望靠加节点提升产出——免费节点存活率只有个位数。

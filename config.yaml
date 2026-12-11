@@ -75,7 +75,13 @@ probe:
   max_nodes: 800            # 单次最多测这么多节点，控制耗时（各源轮流取，不会被大源独占）
   latency_url: http://cp.cloudflare.com/generate_204
   github_url: https://github.com
-  speed_url: https://speed.cloudflare.com/__down?bytes=10000000
+  # 测速目标，按顺序试，用最快的节点挑出第一个真能下的（都被墙时跳过吞吐测试）。
+  # 想更准就把自有静态文件放最前面，例如 https://speed.你的域名/10mb.bin
+  speed_url: ""
+  speed_urls:
+    - https://speed.cloudflare.com/__down?bytes=10000000
+    - https://cachefly.cachefly.net/10mb.test
+    - https://proof.ovh.net/files/10Mb.dat
   speed_seconds: 8          # 单个节点测速最长耗时
   speed_max_bytes: 8000000
   speed_top_n: 40           # 只对延迟最好的前 N 个节点测吞吐
