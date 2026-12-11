@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Speed Anchor</title>
+    <style>
+      :root { color-scheme: dark; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0d1117;
+        color: #e6edf3;
+        font: 15px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+      main { width: min(680px, 92vw); padding: 32px 0; }
+      h1 { margin: 0 0 4px; font-size: 20px; }
+      p { color: #9da7b3; margin: 6px 0 18px; }
+      code, pre {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        background: #161b22;
+        border: 1px solid #21262d;
+        border-radius: 8px;
+      }
+      code { padding: 1px 6px; font-size: 13px; }
+      pre { padding: 14px 16px; overflow-x: auto; font-size: 12.5px; color: #c9d1d9; }
+      a { color: #58a6ff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Speed Anchor</h1>
+      <p>给节点测速流水线用的固定大小下载文件，<code>Cache-Control: no-store</code>，内容不可压缩。</p>
+      <pre>直达地址  /speed.bin
+兼容别名  /10mb.bin（307 到 /speed.bin）
+
+配置片段（config.yaml → probe.speed_urls 第一项）：
+
+  speed_urls:
+    - https://这是你的域名/speed.bin
+    - https://speed.cloudflare.com/__down?bytes=10000000</pre>
+      <p>自测：<code>curl -o NUL -w "%{speed_download}\n" https://这是你的域名/speed.bin</code></p>
+    </main>
+  </body>
+</html>

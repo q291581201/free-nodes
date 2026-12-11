@@ -1,0 +1,4 @@
+# 构建产物，每次部署由 gen.js 重新生成，不要提交
+public/speed.bin
+node_modules
+.vercel

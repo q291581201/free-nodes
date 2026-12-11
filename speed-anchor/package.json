@@ -1,0 +1,9 @@
+{
+  "name": "speed-anchor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "给 free-nodes 流水线用的固定大小测速文件（Vercel 静态托管）",
+  "scripts": {
+    "build": "node gen.js"
+  }
+}
