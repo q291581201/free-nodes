@@ -341,7 +341,9 @@ async def collect_proxy_pools(
     return unique[:limit]
 
 
-async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
+async def collect_all(
+    cfg: dict[str, Any], token: str, with_nodes: bool = True, with_proxies: bool = True
+) -> list[Node]:
     sources = cfg.get("sources") or {}
     timeout = httpx.Timeout(20.0, connect=10.0)
     async with httpx.AsyncClient(
@@ -350,27 +352,32 @@ async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
         verify=False,
         follow_redirects=True,
     ) as client:
-        tasks = [
-            collect_subscriptions(
-                client, sources.get("subscriptions") or [], sources.get("mirror") or ""
-            ),
-            collect_telegram(
-                client,
-                sources.get("telegram") or [],
-                int(sources.get("telegram_pages", 1)),
-            ),
-            collect_proxy_pools(
-                client, sources.get("proxy_pools") or {}, sources.get("mirror") or ""
-            ),
-        ]
-        gh = sources.get("github_search") or {}
-        if gh.get("enabled"):
-            tasks.append(
-                collect_github_search(
+        tasks = []
+        if with_nodes:
+            tasks += [
+                collect_subscriptions(
+                    client, sources.get("subscriptions") or [], sources.get("mirror") or ""
+                ),
+                collect_telegram(
                     client,
-                    token,
-                    gh.get("queries") or [],
-                    int(gh.get("max_items_per_query", 8)),
+                    sources.get("telegram") or [],
+                    int(sources.get("telegram_pages", 1)),
+                ),
+            ]
+            gh = sources.get("github_search") or {}
+            if gh.get("enabled"):
+                tasks.append(
+                    collect_github_search(
+                        client,
+                        token,
+                        gh.get("queries") or [],
+                        int(gh.get("max_items_per_query", 8)),
+                    )
+                )
+        if with_proxies:
+            tasks.append(
+                collect_proxy_pools(
+                    client, sources.get("proxy_pools") or {}, sources.get("mirror") or ""
                 )
             )
         results = await asyncio.gather(*tasks)

@@ -169,9 +169,14 @@ def load_config(path: Path) -> dict[str, Any]:
         return yaml.safe_load(handle) or {}
 
 
-async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
+async def run(cfg: dict[str, Any], skip_probe: bool, mode: str = "all") -> int:
+    if mode == "proxies":
+        return await run_proxies(cfg)
+
     print("== 采集 ==")
-    collected = await collect_all(cfg, os.environ.get("GITHUB_TOKEN", ""))
+    collected = await collect_all(
+        cfg, os.environ.get("GITHUB_TOKEN", ""), with_proxies=mode != "nodes"
+    )
     sources = cfg.get("sources") or {}
     if sources.get("cdn_only"):
         before = len(collected)
@@ -274,8 +279,6 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
             )
 
     config = build_config(video, web, backup, cfg)
-    # 公共代理只出现在独立订阅里，主订阅不带任何 socks5 节点
-    proxy_config = build_proxy_config(public_alive, cfg)
     summary = {
         "updated_at": now_iso(),
         "collected": len(collected),
@@ -286,15 +289,60 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         "web": len(web),
         "backup": len(backup),
         "public": len(public_alive),
-        "protocols": _protocol_stats(video + web + backup + public_alive),
+        "protocols": _protocol_stats(video + web + backup),
     }
-    write_outputs(config, summary, cfg, proxy_config)
+    if mode == "nodes":
+        # 公共代理交给独立的 proxies workflow，这里连 socks5.yaml 都不碰
+        write_outputs(config, summary, cfg)
+    else:
+        # 公共代理只出现在独立订阅里，主订阅不带任何 socks5 节点
+        write_outputs(config, summary, cfg, build_proxy_config(public_alive, cfg))
 
     print("== 结果 ==")
     print(f"  采集 {summary['collected']} / 去重 {summary['deduped']} / 存活 {summary['alive']}")
     print(f"  视频组 {summary['video']} / GitHub 组 {summary['web']} / 备用 {summary['backup']}")
     print(f"  公共代理 {summary['public']} 个（只进独立订阅 socks5.yaml）")
     print(f"  协议分布 {summary['protocols']}")
+    return 0
+
+
+async def run_proxies(cfg: dict[str, Any]) -> int:
+    """只跑公共 SOCKS5：采集 → TCP 预筛 → 测活 → 反查地区 → 写 socks5.yaml。
+    完全独立于主订阅（不读历史池、不加历史池、不碰 clash.yaml / pool.json）。"""
+    print("== 采集公共代理 ==")
+    collected = await collect_all(cfg, "", with_nodes=False, with_proxies=True)
+    nodes = dedupe(interleave_by_source(collected))
+    print(f"采集 {len(collected)} 个，去重后 {len(nodes)} 个")
+    if not nodes:
+        print("没有采到公共代理，检查 config.yaml 里的 sources.proxy_pools")
+        return 1
+
+    nodes = tcp_prefilter(nodes, cfg)
+    ready, binary = kernel_ready(cfg)
+    if not ready:
+        print(binary)
+        return 2
+
+    # 免费 socks5 抖动大，放宽延迟上限与成功率下限，否则几乎全被筛掉
+    proxy_probe = dict(cfg.get("probe") or {})
+    proxy_probe.update(
+        {"rounds": 2, "speed_url": "", "max_delay_ms": 4000, "min_success_rate": 0.5}
+    )
+    alive = await probe_nodes(nodes, binary, proxy_probe)
+    await detect_regions(alive)
+    print(
+        f"  可用 {len(alive)} / {len(nodes)} 个"
+        f"（识别地区 {sum(1 for node in alive if node.country)} 个）"
+    )
+
+    summary = {
+        "updated_at": now_iso(),
+        "collected": len(collected),
+        "deduped": len(nodes),
+        "public": len(alive),
+        "protocols": _protocol_stats(alive),
+    }
+    write_outputs(None, summary, cfg, build_proxy_config(alive, cfg), summary)
     return 0
 
 
@@ -311,9 +359,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--no-probe", action="store_true", help="跳过测活，仅采集并生成订阅"
     )
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
+        "--skip-proxies", action="store_true", help="只跑主节点，不碰公共 SOCKS5"
+    )
+    group.add_argument(
+        "--only-proxies", action="store_true", help="只跑公共 SOCKS5，输出 socks5.yaml"
+    )
     args = parser.parse_args(argv)
     cfg = load_config(Path(args.config))
-    return asyncio.run(run(cfg, args.no_probe))
+    mode = "proxies" if args.only_proxies else ("nodes" if args.skip_proxies else "all")
+    return asyncio.run(run(cfg, args.no_probe, mode))
 
 
 if __name__ == "__main__":

@@ -91,6 +91,7 @@ output:
   clash_path: output/clash.yaml
   summary_path: output/summary.json
   proxy_clash_path: output/socks5.yaml   # 公共 SOCKS5 的独立订阅
+  proxy_summary_path: output/proxy_summary.json   # 公共代理那一路的统计（--only-proxies 写）
   # 规则集（rule-providers）的镜像前缀。客户端在 config 加载时用 DIRECT 拉规则，
   # 国内直连 raw.githubusercontent.com 不通，填镜像才能拉到；Actions 里直连可用，留空也行
   rule_mirror: https://gh-proxy.com/

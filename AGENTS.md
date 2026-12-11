@@ -9,16 +9,18 @@
 ```
 README.md                用户视角：订阅地址、导入方法、可用性预期
 config.yaml              采集源、测活阈值、输出路径
-requirements.txt         httpx + pyyaml
+requirements.txt         httpx[socks] + pyyaml
 pipeline/
   models.py              Node 数据类、转 Clash 字典、从备注猜国旗
   parse.py               各协议 URI 解析、订阅 base64 解码、Clash proxies 转换
   collect.py             订阅 / Telegram 预览页 / GitHub 代码搜索 / 公共 SOCKS5 池四种采集
-  probe.py               mihomo 单内核测延迟、GitHub 可达、吞吐
+  probe.py               mihomo 单内核测延迟、GitHub 可达、吞吐；socks5 出口地区反查
   render.py              Clash 配置生成（分组、规则、命名）
   main.py                编排：采集 → 去重 → 测活 → 分组 → 落盘
-output/                  运行产物（clash.yaml、socks5.yaml、summary.json、pool.json），由流水线生成
-.github/workflows/update.yml  每 30 分钟跑一次并提交结果
+output/                  运行产物（clash.yaml、summary.json、pool.json、socks5.yaml、proxy_summary.json）
+.github/workflows/update.yml   主订阅：:00/:30 跑 `--skip-proxies`，只提交 clash/summary/pool
+.github/workflows/proxies.yml  公共代理：:10/:40 跑 `--only-proxies`，只提交 socks5/proxy_summary
+speed-anchor/            Vercel 测速锚点（gen.js 生成 10MiB 静态文件，可选）
 ```
 
 ## 运行
@@ -28,8 +30,12 @@ pip install -r requirements.txt
 # 需要 mihomo 可执行文件：根目录放 mihomo(.exe)，或设置 MIHOMO_BIN，
 # 或在 config.yaml 里写 mihomo_bin
 python -m pipeline                 # 完整流程
+python -m pipeline --skip-proxies  # 只跑主节点（update.yml 用）
+python -m pipeline --only-proxies  # 只跑公共 SOCKS5（proxies.yml 用）
 python -m pipeline --no-probe      # 只采集，全部进备用组，用于调采集源
 ```
+
+两个 workflow 拆开的原因：公共代理源最不稳（scdn 反爬、列表站改格式），失败不该拖累主订阅；两边节奏也能分开调。共用 `concurrency: group: repo-write` 串行提交，并各自只 `git add` 自己的产物（主：clash.yaml/summary.json/pool.json；代理：socks5.yaml/proxy_summary.json），`write_outputs` 传 `None` 就跳过对应文件，避免互相覆盖。`--only-proxies` 不读也不写历史池和 `clash.yaml`。
 
 `config.yaml` 用 6 个仓库源 + 9 个 TG 频道（`sources.telegram`，`telegram_pages: 2`）。`sources.cdn_only` 已关闭：实测非 CDN 型（裸 IP）本机 TCP 可达 25.7%、真内核通过 1.3%，与 CDN 型同档（1.25%），数量却多十倍，所以在采集阶段不丢弃，改由 `sources.tcp_prefilter`（并发 TCP 握手，默认 64 并发/3 秒超时）剔除连不上的节点，省测活配额。`is_cdn_node` 必须判断 `node.server`，用 `node.host`（WebSocket Host 头）会误判。免费节点真实可用率天花板约 1%：僵尸节点是入口通、Workers/Pages 后端已停服，所以「优选 IP」改写救不活，只对已通过节点做提速有意义。TG 频道靠节点备注反查（`remark` 里的 `t.me/xxx`、`@xxx`）获得，命中率 39/40；猜名字 2/51、页面互提及 2/9、Bing/Google 搜索均无效。大批量伊朗/俄语区频道（55 个）反而更低（0.13%），已回退。`sources.mirror` 是 raw.githubusercontent.com 的镜像前缀，直连失败时自动改写。`--no-probe` 不需要内核，可直接验证采集链路。
 

@@ -8,8 +8,9 @@ on:
 permissions:
   contents: write
 
+# 和 update-proxies 共用同一个并发组，两个工作流不会同时提交，避免 rebase 冲突
 concurrency:
-  group: update-nodes
+  group: repo-write
   cancel-in-progress: false
 
 jobs:
@@ -39,13 +40,13 @@ jobs:
           ./mihomo -v
 
       - name: 抓取与测活
-        run: python -m pipeline --config config.yaml
+        run: python -m pipeline --config config.yaml --skip-proxies
 
       - name: 提交结果
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add output/clash.yaml output/summary.json output/pool.json output/socks5.yaml
+          git add output/clash.yaml output/summary.json output/pool.json
           if git diff --cached --quiet; then
             echo "结果无变化，跳过提交"
             exit 0

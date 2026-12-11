@@ -230,31 +230,42 @@ def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any
 
 
 def write_outputs(
-    config: dict[str, Any],
+    config: dict[str, Any] | None,
     summary: dict[str, Any],
     cfg: dict[str, Any],
     proxy_config: dict[str, Any] | None = None,
+    proxy_summary: dict[str, Any] | None = None,
 ) -> None:
+    """主订阅和公共代理各自独立写入，传 None 就跳过对应文件
+    （拆成两个 workflow 后各自只写自己的产物，避免互相覆盖）。"""
     output = cfg.get("output") or {}
-    clash_path = Path(output.get("clash_path", "output/clash.yaml"))
-    summary_path = Path(output.get("summary_path", "output/summary.json"))
-    clash_path.parent.mkdir(parents=True, exist_ok=True)
+    written: list[str] = []
 
-    header = (
-        f"# 更新时间：{summary['updated_at']}\n"
-        f"# 节点 {len(config['proxies'])} 个，分组与规则对齐 CM 订阅（ACL4SSR Online 模板）\n"
-        "# 由 pipeline 自动生成，请勿手动修改\n"
-    )
-    body = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=10_000)
-    clash_path.write_text(header + body, encoding="utf-8")
+    if config is not None:
+        clash_path = Path(output.get("clash_path", "output/clash.yaml"))
+        clash_path.parent.mkdir(parents=True, exist_ok=True)
+        header = (
+            f"# 更新时间：{summary['updated_at']}\n"
+            f"# 节点 {len(config['proxies'])} 个，分组与规则对齐 CM 订阅（ACL4SSR Online 模板）\n"
+            "# 由 pipeline 自动生成，请勿手动修改\n"
+        )
+        body = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=10_000)
+        clash_path.write_text(header + body, encoding="utf-8")
+        written.append(str(clash_path))
 
-    written = str(clash_path)
+        summary_path = Path(output.get("summary_path", "output/summary.json"))
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        summary_path.write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        written.append(str(summary_path))
+
     if proxy_config is not None:
         proxy_path = Path(output.get("proxy_clash_path", "output/socks5.yaml"))
         proxy_path.parent.mkdir(parents=True, exist_ok=True)
         proxy_header = (
-            f"# 更新时间：{summary['updated_at']}\n"
-            f"# 公共 SOCKS5 代理 {len(proxy_config['proxies'])} 个，独立订阅，规则与主订阅一致\n"
+            f"# 更新时间：{(proxy_summary or summary)['updated_at']}\n"
+            f"# 公共 SOCKS5 代理 {len(proxy_config.get('proxies') or [])} 个，独立订阅，规则与主订阅一致\n"
             "# 明文转发，不要用于登录、支付等敏感流量\n"
             "# 由 pipeline 自动生成，请勿手动修改\n"
         )
@@ -262,13 +273,19 @@ def write_outputs(
             proxy_config, allow_unicode=True, sort_keys=False, width=10_000
         )
         proxy_path.write_text(proxy_header + proxy_body, encoding="utf-8")
-        written += f"、{proxy_path}"
+        written.append(str(proxy_path))
 
-    summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print(f"已写入 {written} 与 {summary_path}")
+        if proxy_summary is not None:
+            proxy_summary_path = Path(
+                output.get("proxy_summary_path", "output/proxy_summary.json")
+            )
+            proxy_summary_path.parent.mkdir(parents=True, exist_ok=True)
+            proxy_summary_path.write_text(
+                json.dumps(proxy_summary, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            written.append(str(proxy_summary_path))
+
+    print(f"已写入 {'、'.join(written)}")
 
 
 def now_iso() -> str:
