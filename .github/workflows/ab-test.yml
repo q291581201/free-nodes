@@ -1,0 +1,54 @@
+name: ab-speed
+
+# 一次性对比：同一批节点分别对自有 Vercel 锚点和 speed.cloudflare 测速。
+# 结果提交到 output/ab.json，看完可以把本文件和工作流删掉。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MIHOMO_VERSION: v1.19.34
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 下载 mihomo 内核
+        run: |
+          curl -sSL -o mihomo.gz \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          gunzip -f mihomo.gz
+          chmod +x mihomo
+          ./mihomo -v
+
+      - name: A/B 测速
+        run: python -m tools.ab_speed
+
+      - name: 提交结果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/ab.json
+          if git diff --cached --quiet; then
+            echo "没有结果"
+            exit 0
+          fi
+          git commit -m "chore: A/B 测速结果 $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase --autostash origin main
+          git push
