@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import html as htmllib
 import ipaddress
+import json
 import re
 from itertools import zip_longest
 from typing import Any
@@ -255,23 +256,52 @@ async def collect_github_search(
 IP_PORT_RE = re.compile(r"((?:\d{1,3}\.){3}\d{1,3}):(\d{1,5})")
 
 
+def _endpoints_from_json(text: str) -> list[tuple[str, int]]:
+    """有的池子把 ip / port 拆成两个字段（如 geonode），正则抓不到，单独解一层。"""
+    try:
+        data = json.loads(text)
+    except (json.JSONDecodeError, ValueError):
+        return []
+    items = data.get("data") if isinstance(data, dict) else data
+    if isinstance(items, dict):  # {"data": {"proxies": ["1.2.3.4:1080", ...]}}
+        items = items.get("proxies")
+    if not isinstance(items, list):
+        return []
+    endpoints: list[tuple[str, int]] = []
+    for item in items:
+        try:
+            if isinstance(item, dict) and item.get("ip") and item.get("port"):
+                endpoints.append((str(item["ip"]), int(item["port"])))
+            elif isinstance(item, str) and ":" in item:
+                host, _, port = item.partition(":")
+                endpoints.append((host.strip(), int(port.strip())))
+        except (TypeError, ValueError):
+            continue
+    return endpoints
+
+
 def _proxy_nodes_from_text(text: str, source: str) -> list[Node]:
-    """代理池接口有的返回 JSON（data.proxies），有的直接返回 ip:port 行，统一用正则抓。"""
+    """代理池接口有 JSON 也有纯 ip:port 文本，统一成 (ip, port) 再过滤。"""
+    endpoints = _endpoints_from_json(text) or [
+        (host, int(port)) for host, port in IP_PORT_RE.findall(text)
+    ]
     nodes: list[Node] = []
-    for host, port in IP_PORT_RE.findall(text):
+    for host, port in endpoints:
         try:
             ip = ipaddress.ip_address(host)
         except ValueError:
             continue
-        if not ip.is_global or not (0 < int(port) < 65536):
+        if not ip.is_global or not (0 < port < 65536):
             continue
         # mihomo 没有 socks4 类型，socks4 端点大多也能接受 socks5 握手，统一按 socks5 写
-        nodes.append(Node(type="socks5", server=host, port=int(port), source=source))
+        nodes.append(Node(type="socks5", server=host, port=port, source=source))
     return nodes
 
 
-async def collect_proxy_pools(client: httpx.AsyncClient, pools: dict[str, Any]) -> list[Node]:
-    """公共 SOCKS5 代理池。明文代理，只在独立分组里用，不进主订阅。"""
+async def collect_proxy_pools(
+    client: httpx.AsyncClient, pools: dict[str, Any], mirror: str = ""
+) -> list[Node]:
+    """公共 SOCKS5 代理池。明文代理，只在独立分组 / 独立订阅里用。"""
     if not pools.get("enabled"):
         return []
     urls = pools.get("urls") or []
@@ -281,10 +311,17 @@ async def collect_proxy_pools(client: httpx.AsyncClient, pools: dict[str, Any]) 
         try:
             resp = await client.get(url)
             resp.raise_for_status()
-            found = _proxy_nodes_from_text(resp.text, f"proxy:{urlsplit(url).netloc}")
         except Exception as exc:
-            print(f"  [跳过] 代理池 {url} -> {type(exc).__name__}")
-            return []
+            if not (mirror and "raw.githubusercontent.com" in url):
+                print(f"  [跳过] 代理池 {url} -> {type(exc).__name__}")
+                return []
+            try:
+                resp = await client.get(mirror.rstrip("/") + "/" + url)
+                resp.raise_for_status()
+            except Exception:
+                print(f"  [跳过] 代理池 {url} -> {type(exc).__name__}")
+                return []
+        found = _proxy_nodes_from_text(resp.text, f"proxy:{urlsplit(url).netloc}")
         print(f"  {url} -> {len(found)} 个 SOCKS5")
         return found
 
@@ -322,7 +359,9 @@ async def collect_all(cfg: dict[str, Any], token: str) -> list[Node]:
                 sources.get("telegram") or [],
                 int(sources.get("telegram_pages", 1)),
             ),
-            collect_proxy_pools(client, sources.get("proxy_pools") or {}),
+            collect_proxy_pools(
+                client, sources.get("proxy_pools") or {}, sources.get("mirror") or ""
+            ),
         ]
         gh = sources.get("github_search") or {}
         if gh.get("enabled"):

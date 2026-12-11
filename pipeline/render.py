@@ -214,10 +214,41 @@ def build_config(
     }
 
 
+def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any]:
+    """公共 SOCKS5 单独成一份订阅，只想挂代理时导入这一份即可。
+    节点名沿用 build_config 里分配好的，所以要在 build_config 之后调用。"""
+    probes = cfg.get("probe") or {}
+    latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
+    config: dict[str, Any] = {
+        "mixed-port": 7890,
+        "allow-lan": False,
+        "mode": "rule",
+        "log-level": "info",
+        "ipv6": True,
+        "proxies": [node.to_clash() for node in public],
+        "rules": [f"MATCH,{PUBLIC_GROUP}" if public else "MATCH,DIRECT"],
+        "profile": {"store-selected": True},
+    }
+    if public:
+        config["proxy-groups"] = [
+            {
+                "name": PUBLIC_GROUP,
+                "type": "url-test",
+                "url": latency_url,
+                "interval": 300,
+                "tolerance": 100,
+                "lazy": True,
+                "proxies": [node.name for node in public],
+            }
+        ]
+    return config
+
+
 def write_outputs(
     config: dict[str, Any],
     summary: dict[str, Any],
     cfg: dict[str, Any],
+    proxy_config: dict[str, Any] | None = None,
 ) -> None:
     output = cfg.get("output") or {}
     clash_path = Path(output.get("clash_path", "output/clash.yaml"))
@@ -232,11 +263,27 @@ def write_outputs(
     body = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=10_000)
     clash_path.write_text(header + body, encoding="utf-8")
 
+    written = str(clash_path)
+    if proxy_config is not None:
+        proxy_path = Path(output.get("proxy_clash_path", "output/socks5.yaml"))
+        proxy_path.parent.mkdir(parents=True, exist_ok=True)
+        proxy_header = (
+            f"# 更新时间：{summary['updated_at']}\n"
+            f"# 公共 SOCKS5 代理 {len(proxy_config['proxies'])} 个，独立订阅\n"
+            "# 明文转发，不要用于登录、支付等敏感流量\n"
+            "# 由 pipeline 自动生成，请勿手动修改\n"
+        )
+        proxy_body = yaml.safe_dump(
+            proxy_config, allow_unicode=True, sort_keys=False, width=10_000
+        )
+        proxy_path.write_text(proxy_header + proxy_body, encoding="utf-8")
+        written += f"、{proxy_path}"
+
     summary_path.parent.mkdir(parents=True, exist_ok=True)
     summary_path.write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"已写入 {clash_path} 与 {summary_path}")
+    print(f"已写入 {written} 与 {summary_path}")
 
 
 def now_iso() -> str:

@@ -21,7 +21,7 @@ from .collect import collect_all, is_usable
 from .models import Node
 from .parse import nodes_from_clash
 from .probe import kernel_ready, probe_nodes
-from .render import build_config, now_iso, write_outputs
+from .render import build_config, build_proxy_config, now_iso, write_outputs
 
 
 CDN_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
@@ -268,6 +268,8 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
             print(f"公共代理可用 {len(public_alive)} / {len(public_nodes)} 个")
 
     config = build_config(video, web, backup, cfg, public_alive)
+    # 公共代理另出一份独立订阅，节点名沿用主配置里分配的
+    proxy_config = build_proxy_config(public_alive, cfg)
     summary = {
         "updated_at": now_iso(),
         "collected": len(collected),
@@ -280,7 +282,7 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
         "public": len(public_alive),
         "protocols": _protocol_stats(video + web + backup + public_alive),
     }
-    write_outputs(config, summary, cfg)
+    write_outputs(config, summary, cfg, proxy_config)
 
     print("== 结果 ==")
     print(f"  采集 {summary['collected']} / 去重 {summary['deduped']} / 存活 {summary['alive']}")

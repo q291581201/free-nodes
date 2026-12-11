@@ -1,0 +1,154 @@
+# 更新时间：2026-12-11 20:46:37 中国标准时间
+# 公共 SOCKS5 代理 22 个，独立订阅
+# 明文转发，不要用于登录、支付等敏感流量
+# 由 pipeline 自动生成，请勿手动修改
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+proxies:
+- name: 🌐 SOCKS5 | 727ms
+  type: socks5
+  server: 183.60.148.6
+  port: 20000
+  udp: false
+- name: 🌐 SOCKS5 | 744ms
+  type: socks5
+  server: 109.111.52.38
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 1125ms
+  type: socks5
+  server: 103.239.52.100
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 1247ms
+  type: socks5
+  server: 198.8.94.170
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 1331ms
+  type: socks5
+  server: 43.156.199.142
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 1355ms
+  type: socks5
+  server: 37.44.209.68
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 1704ms
+  type: socks5
+  server: 192.252.209.155
+  port: 14455
+  udp: false
+- name: 🌐 SOCKS5 | 2095ms
+  type: socks5
+  server: 183.106.215.208
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 2124ms
+  type: socks5
+  server: 91.199.137.21
+  port: 10000
+  udp: false
+- name: 🌐 SOCKS5 | 2263ms
+  type: socks5
+  server: 192.111.129.145
+  port: 16894
+  udp: false
+- name: 🌐 SOCKS5 | 2432ms
+  type: socks5
+  server: 161.35.70.249
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 2498ms
+  type: socks5
+  server: 72.195.34.42
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 2554ms
+  type: socks5
+  server: 174.77.111.197
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 2568ms
+  type: socks5
+  server: 184.181.217.210
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 2590ms
+  type: socks5
+  server: 85.187.5.96
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 2715ms
+  type: socks5
+  server: 121.169.46.116
+  port: 1090
+  udp: false
+- name: 🌐 SOCKS5 | 2736ms
+  type: socks5
+  server: 78.187.157.235
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 2795ms
+  type: socks5
+  server: 192.111.137.35
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 2881ms
+  type: socks5
+  server: 104.222.242.132
+  port: 20127
+  udp: false
+- name: 🌐 SOCKS5 | 3004ms
+  type: socks5
+  server: 192.111.139.165
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 3008ms
+  type: socks5
+  server: 174.75.211.222
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 3705ms
+  type: socks5
+  server: 184.178.172.14
+  port: 4145
+  udp: false
+rules:
+- MATCH,🌐 公共代理
+profile:
+  store-selected: true
+proxy-groups:
+- name: 🌐 公共代理
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  interval: 300
+  tolerance: 100
+  lazy: true
+  proxies:
+  - 🌐 SOCKS5 | 727ms
+  - 🌐 SOCKS5 | 744ms
+  - 🌐 SOCKS5 | 1125ms
+  - 🌐 SOCKS5 | 1247ms
+  - 🌐 SOCKS5 | 1331ms
+  - 🌐 SOCKS5 | 1355ms
+  - 🌐 SOCKS5 | 1704ms
+  - 🌐 SOCKS5 | 2095ms
+  - 🌐 SOCKS5 | 2124ms
+  - 🌐 SOCKS5 | 2263ms
+  - 🌐 SOCKS5 | 2432ms
+  - 🌐 SOCKS5 | 2498ms
+  - 🌐 SOCKS5 | 2554ms
+  - 🌐 SOCKS5 | 2568ms
+  - 🌐 SOCKS5 | 2590ms
+  - 🌐 SOCKS5 | 2715ms
+  - 🌐 SOCKS5 | 2736ms
+  - 🌐 SOCKS5 | 2795ms
+  - 🌐 SOCKS5 | 2881ms
+  - 🌐 SOCKS5 | 3004ms
+  - 🌐 SOCKS5 | 3008ms
+  - 🌐 SOCKS5 | 3705ms

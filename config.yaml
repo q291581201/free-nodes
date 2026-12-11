@@ -49,21 +49,21 @@ sources:
       - '"trojan://" extension:yaml'
     max_items_per_query: 8
 
-  # 公共 SOCKS5 代理池，单独成组「🌐 公共代理」，默认不选中。
-  # 列表源按其最近检测时间排序，但实测整体真可用率只有 0.5% 左右
-  # （400 个候选过 2 轮真内核只有 2 个活），所以 max_nodes 给大一点攒样本；
-  # 每源轮流取，单个源不会吃掉配额。mihomo 没有 socks4 类型，socks4 池也按
-  # socks5 试；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过。
+  # 公共 SOCKS5 代理池，会同时写进主订阅的「🌐 公共代理」组和独立订阅 output/socks5.yaml。
+  # 关掉代理后（中国移动直连）实测：223 个候选 → TCP 通 58 → 真内核可用 29（13%）；
+  # 开着本地代理测会掉到 0.x%，测可用率前必须先关代理，否则 TCP 预筛会把所有节点都判成可达。
+  # 各源轮流取；scdn.io 对脚本返回 456 JS 反爬，抓不到只打印跳过。
   proxy_pools:
     enabled: true
     urls:
+      - https://www.proxy-list.download/api/v1/get?type=socks5
+      - https://proxylist.geonode.com/api/proxy-list?limit=100&page=1&sort_by=lastChecked&sort_type=desc&protocols=socks5&uptime=90
+      - https://vakhov.github.io/fresh-proxy-list/socks5.txt
       - https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks5&proxy_format=ipport&format=text&timeout=10000
       - https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt
-      - https://www.proxy-list.download/api/v1/get?type=socks5
-      - https://vakhov.github.io/fresh-proxy-list/socks5.txt
       - https://proxy.scdn.io/api/get_proxy.php?protocol=socks5&count=40
       - https://proxy.scdn.io/api/get_proxy.php?protocol=socks4&count=40
-    max_nodes: 300         # 测活约 2 分钟，产物少时不会生成公共代理组
+    max_nodes: 300         # 测活约 2 分钟，无代理环境下能出几十个
 
 # 测活参数
 probe:
@@ -84,6 +84,7 @@ probe:
 output:
   clash_path: output/clash.yaml
   summary_path: output/summary.json
+  proxy_clash_path: output/socks5.yaml   # 公共 SOCKS5 的独立订阅
   reuse_previous: true      # 先读回上次订阅里的节点一起测活，避免旧的好节点被覆盖丢失
   # 累积式历史池：每轮可用节点并入池中，某轮失败只记一次，连续 pool_fail_limit 轮
   # 都失败才淘汰。免费节点每轮只出 1-3 个，靠累积几天能到十几个。

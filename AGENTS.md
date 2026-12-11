@@ -17,7 +17,7 @@ pipeline/
   probe.py               mihomo 单内核测延迟、GitHub 可达、吞吐
   render.py              Clash 配置生成（分组、规则、命名）
   main.py                编排：采集 → 去重 → 测活 → 分组 → 落盘
-output/                  运行产物（clash.yaml、summary.json），由流水线生成
+output/                  运行产物（clash.yaml、socks5.yaml、summary.json、pool.json），由流水线生成
 .github/workflows/update.yml  每 30 分钟跑一次并提交结果
 ```
 
@@ -35,7 +35,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 
 `output.pool_path` 是累积式历史池（每轮可用节点并入，某轮失败只加一次 `fails`，连续 `pool_fail_limit`（默认 3）轮失败才淘汰），池中节点优先占测活配额且 `reuse_limit` 放宽到 `max_nodes/2`。池更新必须写在「测活后没有可用节点就退出」之前，否则全灭那轮不记账。
 
-`sources.proxy_pools` 采公共 SOCKS5 列表（proxyscrape v4、monosans、proxy-list.download、vakhov；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过）。实测这批列表真可用率只有 0.5%（400 个候选过 2 轮真内核剩 2 个），所以 `max_nodes` 给到 300 攒样本。这些节点只进 `🌐 公共代理` 组、单独测活（2 轮、不测吞吐、延迟上限 4000ms）、不进历史池，`main.py` 用 `PROXY_TYPES` 和 CF 节点分流。
+`sources.proxy_pools` 采公共 SOCKS5 列表（proxy-list.download、geonode（ip/port 分字段的 JSON）、vakhov、proxyscrape v4、monosans；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过）。**测可用率必须关掉本机代理**：开着代理时 TCP 预筛会把所有端点都判成可达，真内核通过率会从 13% 掉到 0.x%。无代理直连（中国移动）实测 223 个候选 → TCP 通 58 → 真内核可用 29。这些节点只进 `🌐 公共代理` 组、单独测活（2 轮、不测吞吐、延迟上限 4000ms）、不进历史池，`main.py` 用 `PROXY_TYPES` 和 CF 节点分流。
 
 ## 关键约定
 
@@ -51,6 +51,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
 - **公共代理单独成组**：`🌐 公共代理` 是 socks5 的 url-test，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和地区组——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
+- **公共代理另有独立订阅**：`build_proxy_config` 只输出 `🌐 公共代理` 一组 + `MATCH,🌐 公共代理`，写到 `output.proxy_clash_path`（默认 `output/socks5.yaml`），必须在 `build_config` 之后调用以复用已分配的节点名；没有可用节点时写成 `MATCH,DIRECT`，保证地址不会 404。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
 - **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。

@@ -14,6 +14,16 @@
 
 导入方法：Clash Verge → 配置 → 新建 → 类型选「远程」→ 粘贴地址 → 导入。
 
+公共 SOCKS5 有独立订阅，不需要主订阅的规则分流时用这份：
+
+| 优先级 | 地址 |
+|---|---|
+| 1 | `https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
+| 2 | `https://gh.zrfme.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
+| 3 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
+
+这份配置只有 `🌐 公共代理` 一个组，`MATCH` 全量交给它，没有分流规则，适合只想找个可用出口时单独导入。
+
 `raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况按 2、3 顺序往下换。两个镜像都是即时代理、不落缓存，不会给你旧版本。
 
 镜像都是第三方服务，随时可能失效。如果订阅里出现没见过的节点或规则，先用文件大小和 raw 地址对比，确认内容有没有被改写。
@@ -31,7 +41,7 @@
 | 🤖 OpenAi | select | AI 服务固定出口，避免频繁换 IP 触发验证 |
 | 📲 电报信息 / Ⓜ️ 微软服务 / 🍎 苹果服务 / 📢 谷歌FCM | select | 按服务类型分流 |
 | 🎯 全球直连 / 🛑 全球拦截 / 🍃 应用净化 / 🐟 漏网之鱼 | select | 直连、广告拦截、兜底 |
-| 🌐 公共代理 | url-test | 公共 SOCKS5 池，可用率约 0.5%，经常为空，需在「节点选择」里手动切过去 |
+| 🌐 公共代理 | url-test | 公共 SOCKS5 池，无代理直连实测可用率约 13%，另有独立订阅 `output/socks5.yaml` |
 
 `🌐 公共代理` 是明文转发的公共 SOCKS5 代理，**默认不选中**、不参与自动选择和地区组，本批候选里没测出可用节点时该组不出现。它和 CF 系节点走的线路完全不同，只在主节点全挂时手动应急，不要把登录、支付等敏感流量交给它。
 
@@ -43,7 +53,7 @@
 
 GitHub Actions 每 30 分钟跑一次，流程是：采集公开源 → 去重 → mihomo 三轮延迟测试 → GitHub 可达性 → 吞吐测速 → 生成订阅。
 
-结果写入 `output/clash.yaml` 和 `output/summary.json`，后者记录本轮采集数、存活数、各分组数量和协议分布。
+结果写入 `output/clash.yaml`、`output/socks5.yaml` 和 `output/summary.json`，后者记录本轮采集数、存活数、各分组数量和协议分布。
 
 上一轮订阅里的节点会被读回来一起重测，避免某个节点这轮没被采集到就直接丢失。
 
