@@ -47,11 +47,13 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **先复用上次订阅**：`load_previous` 读回 `output/clash.yaml` 里的节点，和新采的节点合并后一起测活，旧节点排在最前面、优先占用 `max_nodes` 配额，避免上次还能用的节点这轮没采到就被覆盖丢失。`output.reuse_previous: false` 可关闭；旧节点最多占 `max_nodes / 5`（不低于 20），防止把配额吃光。
 - **按来源轮流取**：`interleave_by_source` 在去重前把各源节点交叉排列，`max_nodes` 截断时每个源都能分到配额。顺序拼接会让第一个大源吃掉全部配额，不要退回去。
 - **`max_nodes` 是耗时的唯一开关**：测活时间约等于 `节点数 × 轮数 / 并发 × 超时`，302 个节点 3 轮约 3 分钟。加源之后优先调这个，但别指望靠加节点提升产出——免费节点存活率只有个位数。
-- **分组语义**：结构对齐 ACL4SSR_Online_MultiCountry。`🚀 节点选择` 总入口；`♻️ 自动选择` 全节点 url-test；`🇭🇰 香港节点`/`🇺🇲 美国节点` 按国旗反推的 ISO 代码分地区，用 load-balance，无对应节点时不生成该组；`🤖 OpenAi` 用 select（AI 站换 IP 会重新验证）；其余为按服务分流的 select。规则用 `rule-providers` 引 19 个 ACL4SSR 规则集，末尾 `GEOIP,CN` + `MATCH` 兜底。
+- **分组语义对齐 CM 订阅（ACL4SSR Online 模板）**：`♻️ 自动选择` url-test、`🔯 故障转移` fallback、`🔮 负载均衡` load-balance 都用全节点；`🚀 节点选择` 总入口，成员是前三个组 + DIRECT + 各节点（默认选中第一个 = 自动选择）；`☁️ CloudFlareCDN` 默认成员是 `🐟 漏网之鱼`。**不能把 CloudFlareCDN 放进节点选择**，否则 CDN → 漏网之鱼 → 节点选择 → CDN 成环，mihomo 直接报 loop。地区组、服务组已去掉，所有代理流量都由规则直接指向 `🚀 节点选择`。
+- **规则顺序照抄 CM**：PlayStore → LocalAreaNetwork / UnBan（直连）→ BanAD / BanProgramAD / BanEasyListChina（拦截，约 7000 条，对应 CM 内联的 9200 条）→ ProxyLite / ProxyMedia / Telegram / YouTube / Netflix / OpenAi / Claude / Microsoft / Apple / GoogleFCM（代理）→ SteamCN / GoogleCN / ChinaDomain / ChinaCompanyIp（直连）→ CloudflareIP（`behavior: ipcidr`，取 meta-rules-dat 的 `geoip/cloudflare.yaml`，约 900 条）→ `GEOIP,CN` → `MATCH`。
+- **rule-providers 必须写 `format: text`**：ACL4SSR 的 `.list` 是纯文本规则，不声明会按 yaml 解析并报 `file must have a payload field`，整个集合静默为空（旧配置就是这么静默失效的）。ipcidr 的 yaml 源写 `format: yaml`。另外要显式 `proxy: DIRECT`：不写时内核会按规则给自己的下载请求选出口，冷启动阶段节点还没就绪，规则集会全部拉取失败。`output.rule_mirror`（默认 `https://gh-proxy.com/`）是规则集镜像前缀，国内客户端靠它才能拉到。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
-- **公共代理单独成组**：`🌐 公共代理` 是 socks5 的 url-test，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和地区组——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
-- **公共代理另有独立订阅**：`build_proxy_config` 只输出 `🌐 公共代理` 一组 + `MATCH,🌐 公共代理`，写到 `output.proxy_clash_path`（默认 `output/socks5.yaml`），必须在 `build_config` 之后调用以复用已分配的节点名；没有可用节点时写成 `MATCH,DIRECT`，保证地址不会 404。
+- **公共代理单独成组**：`🌐 公共代理` 是 socks5 的 url-test，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和 `☁️ CloudFlareCDN`——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
+- **公共代理另有独立订阅**：`build_proxy_config` 输出和主订阅完全相同的分组与规则，只是节点换成公共代理、另存为 `output.proxy_clash_path`（默认 `output/socks5.yaml`），必须在 `build_config` 之后调用以复用已分配的节点名；没有可用节点时退化成 `MATCH,DIRECT`，保证地址不会 404。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
 - **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。

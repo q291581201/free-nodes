@@ -14,7 +14,7 @@
 
 导入方法：Clash Verge → 配置 → 新建 → 类型选「远程」→ 粘贴地址 → 导入。
 
-公共 SOCKS5 有独立订阅，不需要主订阅的规则分流时用这份：
+公共 SOCKS5 有独立订阅，规则和主订阅完全一样，只是节点全是公共代理：
 
 | 优先级 | 地址 |
 |---|---|
@@ -22,7 +22,7 @@
 | 2 | `https://gh.zrfme.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 | 3 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 
-这份配置只有 `🌐 公共代理` 一个组，`MATCH` 全量交给它，没有分流规则，适合只想找个可用出口时单独导入。
+分组（自动选择 / 故障转移 / 负载均衡 / CloudFlareCDN / 直连 / 拦截 / 兜底）和规则与主订阅一致，适合主订阅节点全挂时单独导入应急。
 
 `raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况按 2、3 顺序往下换。两个镜像都是即时代理、不落缓存，不会给你旧版本。
 
@@ -30,24 +30,23 @@
 
 ## 订阅内容
 
-分组结构参照 `ACL4SSR_Online_MultiCountry`（cmliu 版），核心组如下：
+分组和规则对齐 CM 系订阅（ACL4SSR Online 模板），核心组如下：
 
 | 分组 | 类型 | 说明 |
 |---|---|---|
-| 🚀 节点选择 | select | 总入口，默认自动选择 |
+| 🚀 节点选择 | select | 总入口，默认走自动选择，也可直接指定某个节点 |
 | ♻️ 自动选择 | url-test | 全部节点按延迟自动切换 |
-| 🇭🇰 香港节点 / 🇺🇲 美国节点 | load-balance | 按节点国旗识别地区，同地区轮询分摊 |
-| 📹 油管视频 / 🎥 奈飞视频 / 🌍 国外媒体 | select | 流媒体走独立出口 |
-| 🤖 OpenAi | select | AI 服务固定出口，避免频繁换 IP 触发验证 |
-| 📲 电报信息 / Ⓜ️ 微软服务 / 🍎 苹果服务 / 📢 谷歌FCM | select | 按服务类型分流 |
-| 🎯 全球直连 / 🛑 全球拦截 / 🍃 应用净化 / 🐟 漏网之鱼 | select | 直连、广告拦截、兜底 |
+| 🔯 故障转移 | fallback | 按顺序优先，当前节点不可用时自动切下一个 |
+| 🔮 负载均衡 | load-balance | 同一域名固定走同一节点，分摊流量 |
+| ☁️ CloudFlareCDN | select | 命中 Cloudflare IP 段时使用，默认跟随漏网之鱼 |
+| 🎯 全球直连 / 🛑 全球拦截 / 🐟 漏网之鱼 | select | 直连、广告拦截、兜底 |
 | 🌐 公共代理 | url-test | 公共 SOCKS5 池，无代理直连实测可用率约 13%，另有独立订阅 `output/socks5.yaml` |
 
-`🌐 公共代理` 是明文转发的公共 SOCKS5 代理，**默认不选中**、不参与自动选择和地区组，本批候选里没测出可用节点时该组不出现。它和 CF 系节点走的线路完全不同，只在主节点全挂时手动应急，不要把登录、支付等敏感流量交给它。
+`🌐 公共代理` 是明文转发的公共 SOCKS5 代理，**默认不选中**，只在「节点选择」末尾出现，本批候选里没测出可用节点时该组不出现。它和 CF 系节点走的线路完全不同，只在主节点全挂时手动应急，不要把登录、支付等敏感流量交给它。
 
-规则来自 ACL4SSR 的 19 个规则集，通过 `rule-providers` 联网拉取，每天更新一次。客户端首次加载需要联网，拉不到时该规则集为空，`GEOIP,CN` 和兜底规则仍能工作。
+规则和 CM 系订阅一致（ACL4SSR Online 模板）：Play 商店 → 局域网 / UnBan → 广告拦截（BanAD + BanProgramAD + BanEasyListChina 约 7000 条）→ 代理列表 → Steam / GoogleCN / 国内域名 → Cloudflare IP 段 → `GEOIP,CN` 直连 → `MATCH` 兜底，共 21 个 `rule-providers`。规则集默认走 `gh-proxy.com` 镜像、强制 `DIRECT` 拉取、每小时更新，国内客户端首次加载也能拿到；某个集合拉取失败时只影响那一段，`GEOIP,CN` 和兜底规则仍能工作。
 
-节点名格式为 `国旗 国家代码 协议 | 延迟 | 吞吐`，例如 `🇺🇸 US TROJAN | 582ms | 0.2M`。地区分组靠国家代码识别。
+节点名格式为 `国旗 国家代码 协议 | 延迟 | 吞吐`，例如 `🇺🇸 US TROJAN | 582ms | 0.2M`。
 
 ## 更新机制
 

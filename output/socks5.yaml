@@ -1,5 +1,5 @@
-# 更新时间：2026-12-11 20:46:37 中国标准时间
-# 公共 SOCKS5 代理 22 个，独立订阅
+# 更新时间：2026-12-11 21:23:28 中国标准时间
+# 公共 SOCKS5 代理 23 个，独立订阅，规则与主订阅一致
 # 明文转发，不要用于登录、支付等敏感流量
 # 由 pipeline 自动生成，请勿手动修改
 mixed-port: 7890
@@ -8,147 +8,411 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 🌐 SOCKS5 | 727ms
-  type: socks5
-  server: 183.60.148.6
-  port: 20000
-  udp: false
-- name: 🌐 SOCKS5 | 744ms
-  type: socks5
-  server: 109.111.52.38
-  port: 1080
-  udp: false
-- name: 🌐 SOCKS5 | 1125ms
-  type: socks5
-  server: 103.239.52.100
-  port: 1080
-  udp: false
-- name: 🌐 SOCKS5 | 1247ms
-  type: socks5
-  server: 198.8.94.170
-  port: 4145
-  udp: false
-- name: 🌐 SOCKS5 | 1331ms
-  type: socks5
-  server: 43.156.199.142
-  port: 1080
-  udp: false
-- name: 🌐 SOCKS5 | 1355ms
-  type: socks5
-  server: 37.44.209.68
-  port: 1080
-  udp: false
-- name: 🌐 SOCKS5 | 1704ms
-  type: socks5
-  server: 192.252.209.155
-  port: 14455
-  udp: false
-- name: 🌐 SOCKS5 | 2095ms
+- name: 🌐 SOCKS5 | 605ms
   type: socks5
   server: 183.106.215.208
   port: 1080
   udp: false
-- name: 🌐 SOCKS5 | 2124ms
+- name: 🌐 SOCKS5 | 900ms
   type: socks5
-  server: 91.199.137.21
-  port: 10000
-  udp: false
-- name: 🌐 SOCKS5 | 2263ms
-  type: socks5
-  server: 192.111.129.145
-  port: 16894
-  udp: false
-- name: 🌐 SOCKS5 | 2432ms
-  type: socks5
-  server: 161.35.70.249
+  server: 109.111.52.38
   port: 1080
   udp: false
-- name: 🌐 SOCKS5 | 2498ms
+- name: 🌐 SOCKS5 | 1257ms
   type: socks5
-  server: 72.195.34.42
-  port: 4145
-  udp: false
-- name: 🌐 SOCKS5 | 2554ms
-  type: socks5
-  server: 174.77.111.197
-  port: 4145
-  udp: false
-- name: 🌐 SOCKS5 | 2568ms
-  type: socks5
-  server: 184.181.217.210
-  port: 4145
-  udp: false
-- name: 🌐 SOCKS5 | 2590ms
-  type: socks5
-  server: 85.187.5.96
+  server: 43.156.199.142
   port: 1080
   udp: false
-- name: 🌐 SOCKS5 | 2715ms
+- name: 🌐 SOCKS5 | 1347ms
   type: socks5
-  server: 121.169.46.116
-  port: 1090
+  server: 149.88.72.174
+  port: 5555
   udp: false
-- name: 🌐 SOCKS5 | 2736ms
+- name: 🌐 SOCKS5 | 1376ms
   type: socks5
-  server: 78.187.157.235
+  server: 67.201.58.190
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 1518ms
+  type: socks5
+  server: 37.208.45.106
   port: 1080
   udp: false
-- name: 🌐 SOCKS5 | 2795ms
+- name: 🌐 SOCKS5 | 1627ms
   type: socks5
   server: 192.111.137.35
   port: 4145
   udp: false
-- name: 🌐 SOCKS5 | 2881ms
+- name: 🌐 SOCKS5 | 2064ms
   type: socks5
-  server: 104.222.242.132
-  port: 20127
+  server: 148.230.249.245
+  port: 1080
   udp: false
-- name: 🌐 SOCKS5 | 3004ms
+- name: 🌐 SOCKS5 | 2131ms
   type: socks5
   server: 192.111.139.165
   port: 4145
   udp: false
-- name: 🌐 SOCKS5 | 3008ms
+- name: 🌐 SOCKS5 | 2322ms
   type: socks5
-  server: 174.75.211.222
+  server: 91.199.137.21
+  port: 10000
+  udp: false
+- name: 🌐 SOCKS5 | 2324ms
+  type: socks5
+  server: 184.178.172.26
   port: 4145
   udp: false
-- name: 🌐 SOCKS5 | 3705ms
+- name: 🌐 SOCKS5 | 2561ms
   type: socks5
-  server: 184.178.172.14
+  server: 98.181.137.80
   port: 4145
   udp: false
+- name: 🌐 SOCKS5 | 2670ms
+  type: socks5
+  server: 198.199.86.11
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 3183ms
+  type: socks5
+  server: 161.35.70.249
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 3278ms
+  type: socks5
+  server: 65.21.252.66
+  port: 10807
+  udp: false
+- name: 🌐 SOCKS5 | 3472ms
+  type: socks5
+  server: 43.156.152.110
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 3503ms
+  type: socks5
+  server: 192.252.209.155
+  port: 14455
+  udp: false
+- name: 🌐 SOCKS5 | 3531ms
+  type: socks5
+  server: 174.77.111.197
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 3712ms
+  type: socks5
+  server: 220.158.232.118
+  port: 1080
+  udp: false
+- name: 🌐 SOCKS5 | 3828ms
+  type: socks5
+  server: 198.8.94.170
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 3864ms
+  type: socks5
+  server: 192.111.130.2
+  port: 4145
+  udp: false
+- name: 🌐 SOCKS5 | 3931ms
+  type: socks5
+  server: 192.252.215.5
+  port: 16137
+  udp: false
+- name: 🌐 SOCKS5 | 3993ms
+  type: socks5
+  server: 24.249.199.4
+  port: 4145
+  udp: false
+rule-providers:
+  PlayStore:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/PlayStore.list
+    path: ./ruleset/PlayStore.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    path: ./ruleset/LocalAreaNetwork.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  UnBan:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
+    path: ./ruleset/UnBan.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  BanAD:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    path: ./ruleset/BanAD.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  BanProgramAD:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
+    path: ./ruleset/BanProgramAD.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  BanEasyListChina:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyListChina.list
+    path: ./ruleset/BanEasyListChina.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  ProxyLite:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list
+    path: ./ruleset/ProxyLite.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  ProxyMedia:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
+    path: ./ruleset/ProxyMedia.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  Telegram:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    path: ./ruleset/Telegram.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  YouTube:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
+    path: ./ruleset/YouTube.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  Netflix:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
+    path: ./ruleset/Netflix.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  OpenAi:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list
+    path: ./ruleset/OpenAi.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  Claude:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/Claude.list
+    path: ./ruleset/Claude.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  Microsoft:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    path: ./ruleset/Microsoft.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  Apple:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    path: ./ruleset/Apple.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  GoogleFCM:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
+    path: ./ruleset/GoogleFCM.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  SteamCN:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
+    path: ./ruleset/SteamCN.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  GoogleCN:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list
+    path: ./ruleset/GoogleCN.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  ChinaDomain:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
+    path: ./ruleset/ChinaDomain.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  ChinaCompanyIp:
+    type: http
+    behavior: classical
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    path: ./ruleset/ChinaCompanyIp.txt
+    interval: 3600
+    proxy: DIRECT
+    format: text
+  CloudflareIP:
+    type: http
+    behavior: ipcidr
+    url: https://gh-proxy.com/https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cloudflare.yaml
+    path: ./ruleset/CloudflareIP.yaml
+    interval: 3600
+    proxy: DIRECT
+    format: yaml
 rules:
-- MATCH,🌐 公共代理
+- RULE-SET,PlayStore,🚀 节点选择
+- RULE-SET,LocalAreaNetwork,🎯 全球直连
+- RULE-SET,UnBan,🎯 全球直连
+- RULE-SET,BanAD,🛑 全球拦截
+- RULE-SET,BanProgramAD,🛑 全球拦截
+- RULE-SET,BanEasyListChina,🛑 全球拦截
+- RULE-SET,ProxyLite,🚀 节点选择
+- RULE-SET,ProxyMedia,🚀 节点选择
+- RULE-SET,Telegram,🚀 节点选择
+- RULE-SET,YouTube,🚀 节点选择
+- RULE-SET,Netflix,🚀 节点选择
+- RULE-SET,OpenAi,🚀 节点选择
+- RULE-SET,Claude,🚀 节点选择
+- RULE-SET,Microsoft,🚀 节点选择
+- RULE-SET,Apple,🚀 节点选择
+- RULE-SET,GoogleFCM,🚀 节点选择
+- RULE-SET,SteamCN,🎯 全球直连
+- RULE-SET,GoogleCN,🚀 节点选择
+- RULE-SET,ChinaDomain,🎯 全球直连
+- RULE-SET,ChinaCompanyIp,🎯 全球直连
+- RULE-SET,CloudflareIP,☁️ CloudFlareCDN
+- GEOIP,CN,🎯 全球直连
+- MATCH,🐟 漏网之鱼
 profile:
   store-selected: true
 proxy-groups:
-- name: 🌐 公共代理
+- name: ♻️ 自动选择
   type: url-test
   url: http://cp.cloudflare.com/generate_204
   interval: 300
-  tolerance: 100
+  tolerance: 50
   lazy: true
+  proxies: &id001
+  - 🌐 SOCKS5 | 605ms
+  - 🌐 SOCKS5 | 900ms
+  - 🌐 SOCKS5 | 1257ms
+  - 🌐 SOCKS5 | 1347ms
+  - 🌐 SOCKS5 | 1376ms
+  - 🌐 SOCKS5 | 1518ms
+  - 🌐 SOCKS5 | 1627ms
+  - 🌐 SOCKS5 | 2064ms
+  - 🌐 SOCKS5 | 2131ms
+  - 🌐 SOCKS5 | 2322ms
+  - 🌐 SOCKS5 | 2324ms
+  - 🌐 SOCKS5 | 2561ms
+  - 🌐 SOCKS5 | 2670ms
+  - 🌐 SOCKS5 | 3183ms
+  - 🌐 SOCKS5 | 3278ms
+  - 🌐 SOCKS5 | 3472ms
+  - 🌐 SOCKS5 | 3503ms
+  - 🌐 SOCKS5 | 3531ms
+  - 🌐 SOCKS5 | 3712ms
+  - 🌐 SOCKS5 | 3828ms
+  - 🌐 SOCKS5 | 3864ms
+  - 🌐 SOCKS5 | 3931ms
+  - 🌐 SOCKS5 | 3993ms
+- name: 🔯 故障转移
+  type: fallback
+  url: http://cp.cloudflare.com/generate_204
+  interval: 180
+  proxies: *id001
+- name: 🔮 负载均衡
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://cp.cloudflare.com/generate_204
+  interval: 180
+  proxies: *id001
+- name: ☁️ CloudFlareCDN
+  type: select
   proxies:
-  - 🌐 SOCKS5 | 727ms
-  - 🌐 SOCKS5 | 744ms
-  - 🌐 SOCKS5 | 1125ms
-  - 🌐 SOCKS5 | 1247ms
-  - 🌐 SOCKS5 | 1331ms
-  - 🌐 SOCKS5 | 1355ms
-  - 🌐 SOCKS5 | 1704ms
-  - 🌐 SOCKS5 | 2095ms
-  - 🌐 SOCKS5 | 2124ms
-  - 🌐 SOCKS5 | 2263ms
-  - 🌐 SOCKS5 | 2432ms
-  - 🌐 SOCKS5 | 2498ms
-  - 🌐 SOCKS5 | 2554ms
-  - 🌐 SOCKS5 | 2568ms
-  - 🌐 SOCKS5 | 2590ms
-  - 🌐 SOCKS5 | 2715ms
-  - 🌐 SOCKS5 | 2736ms
-  - 🌐 SOCKS5 | 2795ms
-  - 🌐 SOCKS5 | 2881ms
-  - 🌐 SOCKS5 | 3004ms
-  - 🌐 SOCKS5 | 3008ms
-  - 🌐 SOCKS5 | 3705ms
+  - 🐟 漏网之鱼
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  - 🔯 故障转移
+  - 🔮 负载均衡
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ♻️ 自动选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🔯 故障转移
+  - 🔮 负载均衡
+  - DIRECT
+  - 🌐 SOCKS5 | 605ms
+  - 🌐 SOCKS5 | 900ms
+  - 🌐 SOCKS5 | 1257ms
+  - 🌐 SOCKS5 | 1347ms
+  - 🌐 SOCKS5 | 1376ms
+  - 🌐 SOCKS5 | 1518ms
+  - 🌐 SOCKS5 | 1627ms
+  - 🌐 SOCKS5 | 2064ms
+  - 🌐 SOCKS5 | 2131ms
+  - 🌐 SOCKS5 | 2322ms
+  - 🌐 SOCKS5 | 2324ms
+  - 🌐 SOCKS5 | 2561ms
+  - 🌐 SOCKS5 | 2670ms
+  - 🌐 SOCKS5 | 3183ms
+  - 🌐 SOCKS5 | 3278ms
+  - 🌐 SOCKS5 | 3472ms
+  - 🌐 SOCKS5 | 3503ms
+  - 🌐 SOCKS5 | 3531ms
+  - 🌐 SOCKS5 | 3712ms
+  - 🌐 SOCKS5 | 3828ms
+  - 🌐 SOCKS5 | 3864ms
+  - 🌐 SOCKS5 | 3931ms
+  - 🌐 SOCKS5 | 3993ms

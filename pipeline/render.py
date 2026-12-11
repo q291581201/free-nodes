@@ -9,51 +9,50 @@ import yaml
 
 from .models import Node, guess_flag
 
+# 分组结构对齐 CM 订阅（subconverter 的 ACL4SSR Online 模板）：
+# 自动选择 / 故障转移 / 负载均衡 + CloudFlareCDN 单独一组，其余按服务分流全部汇入节点选择
 SELECT_GROUP = "🚀 节点选择"
 AUTO_GROUP = "♻️ 自动选择"
-MANUAL_GROUP = "☑️ 手动切换"
-HK_GROUP = "🇭🇰 香港节点"
-US_GROUP = "🇺🇲 美国节点"
-YOUTUBE_GROUP = "📹 油管视频"
-NETFLIX_GROUP = "🎥 奈飞视频"
-MEDIA_GROUP = "🌍 国外媒体"
-TELEGRAM_GROUP = "📲 电报信息"
-AI_GROUP = "🤖 OpenAi"
-MICROSOFT_GROUP = "Ⓜ️ 微软服务"
-APPLE_GROUP = "🍎 苹果服务"
-FCM_GROUP = "📢 谷歌FCM"
+FALLBACK_GROUP = "🔯 故障转移"
+LOAD_GROUP = "🔮 负载均衡"
+CDN_GROUP = "☁️ CloudFlareCDN"
 DIRECT_GROUP = "🎯 全球直连"
 AD_GROUP = "🛑 全球拦截"
-CLEAN_GROUP = "🍃 应用净化"
 FINAL_GROUP = "🐟 漏网之鱼"
 PUBLIC_GROUP = "🌐 公共代理"
 
-# ACL4SSR 规则集，行为均为 classical；国内拉取失败时 mihomo 会把该集合视为空，
-# 后续的 GEOIP,CN 与 MATCH 仍能兜底，不会导致配置加载失败。
-RULE_PROVIDERS: list[tuple[str, str, str]] = [
-    ("PlayStore", "https://raw.githubusercontent.com/cmliu/ACL4SSR/refs/heads/main/Clash/PlayStore.list", SELECT_GROUP),
-    ("LocalAreaNetwork", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list", DIRECT_GROUP),
-    ("UnBan", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list", DIRECT_GROUP),
-    ("BanAD", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list", AD_GROUP),
-    ("BanProgramAD", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list", CLEAN_GROUP),
-    ("GoogleFCM", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list", FCM_GROUP),
-    ("GoogleCN", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/GoogleCN.list", SELECT_GROUP),
-    ("SteamCN", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list", DIRECT_GROUP),
-    ("Microsoft", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list", MICROSOFT_GROUP),
-    ("Apple", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list", APPLE_GROUP),
-    ("Telegram", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list", TELEGRAM_GROUP),
-    ("OpenAi", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list", AI_GROUP),
-    ("Claude", "https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash/Claude.list", AI_GROUP),
-    ("YouTube", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list", YOUTUBE_GROUP),
-    ("Netflix", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list", NETFLIX_GROUP),
-    ("ProxyMedia", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list", MEDIA_GROUP),
-    ("ProxyLite", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyLite.list", SELECT_GROUP),
-    ("ChinaDomain", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list", DIRECT_GROUP),
-    ("ChinaCompanyIp", "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list", DIRECT_GROUP),
-]
+ACL4SSR = "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash"
+CMLIU = "https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash"
+META_RULES = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo"
 
-# 模板里靠节点名匹配地区，这里改成解析国旗反推出的 ISO 代码，更不容易误判
-REGION_GROUPS = {"HK": HK_GROUP, "US": US_GROUP}
+# 规则顺序和 CM 订阅一致：Play 商店 → 局域网 / UnBan → 广告拦截
+# （BanAD + BanProgramAD + BanEasyListChina，CM 里内联的约 9200 条就是这几份的组合）
+# → 各类代理列表 → Steam / GoogleCN / 国内域名 → Cloudflare CDN 段 → GEOIP,CN → 兜底。
+# 元组是（规则集名, behavior, 地址, 目标分组）。
+RULE_PROVIDERS: list[tuple[str, str, str, str]] = [
+    ("PlayStore", "classical", f"{CMLIU}/PlayStore.list", SELECT_GROUP),
+    ("LocalAreaNetwork", "classical", f"{ACL4SSR}/LocalAreaNetwork.list", DIRECT_GROUP),
+    ("UnBan", "classical", f"{ACL4SSR}/UnBan.list", DIRECT_GROUP),
+    ("BanAD", "classical", f"{ACL4SSR}/BanAD.list", AD_GROUP),
+    ("BanProgramAD", "classical", f"{ACL4SSR}/BanProgramAD.list", AD_GROUP),
+    ("BanEasyListChina", "classical", f"{ACL4SSR}/BanEasyListChina.list", AD_GROUP),
+    ("ProxyLite", "classical", f"{ACL4SSR}/ProxyLite.list", SELECT_GROUP),
+    ("ProxyMedia", "classical", f"{ACL4SSR}/ProxyMedia.list", SELECT_GROUP),
+    ("Telegram", "classical", f"{ACL4SSR}/Telegram.list", SELECT_GROUP),
+    ("YouTube", "classical", f"{ACL4SSR}/Ruleset/YouTube.list", SELECT_GROUP),
+    ("Netflix", "classical", f"{ACL4SSR}/Ruleset/Netflix.list", SELECT_GROUP),
+    ("OpenAi", "classical", f"{ACL4SSR}/Ruleset/OpenAi.list", SELECT_GROUP),
+    ("Claude", "classical", f"{CMLIU}/Claude.list", SELECT_GROUP),
+    ("Microsoft", "classical", f"{ACL4SSR}/Microsoft.list", SELECT_GROUP),
+    ("Apple", "classical", f"{ACL4SSR}/Apple.list", SELECT_GROUP),
+    ("GoogleFCM", "classical", f"{ACL4SSR}/Ruleset/GoogleFCM.list", SELECT_GROUP),
+    ("SteamCN", "classical", f"{ACL4SSR}/Ruleset/SteamCN.list", DIRECT_GROUP),
+    ("GoogleCN", "classical", f"{ACL4SSR}/GoogleCN.list", SELECT_GROUP),
+    ("ChinaDomain", "classical", f"{ACL4SSR}/ChinaDomain.list", DIRECT_GROUP),
+    ("ChinaCompanyIp", "classical", f"{ACL4SSR}/ChinaCompanyIp.list", DIRECT_GROUP),
+    # CM 里 1354 条 IP-CIDR 走 CloudFlareCDN，用 meta-rules-dat 的 cloudflare 段等价替代
+    ("CloudflareIP", "ipcidr", f"{META_RULES}/geoip/cloudflare.yaml", CDN_GROUP),
+]
 
 
 def flag_to_code(flag: str) -> str:
@@ -67,7 +66,7 @@ def flag_to_code(flag: str) -> str:
 
 
 def assign_names(nodes: list[Node]) -> None:
-    """生成可读且唯一的节点名，带国家代码方便地区分组。"""
+    """生成可读且唯一的节点名，带国家代码方便区分地区。"""
     used: set[str] = set()
     for node in nodes:
         flag = guess_flag(node.remark)
@@ -92,6 +91,87 @@ def _select(name: str, members: list[str]) -> dict[str, Any]:
     return {"name": name, "type": "select", "proxies": members}
 
 
+def _url_test(name: str, members: list[str], url: str) -> dict[str, Any]:
+    return {
+        "name": name,
+        "type": "url-test",
+        "url": url,
+        "interval": 300,
+        "tolerance": 50,
+        "lazy": True,
+        "proxies": members,
+    }
+
+
+def _groups(
+    names: list[str], latency_url: str, public_names: list[str]
+) -> list[dict[str, Any]]:
+    # 不能把 CloudFlareCDN 放进节点选择：它的默认成员是漏网之鱼，会形成 CDN → 漏网之鱼 → 节点选择 → CDN 的环
+    select_members = [AUTO_GROUP, FALLBACK_GROUP, LOAD_GROUP, "DIRECT"]
+    if public_names:
+        select_members.append(PUBLIC_GROUP)
+    select_members += names
+
+    groups = [
+        _url_test(AUTO_GROUP, names, latency_url),
+        {
+            "name": FALLBACK_GROUP,
+            "type": "fallback",
+            "url": latency_url,
+            "interval": 180,
+            "proxies": names,
+        },
+        {
+            "name": LOAD_GROUP,
+            "type": "load-balance",
+            "strategy": "consistent-hashing",
+            "url": latency_url,
+            "interval": 180,
+            "proxies": names,
+        },
+        # 默认落到漏网之鱼，等价于跟着节点选择走
+        _select(
+            CDN_GROUP,
+            [FINAL_GROUP, SELECT_GROUP, DIRECT_GROUP, AUTO_GROUP, FALLBACK_GROUP, LOAD_GROUP],
+        ),
+        _select(DIRECT_GROUP, ["DIRECT", SELECT_GROUP, AUTO_GROUP]),
+        _select(AD_GROUP, ["REJECT", "DIRECT"]),
+        _select(FINAL_GROUP, [SELECT_GROUP, DIRECT_GROUP, AUTO_GROUP]),
+        _select(SELECT_GROUP, select_members),
+    ]
+    if public_names:
+        groups.append(_url_test(PUBLIC_GROUP, public_names, latency_url))
+    return groups
+
+
+def _providers(mirror: str = "") -> dict[str, Any]:
+    providers: dict[str, Any] = {}
+    prefix = mirror.rstrip("/") + "/" if mirror else ""
+    for name, behavior, url, _ in RULE_PROVIDERS:
+        item: dict[str, Any] = {
+            "type": "http",
+            "behavior": behavior,
+            "url": prefix + url,
+            "path": f"./ruleset/{name}.yaml" if behavior == "ipcidr" else f"./ruleset/{name}.txt",
+            # 一小时更新一次：镜像偶发 TLS 超时会让某个集合为空，短间隔能尽快补上
+            "interval": 3600,
+            # 不指定 proxy 时内核会按规则给自己的下载请求选出口，
+            # 冷启动阶段节点还没准备好，规则集会全部拉取失败，必须钉死直连
+            "proxy": "DIRECT",
+        }
+        # ACL4SSR 的 .list 是纯文本规则，必须声明 format: text，
+        # 默认按 yaml 解析会报 "file must have a payload field"，规则集全部为空
+        item["format"] = "yaml" if behavior == "ipcidr" else "text"
+        providers[name] = item
+    return providers
+
+
+def _base_rules() -> list[str]:
+    rules = [f"RULE-SET,{name},{target}" for name, _, _, target in RULE_PROVIDERS]
+    rules += ["GEOIP,CN,%s" % DIRECT_GROUP, "MATCH,%s" % FINAL_GROUP]
+    return rules
+
+
 def build_config(
     video: list[Node],
     web: list[Node],
@@ -106,99 +186,7 @@ def build_config(
 
     probes = cfg.get("probe") or {}
     latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
-
-    by_region: dict[str, list[str]] = {}
-    for node in assigned:
-        code = flag_to_code(guess_flag(node.remark))
-        if code in REGION_GROUPS:
-            by_region.setdefault(code, []).append(node.name)
-
-    groups: list[dict[str, Any]] = []
-    if MANUAL_GROUP:
-        groups.append(_select(MANUAL_GROUP, [node.name for node in assigned]))
-    groups.append(
-        {
-            "name": AUTO_GROUP,
-            "type": "url-test",
-            "url": latency_url,
-            "interval": 300,
-            "tolerance": 50,
-            "lazy": True,
-            "proxies": [node.name for node in assigned],
-        }
-    )
-
-    region_members: list[str] = []
-    for code, group_name in REGION_GROUPS.items():
-        members = by_region.get(code) or []
-        if not members:
-            continue
-        groups.append(
-            {
-                "name": group_name,
-                "type": "load-balance",
-                "url": latency_url,
-                "interval": 300,
-                "strategy": "consistent-hashing",
-                "lazy": True,
-                "proxies": members,
-            }
-        )
-        region_members.append(group_name)
-
-    # 公共代理单独成组：明文转发，不混进自动选择的 url-test，也不进地区组，
-    # 只能在 🚀 节点选择 里手动切过去
-    if public:
-        groups.append(
-            {
-                "name": PUBLIC_GROUP,
-                "type": "url-test",
-                "url": latency_url,
-                "interval": 300,
-                "tolerance": 100,
-                "lazy": True,
-                "proxies": [node.name for node in public],
-            }
-        )
-
-    select_members = [AUTO_GROUP] + region_members + [MANUAL_GROUP, "DIRECT"]
-    if public:
-        select_members.append(PUBLIC_GROUP)
-    groups.append(_select(SELECT_GROUP, select_members))
-
-    ai_members = [SELECT_GROUP, AUTO_GROUP]
-    if US_GROUP in region_members:
-        ai_members.insert(0, US_GROUP)
-    ai_members += [MANUAL_GROUP, "DIRECT"]
-
-    groups += [
-        _select(YOUTUBE_GROUP, [SELECT_GROUP, AUTO_GROUP, MANUAL_GROUP, "DIRECT"]),
-        _select(NETFLIX_GROUP, [SELECT_GROUP, AUTO_GROUP, MANUAL_GROUP, "DIRECT"]),
-        _select(MEDIA_GROUP, [SELECT_GROUP, AUTO_GROUP, DIRECT_GROUP]),
-        _select(TELEGRAM_GROUP, [SELECT_GROUP, DIRECT_GROUP]),
-        _select(AI_GROUP, ai_members),
-        _select(MICROSOFT_GROUP, [DIRECT_GROUP, SELECT_GROUP, AUTO_GROUP]),
-        _select(APPLE_GROUP, [SELECT_GROUP, DIRECT_GROUP]),
-        _select(FCM_GROUP, [SELECT_GROUP, AUTO_GROUP, DIRECT_GROUP]),
-        _select(DIRECT_GROUP, ["DIRECT", SELECT_GROUP, AUTO_GROUP]),
-        _select(AD_GROUP, ["REJECT", "DIRECT"]),
-        _select(CLEAN_GROUP, ["REJECT", "DIRECT"]),
-        _select(FINAL_GROUP, [SELECT_GROUP, DIRECT_GROUP, AUTO_GROUP]),
-    ]
-
-    providers = {
-        name: {
-            "type": "http",
-            "behavior": "classical",
-            "url": url,
-            "path": f"./ruleset/{name}.yaml",
-            "interval": 86400,
-        }
-        for name, url, _ in RULE_PROVIDERS
-    }
-
-    rules = [f"RULE-SET,{name},{target}" for name, _, target in RULE_PROVIDERS]
-    rules += ["GEOIP,CN,%s" % DIRECT_GROUP, "MATCH,%s" % FINAL_GROUP]
+    mirror = (cfg.get("output") or {}).get("rule_mirror", "")
 
     return {
         "mixed-port": 7890,
@@ -207,18 +195,24 @@ def build_config(
         "log-level": "info",
         "ipv6": True,
         "proxies": [node.to_clash() for node in assigned + public],
-        "proxy-groups": groups,
-        "rule-providers": providers,
-        "rules": rules,
+        "proxy-groups": _groups(
+            [node.name for node in assigned],
+            latency_url,
+            [node.name for node in public],
+        ),
+        "rule-providers": _providers(mirror),
+        "rules": _base_rules(),
         "profile": {"store-selected": True},
     }
 
 
 def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any]:
-    """公共 SOCKS5 单独成一份订阅，只想挂代理时导入这一份即可。
+    """公共 SOCKS5 单独成一份订阅，规则和主订阅一致，只是出口固定为公共代理。
     节点名沿用 build_config 里分配好的，所以要在 build_config 之后调用。"""
     probes = cfg.get("probe") or {}
     latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
+    mirror = (cfg.get("output") or {}).get("rule_mirror", "")
+    names = [node.name for node in public]
     config: dict[str, Any] = {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -226,21 +220,16 @@ def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any
         "log-level": "info",
         "ipv6": True,
         "proxies": [node.to_clash() for node in public],
-        "rules": [f"MATCH,{PUBLIC_GROUP}" if public else "MATCH,DIRECT"],
+        "rule-providers": _providers(mirror),
+        "rules": _base_rules(),
         "profile": {"store-selected": True},
     }
     if public:
-        config["proxy-groups"] = [
-            {
-                "name": PUBLIC_GROUP,
-                "type": "url-test",
-                "url": latency_url,
-                "interval": 300,
-                "tolerance": 100,
-                "lazy": True,
-                "proxies": [node.name for node in public],
-            }
-        ]
+        config["proxy-groups"] = _groups(names, latency_url, [])
+    else:
+        # 没有可用节点时退化成全直连，保证订阅地址不会 404 也不会加载失败
+        config.pop("rule-providers", None)
+        config["rules"] = ["MATCH,DIRECT"]
     return config
 
 
@@ -257,7 +246,7 @@ def write_outputs(
 
     header = (
         f"# 更新时间：{summary['updated_at']}\n"
-        f"# 节点 {len(config['proxies'])} 个，分组结构参照 ACL4SSR_Online_MultiCountry\n"
+        f"# 节点 {len(config['proxies'])} 个，分组与规则对齐 CM 订阅（ACL4SSR Online 模板）\n"
         "# 由 pipeline 自动生成，请勿手动修改\n"
     )
     body = yaml.safe_dump(config, allow_unicode=True, sort_keys=False, width=10_000)
@@ -269,7 +258,7 @@ def write_outputs(
         proxy_path.parent.mkdir(parents=True, exist_ok=True)
         proxy_header = (
             f"# 更新时间：{summary['updated_at']}\n"
-            f"# 公共 SOCKS5 代理 {len(proxy_config['proxies'])} 个，独立订阅\n"
+            f"# 公共 SOCKS5 代理 {len(proxy_config['proxies'])} 个，独立订阅，规则与主订阅一致\n"
             "# 明文转发，不要用于登录、支付等敏感流量\n"
             "# 由 pipeline 自动生成，请勿手动修改\n"
         )
