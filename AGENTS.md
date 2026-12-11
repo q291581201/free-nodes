@@ -35,7 +35,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 
 `output.pool_path` 是累积式历史池（每轮可用节点并入，某轮失败只加一次 `fails`，连续 `pool_fail_limit`（默认 3）轮失败才淘汰），池中节点优先占测活配额且 `reuse_limit` 放宽到 `max_nodes/2`。池更新必须写在「测活后没有可用节点就退出」之前，否则全灭那轮不记账。
 
-`sources.proxy_pools` 采公共 SOCKS5 列表（proxy-list.download、geonode（ip/port 分字段的 JSON）、vakhov、proxyscrape v4、monosans；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过）。**测可用率必须关掉本机代理**：开着代理时 TCP 预筛会把所有端点都判成可达，真内核通过率会从 13% 掉到 0.x%。无代理直连（中国移动）实测 223 个候选 → TCP 通 58 → 真内核可用 29。这些节点只进 `🌐 公共代理` 组、单独测活（2 轮、不测吞吐、延迟上限 4000ms）、不进历史池，`main.py` 用 `PROXY_TYPES` 和 CF 节点分流。
+`sources.proxy_pools` 采公共 SOCKS5 列表（proxy-list.download、geonode（ip/port 分字段的 JSON）、vakhov、proxyscrape v4、monosans；scdn.io 现在对脚本返回 456 JS 反爬，抓不到只打印跳过）。**测可用率必须关掉本机代理**：开着代理时 TCP 预筛会把所有端点都判成可达，真内核通过率会从 13% 掉到 0.x%。无代理直连（中国移动）实测 223 个候选 → TCP 通 58 → 真内核可用 29；整轮 300 个候选出 22 个。这些节点只进 `🌐 公共代理` 组、单独测活（2 轮、不测吞吐、延迟上限 4000ms）、不进历史池，`main.py` 用 `PROXY_TYPES` 和 CF 节点分流。
 
 ## 关键约定
 
