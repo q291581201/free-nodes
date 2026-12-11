@@ -279,7 +279,11 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
     return candidates
 
 
-TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
+TRACE_URLS = (
+    "https://www.cloudflare.com/cdn-cgi/trace",
+    # 不少公共代理 TLS 不通但明文能过，https 失败时退回 http 再试一次
+    "http://cp.cloudflare.com/cdn-cgi/trace",
+)
 
 
 async def detect_regions(
@@ -291,20 +295,21 @@ async def detect_regions(
 
     async def one(node: Node) -> None:
         async with sem:
-            try:
-                async with httpx.AsyncClient(
-                    proxy=f"socks5://{node.server}:{node.port}",
-                    timeout=httpx.Timeout(timeout, connect=timeout),
-                    verify=False,
-                    trust_env=False,
-                ) as client:
-                    resp = await client.get(TRACE_URL)
-            except Exception:
-                return
-        for line in resp.text.splitlines():
-            if line.startswith("loc="):
-                node.country = line[4:].strip().upper()
-                return
+            for url in TRACE_URLS:
+                try:
+                    async with httpx.AsyncClient(
+                        proxy=f"socks5://{node.server}:{node.port}",
+                        timeout=httpx.Timeout(timeout, connect=timeout),
+                        verify=False,
+                        trust_env=False,
+                    ) as client:
+                        resp = await client.get(url)
+                except Exception:
+                    continue
+                for line in resp.text.splitlines():
+                    if line.startswith("loc="):
+                        node.country = line[4:].strip().upper()
+                        return
 
     await asyncio.gather(*(one(node) for node in nodes))
 
