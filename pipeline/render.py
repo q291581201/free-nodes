@@ -7,7 +7,7 @@ from typing import Any
 
 import yaml
 
-from .models import Node, guess_flag
+from .models import Node, country_flag, guess_flag
 
 # 分组结构对齐 CM 订阅（subconverter 的 ACL4SSR Online 模板）：
 # 自动选择 / 故障转移 / 负载均衡 + CloudFlareCDN 单独一组，其余按服务分流全部汇入节点选择
@@ -68,7 +68,8 @@ def assign_names(nodes: list[Node]) -> None:
     """生成可读且唯一的节点名，带国家代码方便区分地区。"""
     used: set[str] = set()
     for node in nodes:
-        flag = guess_flag(node.remark)
+        # 公共代理没有备注可猜，优先用出口 IP 反查出来的国家代码
+        flag = country_flag(node.country) or guess_flag(node.remark)
         code = flag_to_code(flag)
         proto = node.type.upper()
         parts = [f"{flag} {code} {proto}".replace("  ", " ").strip()]

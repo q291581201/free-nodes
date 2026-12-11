@@ -53,6 +53,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
 - **公共代理只进独立订阅**：主订阅 `output/clash.yaml` 里**不含任何 socks5 节点**，也没有公共代理组（明文代理有隐私风险，容易误选）。公共代理只出现在 `build_proxy_config` 生成的 `output.proxy_clash_path`（默认 `output/socks5.yaml`）：分组和规则与主订阅相同，`🚀 节点选择` 直接列出每个节点供手动挑（按延迟升序），节点名在这个函数里自己分配；没有可用节点时退化成 `MATCH,DIRECT`，保证地址不会 404。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
+- **公共代理的地区靠出口反查**：socks5 没有备注可猜国旗，`probe.detect_regions` 用节点自己访问 `https://www.cloudflare.com/cdn-cgi/trace` 取 `loc=XX` 回填 `node.country`，`assign_names` 优先用它（`country_flag("HK") -> 🇭🇰`），名字形如 `🇸🇬 SG SOCKS5 | 605ms`。走 httpx 的 socks5 支持，依赖 `requirements.txt` 里的 `httpx[socks]`（少了会抛 ImportError）。**开着本机代理跑这一轮，测出的可用率同样是假的**。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
 - **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。

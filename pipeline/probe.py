@@ -279,6 +279,36 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
     return candidates
 
 
+TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace"
+
+
+async def detect_regions(
+    nodes: list[Node], concurrency: int = 24, timeout: float = 8.0
+) -> None:
+    """让节点自己访问 cloudflare trace，取出口国家代码填进 node.country。
+    公共 SOCKS5 没有备注可猜国旗，只能靠这个；比裸 IP 查库更准（拿的是真实出口地）。"""
+    sem = asyncio.Semaphore(concurrency)
+
+    async def one(node: Node) -> None:
+        async with sem:
+            try:
+                async with httpx.AsyncClient(
+                    proxy=f"socks5://{node.server}:{node.port}",
+                    timeout=httpx.Timeout(timeout, connect=timeout),
+                    verify=False,
+                    trust_env=False,
+                ) as client:
+                    resp = await client.get(TRACE_URL)
+            except Exception:
+                return
+        for line in resp.text.splitlines():
+            if line.startswith("loc="):
+                node.country = line[4:].strip().upper()
+                return
+
+    await asyncio.gather(*(one(node) for node in nodes))
+
+
 def kernel_ready(cfg: dict[str, Any]) -> tuple[bool, str]:
     binary = find_mihomo(cfg)
     if not binary:

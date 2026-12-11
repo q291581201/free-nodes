@@ -20,7 +20,7 @@ import yaml
 from .collect import collect_all, is_usable
 from .models import Node
 from .parse import nodes_from_clash
-from .probe import kernel_ready, probe_nodes
+from .probe import detect_regions, kernel_ready, probe_nodes
 from .render import build_config, build_proxy_config, now_iso, write_outputs
 
 
@@ -265,7 +265,13 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
                 {"rounds": 2, "speed_url": "", "max_delay_ms": 4000, "min_success_rate": 0.5}
             )
             public_alive = await probe_nodes(public_nodes, binary, proxy_probe)
-            print(f"公共代理可用 {len(public_alive)} / {len(public_nodes)} 个")
+            # 公共代理没有备注，靠节点自己访问 cloudflare trace 拿出口国家来命名
+            await detect_regions(public_alive)
+            located = sum(1 for node in public_alive if node.country)
+            print(
+                f"公共代理可用 {len(public_alive)} / {len(public_nodes)} 个"
+                f"（识别地区 {located} 个）"
+            )
 
     config = build_config(video, web, backup, cfg)
     # 公共代理只出现在独立订阅里，主订阅不带任何 socks5 节点

@@ -26,6 +26,7 @@ class Node:
     alpn: str = ""
     remark: str = ""
     source: str = ""
+    country: str = ""  # 两位国家代码，公共代理靠出口 IP 反查后回填
 
     # 测活结果
     latencies: list[float] = field(default_factory=list)
@@ -152,6 +153,14 @@ def _transport(node: Node) -> dict[str, Any]:
 
 
 FLAG_RE = re.compile(r"[\U0001F1E6-\U0001F1FF]{2}")
+
+
+def country_flag(code: str) -> str:
+    """两位国家代码转国旗 emoji，例如 HK -> 🇭🇰；非法输入返回空串。"""
+    code = (code or "").upper()
+    if len(code) != 2 or not all("A" <= ch <= "Z" for ch in code):
+        return ""
+    return "".join(chr(0x1F1E6 + ord(ch) - ord("A")) for ch in code)
 
 COUNTRY_KEYWORDS: list[tuple[tuple[str, ...], str]] = [
     (("香港", "hongkong", "hong kong", "hk"), "🇭🇰"),

@@ -22,7 +22,7 @@
 | 2 | `https://gh.zrfme.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 | 3 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 
-分组和规则与主订阅完全一致，节点全部是公共 SOCKS5：`🚀 节点选择` 里直接列出每个节点（按延迟升序，手动挑即可），`♻️ 自动选择` 会用它们做 url-test。默认不导入就不影响任何流量；可用率约 13%，明文转发，**不要用于登录、支付等敏感流量**。
+分组和规则与主订阅完全一致，节点全部是公共 SOCKS5：`🚀 节点选择` 里直接列出每个节点（按延迟升序，手动挑即可），`♻️ 自动选择` 会用它们做 url-test。节点名带出口地区，形如 `🇸🇬 SG SOCKS5 | 605ms`（地区是让节点自己访问 Cloudflare 探针反查出来的）。默认不导入就不影响任何流量；可用率约 13%，明文转发，**不要用于登录、支付等敏感流量**。
 
 `raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况按 2、3 顺序往下换。两个镜像都是即时代理、不落缓存，不会给你旧版本。
 
