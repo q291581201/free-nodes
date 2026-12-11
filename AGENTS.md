@@ -51,7 +51,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **规则顺序照抄 CM**：PlayStore → LocalAreaNetwork / UnBan（直连）→ BanAD / BanProgramAD / BanEasyListChina（拦截，约 7000 条，对应 CM 内联的 9200 条）→ ProxyLite / ProxyMedia / Telegram / YouTube / Netflix / OpenAi / Claude / Microsoft / Apple / GoogleFCM（代理）→ SteamCN / GoogleCN / ChinaDomain / ChinaCompanyIp（直连）→ CloudflareIP（`behavior: ipcidr`，取 meta-rules-dat 的 `geoip/cloudflare.yaml`，约 900 条）→ `GEOIP,CN` → `MATCH`。
 - **rule-providers 必须写 `format: text`**：ACL4SSR 的 `.list` 是纯文本规则，不声明会按 yaml 解析并报 `file must have a payload field`，整个集合静默为空（旧配置就是这么静默失效的）。ipcidr 的 yaml 源写 `format: yaml`。另外要显式 `proxy: DIRECT`：不写时内核会按规则给自己的下载请求选出口，冷启动阶段节点还没就绪，规则集会全部拉取失败。`output.rule_mirror`（默认 `https://gh-proxy.com/`）是规则集镜像前缀，国内客户端靠它才能拉到。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
-- **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
+- **节点名会被重写**：`国旗 + 国家代码 + 协议 | 延迟 | 吞吐`，吞吐写成 `3.4Mbps`，本轮没测到的写 `-`（公共代理不测吞吐，不写这一段）。`assign_names` 保证唯一，不要依赖采集时的备注。
 - **公共代理只进独立订阅**：主订阅 `output/clash.yaml` 里**不含任何 socks5 节点**，也没有公共代理组（明文代理有隐私风险，容易误选）。公共代理只出现在 `build_proxy_config` 生成的 `output.proxy_clash_path`（默认 `output/socks5.yaml`）：分组和规则与主订阅相同，`🚀 节点选择` 直接列出每个节点供手动挑（按延迟升序），节点名在这个函数里自己分配；没有可用节点时退化成 `MATCH,DIRECT`，保证地址不会 404。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
 - **公共代理的地区靠出口反查**：socks5 没有备注可猜国旗，`probe.detect_regions` 用节点自己访问 `https://www.cloudflare.com/cdn-cgi/trace` 取 `loc=XX` 回填 `node.country`，`assign_names` 优先用它（`country_flag("HK") -> 🇭🇰`），名字形如 `🇸🇬 SG SOCKS5 | 605ms`。走 httpx 的 socks5 支持，依赖 `requirements.txt` 里的 `httpx[socks]`（少了会抛 ImportError）。**开着本机代理跑这一轮，测出的可用率同样是假的**。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。

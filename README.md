@@ -45,7 +45,7 @@
 
 规则和 CM 系订阅一致（ACL4SSR Online 模板）：Play 商店 → 局域网 / UnBan → 广告拦截（BanAD + BanProgramAD + BanEasyListChina 约 7000 条）→ 代理列表 → Steam / GoogleCN / 国内域名 → Cloudflare IP 段 → `GEOIP,CN` 直连 → `MATCH` 兜底，共 21 个 `rule-providers`。规则集默认走 `gh-proxy.com` 镜像、强制 `DIRECT` 拉取、每小时更新，国内客户端首次加载也能拿到；某个集合拉取失败时只影响那一段，`GEOIP,CN` 和兜底规则仍能工作。
 
-节点名格式为 `国旗 国家代码 协议 | 延迟 | 吞吐`，例如 `🇺🇸 US TROJAN | 582ms | 0.2M`。
+节点名格式为 `国旗 国家代码 协议 | 延迟 | 吞吐`，例如 `🇺🇸 US TROJAN | 582ms | 3.4Mbps`；每个节点都带吞吐位，本轮没测到（下载失败或过慢）的显示 `-`，公共 SOCKS5 不测吞吐所以没有这一段。
 
 ## 更新机制
 

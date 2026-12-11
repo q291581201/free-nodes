@@ -82,9 +82,9 @@ probe:
     - https://speed.cloudflare.com/__down?bytes=10000000
     - https://cachefly.cachefly.net/10mb.test
     - https://proof.ovh.net/files/10Mb.dat
-  speed_seconds: 8          # 单个节点测速最长耗时
+  speed_seconds: 5          # 单个节点测速最长耗时
   speed_max_bytes: 8000000
-  speed_top_n: 40           # 只对延迟最好的前 N 个节点测吞吐
+  speed_top_n: 100          # 对延迟最好的前 N 个节点测吞吐，基本覆盖全部存活节点
 
 # 输出
 output:

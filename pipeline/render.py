@@ -75,8 +75,15 @@ def assign_names(nodes: list[Node]) -> None:
         parts = [f"{flag} {code} {proto}".replace("  ", " ").strip()]
         if node.delay:
             parts.append(f"{node.delay:.0f}ms")
-        if node.speed_mbps >= 0.1:
-            parts.append(f"{node.speed_mbps:.1f}M")
+        # 主节点固定带吞吐位：测到的写具体值，没测到的写 -，避免看起来像漏了字段。
+        # 公共代理不测吞吐，不写这一段。
+        if node.type not in ("socks5", "http"):
+            if node.speed_mbps >= 0.1:
+                parts.append(f"{node.speed_mbps:.1f}Mbps")
+            elif node.speed_mbps > 0:
+                parts.append("<0.1Mbps")
+            else:
+                parts.append("-")
         base = " | ".join(parts)
         name = base
         index = 2
