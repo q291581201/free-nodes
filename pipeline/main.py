@@ -21,7 +21,7 @@ from .collect import collect_all, is_usable
 from .models import Node
 from .parse import nodes_from_clash
 from .probe import detect_regions, kernel_ready, probe_nodes
-from .render import build_config, build_proxy_config, now_iso, write_outputs
+from .render import build_config, build_proxy_config, is_asia, now_iso, write_outputs
 
 
 CDN_PORTS = {443, 2053, 2083, 2087, 2096, 8443}
@@ -159,7 +159,8 @@ def split_groups(candidates: list[Node], cfg: dict[str, Any]) -> tuple[list, lis
 
     backup = sorted(
         (node for node in candidates if node.fingerprint not in taken),
-        key=lambda node: node.delay,
+        # 亚洲节点优先占备用组配额：国内用户基本都从 HK/TW/JP/SG/KR 出去
+        key=lambda node: (not is_asia(node), node.delay),
     )[:backup_size]
     return video, web, backup
 

@@ -19,6 +19,8 @@ CDN_GROUP = "☁️ CloudFlareCDN"
 DIRECT_GROUP = "🎯 全球直连"
 AD_GROUP = "🛑 全球拦截"
 FINAL_GROUP = "🐟 漏网之鱼"
+ASIA_GROUP = "🌏 亚洲节点"
+ASIA_CODES = ("HK", "TW", "JP", "SG", "KR")
 
 ACL4SSR = "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash"
 CMLIU = "https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash"
@@ -92,6 +94,18 @@ def assign_names(nodes: list[Node]) -> None:
         node.name = name
 
 
+def is_asia(node: Node) -> bool:
+    """出口是否在 HK/TW/JP/SG/KR。公共代理用 country，普通节点靠备注里的国旗。"""
+    code = flag_to_code(country_flag(node.country) or guess_flag(node.remark))
+    return code in ASIA_CODES
+
+
+def asia_nodes(nodes: list[Node]) -> list[str]:
+    """亚洲节点（HK/TW/JP/SG/KR）的节点名，按延迟升序。国内用户主要从这些节点出去。"""
+    picked = [node for node in nodes if is_asia(node)]
+    return [node.name for node in sorted(picked, key=lambda n: n.delay or 1e9)]
+
+
 def _select(name: str, members: list[str]) -> dict[str, Any]:
     return {"name": name, "type": "select", "proxies": members}
 
@@ -108,16 +122,21 @@ def _url_test(name: str, members: list[str], url: str) -> dict[str, Any]:
     }
 
 
-def _groups(names: list[str], latency_url: str) -> list[dict[str, Any]]:
+def _groups(
+    names: list[str], test_url: str, asia_names: list[str]
+) -> list[dict[str, Any]]:
     # 不能把 CloudFlareCDN 放进节点选择：它的默认成员是漏网之鱼，会形成 CDN → 漏网之鱼 → 节点选择 → CDN 的环
     select_members = [AUTO_GROUP, FALLBACK_GROUP, LOAD_GROUP, "DIRECT"] + names
+    if asia_names:
+        # 国内用户基本都从亚洲节点出去，放在最前面方便手动切
+        select_members.insert(1, ASIA_GROUP)
 
     groups = [
-        _url_test(AUTO_GROUP, names, latency_url),
+        _url_test(AUTO_GROUP, names, test_url),
         {
             "name": FALLBACK_GROUP,
             "type": "fallback",
-            "url": latency_url,
+            "url": test_url,
             "interval": 180,
             "proxies": names,
         },
@@ -125,10 +144,24 @@ def _groups(names: list[str], latency_url: str) -> list[dict[str, Any]]:
             "name": LOAD_GROUP,
             "type": "load-balance",
             "strategy": "consistent-hashing",
-            "url": latency_url,
+            "url": test_url,
             "interval": 180,
             "proxies": names,
         },
+    ]
+    if asia_names:
+        groups.append(
+            {
+                "name": ASIA_GROUP,
+                "type": "url-test",
+                "url": test_url,
+                "interval": 180,
+                "tolerance": 50,
+                "lazy": True,
+                "proxies": asia_names,
+            }
+        )
+    groups += [
         # 默认落到漏网之鱼，等价于跟着节点选择走
         _select(
             CDN_GROUP,
@@ -181,8 +214,10 @@ def build_config(
     assign_names(assigned)
 
     probes = cfg.get("probe") or {}
-    latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
-    mirror = (cfg.get("output") or {}).get("rule_mirror", "")
+    output = cfg.get("output") or {}
+    # 客户端 url-test 用这个目标：走 gstatic 能顺带筛掉「出不了墙」的节点
+    test_url = output.get("group_test_url", "http://www.gstatic.com/generate_204")
+    mirror = output.get("rule_mirror", "")
 
     return {
         "mixed-port": 7890,
@@ -191,7 +226,9 @@ def build_config(
         "log-level": "info",
         "ipv6": True,
         "proxies": [node.to_clash() for node in assigned],
-        "proxy-groups": _groups([node.name for node in assigned], latency_url),
+        "proxy-groups": _groups(
+            [node.name for node in assigned], test_url, asia_nodes(assigned)
+        ),
         "rule-providers": _providers(mirror),
         "rules": _base_rules(),
         "profile": {"store-selected": True},
@@ -202,8 +239,9 @@ def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any
     """公共 SOCKS5 独立订阅，分组和规则与主订阅一致，出口固定为公共代理。
     节点名在这里单独分配（主订阅里已经没有公共代理了）。"""
     probes = cfg.get("probe") or {}
-    latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
-    mirror = (cfg.get("output") or {}).get("rule_mirror", "")
+    output = cfg.get("output") or {}
+    test_url = output.get("group_test_url", "http://www.gstatic.com/generate_204")
+    mirror = output.get("rule_mirror", "")
     assign_names(public)
     # 延迟升序：手动挑节点时第一个基本就是最快的
     names = [
@@ -221,7 +259,7 @@ def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any
         "profile": {"store-selected": True},
     }
     if public:
-        config["proxy-groups"] = _groups(names, latency_url)
+        config["proxy-groups"] = _groups(names, test_url, asia_nodes(public))
     else:
         # 没有可用节点时退化成全直连，保证订阅地址不会 404 也不会加载失败
         config.pop("rule-providers", None)

@@ -38,6 +38,7 @@
 | ♻️ 自动选择 | url-test | 全部节点按延迟自动切换 |
 | 🔯 故障转移 | fallback | 按顺序优先，当前节点不可用时自动切下一个 |
 | 🔮 负载均衡 | load-balance | 同一域名固定走同一节点，分摊流量 |
+| 🌏 亚洲节点 | url-test | 只含 HK/TW/JP/SG/KR，有亚洲节点时排在节点选择第二位 |
 | ☁️ CloudFlareCDN | select | 命中 Cloudflare IP 段时使用，默认跟随漏网之鱼 |
 | 🎯 全球直连 / 🛑 全球拦截 / 🐟 漏网之鱼 | select | 直连、广告拦截、兜底 |
 
