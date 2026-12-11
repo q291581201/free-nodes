@@ -56,6 +56,8 @@ async def main() -> int:
         headers={"User-Agent": UA},
         verify=False,
         follow_redirects=True,
+        # 本机走 TUN/代理时偶发 SSL EOF，重试几次能显著减少「整源 0 节点」的假结果
+        transport=httpx.AsyncHTTPTransport(retries=3, verify=False),
     ) as client:
         print("== 仓库订阅 ==")
         for url in subs:
