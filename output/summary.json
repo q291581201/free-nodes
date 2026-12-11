@@ -1,18 +1,19 @@
 {
-  "updated_at": "2026-12-10 22:16:51 UTC",
-  "collected": 15808,
-  "deduped": 4023,
-  "reused": 211,
-  "alive": 206,
+  "updated_at": "2026-12-11 11:48:31 UTC",
+  "collected": 16251,
+  "deduped": 4175,
+  "reused": 223,
+  "alive": 216,
   "video": 20,
   "web": 20,
   "backup": 30,
-  "public": 62,
+  "public": 68,
   "protocols": {
-    "ss": 44,
-    "vless": 7,
-    "vmess": 13,
+    "ss": 51,
+    "vless": 6,
+    "vmess": 6,
     "hysteria2": 6,
-    "socks5": 62
+    "trojan": 1,
+    "socks5": 68
   }
 }
