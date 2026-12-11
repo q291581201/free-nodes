@@ -1131,11 +1131,7 @@ proxy-groups:
   - 🇮🇹 IT SS | 367ms
   - 🇬🇧 GB SS | 367ms
 - name: 🌐 公共代理
-  type: url-test
-  url: http://cp.cloudflare.com/generate_204
-  interval: 300
-  tolerance: 50
-  lazy: true
+  type: select
   proxies:
   - 🌐 SOCKS5 | 192ms
   - 🌐 SOCKS5 | 195ms

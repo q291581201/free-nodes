@@ -140,7 +140,9 @@ def _groups(
         _select(SELECT_GROUP, select_members),
     ]
     if public_names:
-        groups.append(_url_test(PUBLIC_GROUP, public_names, latency_url))
+        # 用 select 而不是 url-test：用户要能手动指定某一个公共代理，
+        # 不要默认选中（默认仍是 🚀 节点选择 的第一个成员 ♻️ 自动选择）
+        groups.append(_select(PUBLIC_GROUP, public_names))
     return groups
 
 
@@ -198,7 +200,11 @@ def build_config(
         "proxy-groups": _groups(
             [node.name for node in assigned],
             latency_url,
-            [node.name for node in public],
+            # 延迟低的排前面，手动选的时候第一个基本就是最快的
+            [
+                node.name
+                for node in sorted(public, key=lambda n: n.delay if n.delay else 1e9)
+            ],
         ),
         "rule-providers": _providers(mirror),
         "rules": _base_rules(),

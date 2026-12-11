@@ -52,7 +52,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **rule-providers 必须写 `format: text`**：ACL4SSR 的 `.list` 是纯文本规则，不声明会按 yaml 解析并报 `file must have a payload field`，整个集合静默为空（旧配置就是这么静默失效的）。ipcidr 的 yaml 源写 `format: yaml`。另外要显式 `proxy: DIRECT`：不写时内核会按规则给自己的下载请求选出口，冷启动阶段节点还没就绪，规则集会全部拉取失败。`output.rule_mirror`（默认 `https://gh-proxy.com/`）是规则集镜像前缀，国内客户端靠它才能拉到。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
 - **节点名会被重写**：`国旗 + 协议 | 延迟 | 吞吐`，`assign_names` 保证唯一，不要依赖采集时的备注。
-- **公共代理单独成组**：`🌐 公共代理` 是 socks5 的 url-test，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和 `☁️ CloudFlareCDN`——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
+- **公共代理单独成组**：`🌐 公共代理` 是 **select**（不是 url-test，用户要能手动指定某一个公共代理），成员按延迟升序排列，只在 `🚀 节点选择` 末尾出现，**不进** `♻️ 自动选择`和 `☁️ CloudFlareCDN`——明文代理有隐私风险，默认不选中，只能手动切。无公共代理节点时不生成该组。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
 - **公共代理另有独立订阅**：`build_proxy_config` 输出和主订阅完全相同的分组与规则，只是节点换成公共代理、另存为 `output.proxy_clash_path`（默认 `output/socks5.yaml`），必须在 `build_config` 之后调用以复用已分配的节点名；没有可用节点时退化成 `MATCH,DIRECT`，保证地址不会 404。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
