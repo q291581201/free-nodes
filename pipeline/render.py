@@ -19,7 +19,6 @@ CDN_GROUP = "☁️ CloudFlareCDN"
 DIRECT_GROUP = "🎯 全球直连"
 AD_GROUP = "🛑 全球拦截"
 FINAL_GROUP = "🐟 漏网之鱼"
-PUBLIC_GROUP = "🌐 公共代理"
 
 ACL4SSR = "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash"
 CMLIU = "https://raw.githubusercontent.com/cmliu/ACL4SSR/main/Clash"
@@ -103,14 +102,9 @@ def _url_test(name: str, members: list[str], url: str) -> dict[str, Any]:
     }
 
 
-def _groups(
-    names: list[str], latency_url: str, public_names: list[str]
-) -> list[dict[str, Any]]:
+def _groups(names: list[str], latency_url: str) -> list[dict[str, Any]]:
     # 不能把 CloudFlareCDN 放进节点选择：它的默认成员是漏网之鱼，会形成 CDN → 漏网之鱼 → 节点选择 → CDN 的环
-    select_members = [AUTO_GROUP, FALLBACK_GROUP, LOAD_GROUP, "DIRECT"]
-    if public_names:
-        select_members.append(PUBLIC_GROUP)
-    select_members += names
+    select_members = [AUTO_GROUP, FALLBACK_GROUP, LOAD_GROUP, "DIRECT"] + names
 
     groups = [
         _url_test(AUTO_GROUP, names, latency_url),
@@ -139,10 +133,6 @@ def _groups(
         _select(FINAL_GROUP, [SELECT_GROUP, DIRECT_GROUP, AUTO_GROUP]),
         _select(SELECT_GROUP, select_members),
     ]
-    if public_names:
-        # 用 select 而不是 url-test：用户要能手动指定某一个公共代理，
-        # 不要默认选中（默认仍是 🚀 节点选择 的第一个成员 ♻️ 自动选择）
-        groups.append(_select(PUBLIC_GROUP, public_names))
     return groups
 
 
@@ -179,12 +169,10 @@ def build_config(
     web: list[Node],
     backup: list[Node],
     cfg: dict[str, Any],
-    public: list[Node] | None = None,
 ) -> dict[str, Any]:
-    public = public or []
+    """主订阅。公共 SOCKS5 不进这份配置，只在 build_proxy_config 生成的独立订阅里出现。"""
     assigned = video + web + backup
-    # 一起命名，避免公共代理和主节点重名
-    assign_names(assigned + public)
+    assign_names(assigned)
 
     probes = cfg.get("probe") or {}
     latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
@@ -196,16 +184,8 @@ def build_config(
         "mode": "rule",
         "log-level": "info",
         "ipv6": True,
-        "proxies": [node.to_clash() for node in assigned + public],
-        "proxy-groups": _groups(
-            [node.name for node in assigned],
-            latency_url,
-            # 延迟低的排前面，手动选的时候第一个基本就是最快的
-            [
-                node.name
-                for node in sorted(public, key=lambda n: n.delay if n.delay else 1e9)
-            ],
-        ),
+        "proxies": [node.to_clash() for node in assigned],
+        "proxy-groups": _groups([node.name for node in assigned], latency_url),
         "rule-providers": _providers(mirror),
         "rules": _base_rules(),
         "profile": {"store-selected": True},
@@ -213,12 +193,16 @@ def build_config(
 
 
 def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any]:
-    """公共 SOCKS5 单独成一份订阅，规则和主订阅一致，只是出口固定为公共代理。
-    节点名沿用 build_config 里分配好的，所以要在 build_config 之后调用。"""
+    """公共 SOCKS5 独立订阅，分组和规则与主订阅一致，出口固定为公共代理。
+    节点名在这里单独分配（主订阅里已经没有公共代理了）。"""
     probes = cfg.get("probe") or {}
     latency_url = probes.get("latency_url", "http://cp.cloudflare.com/generate_204")
     mirror = (cfg.get("output") or {}).get("rule_mirror", "")
-    names = [node.name for node in public]
+    assign_names(public)
+    # 延迟升序：手动挑节点时第一个基本就是最快的
+    names = [
+        node.name for node in sorted(public, key=lambda n: n.delay if n.delay else 1e9)
+    ]
     config: dict[str, Any] = {
         "mixed-port": 7890,
         "allow-lan": False,
@@ -231,7 +215,7 @@ def build_proxy_config(public: list[Node], cfg: dict[str, Any]) -> dict[str, Any
         "profile": {"store-selected": True},
     }
     if public:
-        config["proxy-groups"] = _groups(names, latency_url, [])
+        config["proxy-groups"] = _groups(names, latency_url)
     else:
         # 没有可用节点时退化成全直连，保证订阅地址不会 404 也不会加载失败
         config.pop("rule-providers", None)

@@ -14,7 +14,7 @@
 
 导入方法：Clash Verge → 配置 → 新建 → 类型选「远程」→ 粘贴地址 → 导入。
 
-公共 SOCKS5 有独立订阅，规则和主订阅完全一样，只是节点全是公共代理：
+公共 SOCKS5 单独成一份订阅，主订阅里不含它们：
 
 | 优先级 | 地址 |
 |---|---|
@@ -22,7 +22,7 @@
 | 2 | `https://gh.zrfme.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 | 3 | `https://gh-proxy.com/https://raw.githubusercontent.com/q291581201/free-nodes/main/output/socks5.yaml` |
 
-分组（自动选择 / 故障转移 / 负载均衡 / CloudFlareCDN / 直连 / 拦截 / 兜底）和规则与主订阅一致，适合主订阅节点全挂时单独导入应急。
+分组和规则与主订阅完全一致，节点全部是公共 SOCKS5：`🚀 节点选择` 里直接列出每个节点（按延迟升序，手动挑即可），`♻️ 自动选择` 会用它们做 url-test。默认不导入就不影响任何流量；可用率约 13%，明文转发，**不要用于登录、支付等敏感流量**。
 
 `raw.githubusercontent.com` 在国内经常连不上，尤其在你手上没有可用节点的时候。这种情况按 2、3 顺序往下换。两个镜像都是即时代理、不落缓存，不会给你旧版本。
 
@@ -40,9 +40,8 @@
 | 🔮 负载均衡 | load-balance | 同一域名固定走同一节点，分摊流量 |
 | ☁️ CloudFlareCDN | select | 命中 Cloudflare IP 段时使用，默认跟随漏网之鱼 |
 | 🎯 全球直连 / 🛑 全球拦截 / 🐟 漏网之鱼 | select | 直连、广告拦截、兜底 |
-| 🌐 公共代理 | select | 公共 SOCKS5 池，默认不选中，组内按延迟排序、可手动指定具体节点 |
 
-`🌐 公共代理` 是明文转发的公共 SOCKS5 代理，**默认不选中**，只在「节点选择」末尾出现，选中这一组后还能在组内手动挑具体节点（按延迟排序，第一个最快）。本批候选里没测出可用节点时该组不出现。它和 CF 系节点走的线路完全不同，只在主节点全挂时手动应急，不要把登录、支付等敏感流量交给它。另有独立订阅 `output/socks5.yaml`，可用率约 13%。
+主订阅里**不含任何公共 SOCKS5 节点**：明文代理有隐私风险，单独放在 [`output/socks5.yaml`](#公共-socks5-单独订阅) 里，需要时再导入。
 
 规则和 CM 系订阅一致（ACL4SSR Online 模板）：Play 商店 → 局域网 / UnBan → 广告拦截（BanAD + BanProgramAD + BanEasyListChina 约 7000 条）→ 代理列表 → Steam / GoogleCN / 国内域名 → Cloudflare IP 段 → `GEOIP,CN` 直连 → `MATCH` 兜底，共 21 个 `rule-providers`。规则集默认走 `gh-proxy.com` 镜像、强制 `DIRECT` 拉取、每小时更新，国内客户端首次加载也能拿到；某个集合拉取失败时只影响那一段，`GEOIP,CN` 和兜底规则仍能工作。
 

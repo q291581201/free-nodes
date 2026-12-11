@@ -267,8 +267,8 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
             public_alive = await probe_nodes(public_nodes, binary, proxy_probe)
             print(f"公共代理可用 {len(public_alive)} / {len(public_nodes)} 个")
 
-    config = build_config(video, web, backup, cfg, public_alive)
-    # 公共代理另出一份独立订阅，节点名沿用主配置里分配的
+    config = build_config(video, web, backup, cfg)
+    # 公共代理只出现在独立订阅里，主订阅不带任何 socks5 节点
     proxy_config = build_proxy_config(public_alive, cfg)
     summary = {
         "updated_at": now_iso(),
@@ -287,7 +287,7 @@ async def run(cfg: dict[str, Any], skip_probe: bool) -> int:
     print("== 结果 ==")
     print(f"  采集 {summary['collected']} / 去重 {summary['deduped']} / 存活 {summary['alive']}")
     print(f"  视频组 {summary['video']} / GitHub 组 {summary['web']} / 备用 {summary['backup']}")
-    print(f"  公共代理 {summary['public']} 个（独立分组，默认不选中）")
+    print(f"  公共代理 {summary['public']} 个（只进独立订阅 socks5.yaml）")
     print(f"  协议分布 {summary['protocols']}")
     return 0
 
