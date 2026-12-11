@@ -79,6 +79,7 @@ probe:
   # 想更准就把自有静态文件放最前面，例如 https://speed.你的域名/10mb.bin
   speed_url: ""
   speed_urls:
+    - https://speed.gaojinkai.dpdns.org/speed.bin   # 自有锚点（Vercel + 自定义域，国内可直连）
     - https://speed.cloudflare.com/__down?bytes=10000000
     - https://cachefly.cachefly.net/10mb.test
     - https://proof.ovh.net/files/10Mb.dat
