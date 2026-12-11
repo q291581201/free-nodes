@@ -58,6 +58,7 @@ class MihomoProbe:
         self.process: subprocess.Popen | None = None
         self.client: httpx.AsyncClient | None = None
         self.errors: dict[str, int] = {}
+        self.last_bytes = 0  # 上一次测速实际下载的字节数，用来观察流量消耗
         for index, node in enumerate(nodes, start=1):
             node.name = f"n{index:04d}"
         self.alive: list[Node] = []
@@ -175,9 +176,13 @@ class MihomoProbe:
             return False
 
     async def speed(
-        self, name: str, url: str, max_seconds: float, max_bytes: int
+        self, name: str, url: str, max_seconds: float, max_bytes: int,
+        min_seconds: float = 0.0, abort_below_mbps: float = 0.0,
     ) -> float:
-        """把全局出口切到目标节点，经本地混合端口下载，返回 Mbps。"""
+        """把全局出口切到目标节点，经本地混合端口下载，返回 Mbps。
+
+        慢节点没必要下满整份文件：跑满 min_seconds 后若估算速度仍低于
+        abort_below_mbps 就提前收手，只消耗几十 KB（测速文件是花钱的流量）。"""
         if not await self.select(name):
             return 0.0
         proxy = f"http://127.0.0.1:{self.mixed_port}"
@@ -197,9 +202,17 @@ class MihomoProbe:
                         elapsed = time.monotonic() - started
                         if elapsed >= max_seconds or total >= max_bytes:
                             break
+                        if (
+                            abort_below_mbps > 0
+                            and elapsed >= min_seconds
+                            and total >= 64 * 1024
+                            and total * 8 / elapsed / 1_000_000 < abort_below_mbps
+                        ):
+                            break
         except Exception:
             pass
         elapsed = max(time.monotonic() - started, 0.001)
+        self.last_bytes = total
         if total < 64 * 1024:
             return 0.0
         return total * 8 / elapsed / 1_000_000
@@ -268,14 +281,16 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
         ]
         targets = candidates[: int(cfg.get("speed_top_n", 40))]
         if speed_urls and targets:
-            speed_seconds = float(cfg.get("speed_seconds", 8))
-            speed_bytes = int(cfg.get("speed_max_bytes", 8_000_000))
-            # 先用最快的节点试一轮，挑出真正能下的测速目标，
-            # 否则某个目标被墙时会所有节点都测出 0Mbps
+            speed_seconds = float(cfg.get("speed_seconds", 5))
+            speed_bytes = int(cfg.get("speed_max_bytes", 4_000_000))
+            min_seconds = float(cfg.get("speed_min_seconds", 1.5))
+            abort_below = float(cfg.get("speed_abort_below_mbps", 1.0))
+            # 挑目标只需要确认能下，用很小的上限，别为一个 ping 传完整个文件
+            probe_bytes = int(cfg.get("speed_probe_bytes", 400_000))
             target = ""
             for url in speed_urls:
                 probe_ms = await probe.speed(
-                    targets[0].name, url, min(speed_seconds, 4.0), speed_bytes
+                    targets[0].name, url, min(speed_seconds, 3.0), probe_bytes
                 )
                 if probe_ms > 0:
                     target = url
@@ -284,14 +299,23 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
                 print("[3/3] 测速目标全部不可用，跳过吞吐测试")
             else:
                 print(f"[3/3] 吞吐测速：{len(targets)} 个节点（目标 {target}）")
+                total_bytes = 0
                 for index, node in enumerate(targets, start=1):
                     node.speed_mbps = await probe.speed(
-                        node.name, target, speed_seconds, speed_bytes
+                        node.name,
+                        target,
+                        speed_seconds,
+                        speed_bytes,
+                        min_seconds,
+                        abort_below,
                     )
+                    total_bytes += probe.last_bytes
                     print(
                         f"  {index}/{len(targets)} {node.type} {node.server}:{node.port} "
-                        f"{node.delay:.0f}ms {node.speed_mbps:.2f}Mbps"
+                        f"{node.delay:.0f}ms {node.speed_mbps:.2f}Mbps "
+                        f"{probe.last_bytes / 1024:.0f}KB"
                     )
+                print(f"  测速共下载 {total_bytes / 1024 / 1024:.1f}MB")
     return candidates
 
 

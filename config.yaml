@@ -83,7 +83,10 @@ probe:
     - https://cachefly.cachefly.net/10mb.test
     - https://proof.ovh.net/files/10Mb.dat
   speed_seconds: 5          # 单个节点测速最长耗时
-  speed_max_bytes: 8000000
+  speed_max_bytes: 4000000  # 单节点最多下载这么多，够算速度就停
+  speed_min_seconds: 1.5    # 至少跑这么久再判断要不要提前放弃
+  speed_abort_below_mbps: 1.0   # 跑满 min_seconds 后仍低于这个速度就收手，省流量
+  speed_probe_bytes: 400000 # 挑测速目标时只下这么多
   speed_top_n: 100          # 对延迟最好的前 N 个节点测吞吐，基本覆盖全部存活节点
 
 # 输出

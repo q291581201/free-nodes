@@ -263,13 +263,10 @@ async def run(cfg: dict[str, Any], skip_probe: bool, mode: str = "all") -> int:
         video, web, backup = split_groups(candidates, cfg)
 
         if public_nodes:
-            # 公共代理单独测活：只测延迟，不测吞吐，也不计入历史池。
-            # 免费 socks5 抖动大，放宽延迟上限与成功率下限，否则几乎全被筛掉。
-            proxy_probe = dict(cfg.get("probe") or {})
-            proxy_probe.update(
-                {"rounds": 2, "speed_url": "", "max_delay_ms": 4000, "min_success_rate": 0.5}
+            # 公共代理单独测活：不计入历史池，参数见 proxy_probe_cfg
+            public_alive = await probe_nodes(
+                public_nodes, binary, proxy_probe_cfg(cfg)
             )
-            public_alive = await probe_nodes(public_nodes, binary, proxy_probe)
             # 公共代理没有备注，靠节点自己访问 cloudflare trace 拿出口国家来命名
             await detect_regions(public_alive)
             located = sum(1 for node in public_alive if node.country)
@@ -323,12 +320,8 @@ async def run_proxies(cfg: dict[str, Any]) -> int:
         print(binary)
         return 2
 
-    # 免费 socks5 抖动大，放宽延迟上限与成功率下限，否则几乎全被筛掉
-    proxy_probe = dict(cfg.get("probe") or {})
-    proxy_probe.update(
-        {"rounds": 2, "speed_url": "", "max_delay_ms": 4000, "min_success_rate": 0.5}
-    )
-    alive = await probe_nodes(nodes, binary, proxy_probe)
+    # 免费 socks5 抖动大，参数见 proxy_probe_cfg
+    alive = await probe_nodes(nodes, binary, proxy_probe_cfg(cfg))
     await detect_regions(alive)
     print(
         f"  可用 {len(alive)} / {len(nodes)} 个"
@@ -344,6 +337,24 @@ async def run_proxies(cfg: dict[str, Any]) -> int:
     }
     write_outputs(None, summary, cfg, build_proxy_config(alive, cfg), summary)
     return 0
+
+
+def proxy_probe_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
+    """公共代理的测活参数：免费 socks5 抖动大，放宽延迟上限与成功率下限；
+    测速上限压小（这类代理普遍在 1Mbps 以下，没必要把整份文件拖完）。"""
+    probe_cfg = dict(cfg.get("probe") or {})
+    probe_cfg.update(
+        {
+            "rounds": 2,
+            "speed_url": "",
+            "max_delay_ms": 4000,
+            "min_success_rate": 0.5,
+            "speed_seconds": 4,
+            "speed_max_bytes": 1_500_000,
+            "speed_abort_below_mbps": 0.3,
+        }
+    )
+    return probe_cfg
 
 
 def _protocol_stats(nodes: list[Node]) -> dict[str, int]:
