@@ -125,6 +125,12 @@ def interleave_by_source(nodes: list[Node]) -> list[Node]:
     return ordered
 
 
+def asia_first(nodes: list[Node]) -> list[Node]:
+    """亚洲节点稀少（采集阶段也就 5% 上下），截断前先往前排，否则会被 max_nodes 随机切掉。"""
+    asia = [node for node in nodes if is_asia(node)]
+    return asia + [node for node in nodes if not is_asia(node)]
+
+
 def dedupe(nodes: list[Node]) -> list[Node]:
     seen: set[str] = set()
     unique: list[Node] = []
@@ -185,7 +191,10 @@ async def run(cfg: dict[str, Any], skip_probe: bool, mode: str = "all") -> int:
             node for node in collected if node.type in PROXY_TYPES or is_cdn_node(node)
         ]
         print(f"CDN 优先过滤：{before} → {len(collected)} 个（域名 + 443/2053/2083/2087/2096/8443）")
-    fresh = dedupe(interleave_by_source(collected))
+    fresh = asia_first(dedupe(interleave_by_source(collected)))
+    asia_count = sum(1 for node in fresh if is_asia(node))
+    if asia_count:
+        print(f"亚洲优先：{asia_count} 个亚洲候选排到最前面参与测活")
     public_nodes = [node for node in fresh if node.type in PROXY_TYPES]
     fresh = [node for node in fresh if node.type not in PROXY_TYPES]
     print(f"采集 {len(collected)} 条，去重后 {len(fresh)} 个，公共代理 {len(public_nodes)} 个")
