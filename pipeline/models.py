@@ -33,6 +33,7 @@ class Node:
     rounds_tested: int = 0
     github_delays: list[float] = field(default_factory=list)
     speed_mbps: float = 0.0
+    speed_tested: bool = False  # 是否真跑过吞吐测试（区分「没测」和「测了很慢」）
     name: str = ""
 
     @property

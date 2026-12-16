@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import os
 import shutil
 import socket
@@ -14,7 +15,7 @@ from urllib.parse import quote
 import httpx
 import yaml
 
-from .models import Node
+from .models import Node, guess_flag
 
 
 def find_mihomo(cfg: dict[str, Any]) -> str | None:
@@ -59,6 +60,7 @@ class MihomoProbe:
         self.client: httpx.AsyncClient | None = None
         self.errors: dict[str, int] = {}
         self.last_bytes = 0  # 上一次测速实际下载的字节数，用来观察流量消耗
+        self.last_selected = False  # 上次测速是否成功切到节点（切不上说明节点已死）
         for index, node in enumerate(nodes, start=1):
             node.name = f"n{index:04d}"
         self.alive: list[Node] = []
@@ -183,7 +185,9 @@ class MihomoProbe:
 
         慢节点没必要下满整份文件：跑满 min_seconds 后若估算速度仍低于
         abort_below_mbps 就提前收手，只消耗几十 KB（测速文件是花钱的流量）。"""
-        if not await self.select(name):
+        self.last_bytes = 0  # 先清零，否则切节点/HTTP 报错提前返回时会读到上一次的字节数
+        self.last_selected = await self.select(name)
+        if not self.last_selected:
             return 0.0
         proxy = f"http://127.0.0.1:{self.mixed_port}"
         total = 0
@@ -191,13 +195,22 @@ class MihomoProbe:
         try:
             async with httpx.AsyncClient(
                 proxy=proxy,
-                timeout=httpx.Timeout(connect=5.0, read=max_seconds, write=5.0, pool=5.0),
+                # 连上之后按 max_seconds 限读；connect 放宽到 10 秒，
+                # 否则 RTT 1 秒以上的免费 socks5 光 TLS 握手就超时，永远测不出速度
+                timeout=httpx.Timeout(connect=10.0, read=max_seconds, write=10.0, pool=10.0),
                 follow_redirects=True,
+                # 不少免费 socks5 会做 TLS 中间人（自签/改写证书），校验一开就整批 0 字节
+                verify=False,
             ) as client:
                 async with client.stream("GET", url) as resp:
                     if resp.status_code >= 400:
                         return 0.0
-                    async for chunk in resp.aiter_bytes(65536):
+                    # 拿到响应头才开始计时：经 socks5 上游时握手和首字节能吃掉好几秒，
+                    # 算进吞吐窗口会把慢节点的下载时间挤没，全都测成 0 字节
+                    started = time.monotonic()
+                    # 用 aiter_raw + 小块：慢节点上 64KB 攒不满就永远 yield 不出来，
+                    # 会被误判成 0 字节（免费 socks5 大量如此，实测都是 0.1Mbps 上下）
+                    async for chunk in resp.aiter_raw(8192):
                         total += len(chunk)
                         elapsed = time.monotonic() - started
                         if elapsed >= max_seconds or total >= max_bytes:
@@ -285,15 +298,20 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
             speed_bytes = int(cfg.get("speed_max_bytes", 4_000_000))
             min_seconds = float(cfg.get("speed_min_seconds", 1.5))
             abort_below = float(cfg.get("speed_abort_below_mbps", 1.0))
-            # 挑目标只需要确认能下，用很小的上限，别为一个 ping 传完整个文件
+            # 挑目标只需要确认能下，用很小的上限，别为一个 ping 传完整个文件。
+            # 只看最快的那个节点容易被单点坑（尤其免费 socks5 常在这一步已经死了），
+            # 所以最多换 3 个节点试，挑出第一个真能下的目标。
             probe_bytes = int(cfg.get("speed_probe_bytes", 400_000))
             target = ""
-            for url in speed_urls:
-                probe_ms = await probe.speed(
-                    targets[0].name, url, min(speed_seconds, 3.0), probe_bytes
-                )
-                if probe_ms > 0:
-                    target = url
+            for pick in targets[:3]:
+                for url in speed_urls:
+                    probe_ms = await probe.speed(
+                        pick.name, url, min(speed_seconds, 3.0), probe_bytes
+                    )
+                    if probe_ms > 0:
+                        target = url
+                        break
+                if target:
                     break
             if not target:
                 print("[3/3] 测速目标全部不可用，跳过吞吐测试")
@@ -309,6 +327,7 @@ async def probe_nodes(nodes: list[Node], binary: str, cfg: dict[str, Any]) -> li
                         min_seconds,
                         abort_below,
                     )
+                    node.speed_tested = probe.last_selected
                     total_bytes += probe.last_bytes
                     print(
                         f"  {index}/{len(targets)} {node.type} {node.server}:{node.port} "
@@ -323,7 +342,13 @@ TRACE_URLS = (
     "https://www.cloudflare.com/cdn-cgi/trace",
     # 不少公共代理 TLS 不通但明文能过，https 失败时退回 http 再试一次
     "http://cp.cloudflare.com/cdn-cgi/trace",
+    # 有的节点只对 1.1.1.1 的证书链放行，cloudflare.com 反而不通
+    "https://1.1.1.1/cdn-cgi/trace",
 )
+
+# trace 全不通时的兜底：明文接口直接返回两位国家码（免费额度 45 次/分钟，只能小并发）
+GEO_FALLBACK_URL = "http://ip-api.com/line/?fields=countryCode"
+GEO_FALLBACK_LIMIT = 20
 
 
 async def detect_regions(
@@ -332,26 +357,106 @@ async def detect_regions(
     """让节点自己访问 cloudflare trace，取出口国家代码填进 node.country。
     公共 SOCKS5 没有备注可猜国旗，只能靠这个；比裸 IP 查库更准（拿的是真实出口地）。"""
     sem = asyncio.Semaphore(concurrency)
+    order = list(TRACE_URLS)  # 上次成功的源提到最前，省下每个节点 8 秒的失败等待
+
+    async def ask(node: Node, url: str) -> str:
+        try:
+            async with httpx.AsyncClient(
+                proxy=f"socks5://{node.server}:{node.port}",
+                timeout=httpx.Timeout(timeout, connect=timeout),
+                verify=False,
+                trust_env=False,
+            ) as client:
+                resp = await client.get(url)
+        except Exception:
+            return ""
+        for line in resp.text.splitlines():
+            if line.startswith("loc="):
+                return line[4:].strip().upper()
+        return ""
 
     async def one(node: Node) -> None:
         async with sem:
-            for url in TRACE_URLS:
-                try:
-                    async with httpx.AsyncClient(
-                        proxy=f"socks5://{node.server}:{node.port}",
-                        timeout=httpx.Timeout(timeout, connect=timeout),
-                        verify=False,
-                        trust_env=False,
-                    ) as client:
-                        resp = await client.get(url)
-                except Exception:
-                    continue
-                for line in resp.text.splitlines():
-                    if line.startswith("loc="):
-                        node.country = line[4:].strip().upper()
-                        return
+            for url in order:
+                code = await ask(node, url)
+                if code:
+                    node.country = code
+                    if order[0] != url:
+                        order.remove(url)
+                        order.insert(0, url)
+                    return
 
     await asyncio.gather(*(one(node) for node in nodes))
+
+    # trace 都没通的少数节点再兜底问一次，并发压到 2 免得整批被限流
+    missing = [node for node in nodes if not node.country][:GEO_FALLBACK_LIMIT]
+    if not missing:
+        return
+    geo_sem = asyncio.Semaphore(2)
+
+    async def geo(node: Node) -> None:
+        async with geo_sem:
+            try:
+                async with httpx.AsyncClient(
+                    proxy=f"socks5://{node.server}:{node.port}",
+                    timeout=httpx.Timeout(timeout, connect=timeout),
+                    trust_env=False,
+                ) as client:
+                    resp = await client.get(GEO_FALLBACK_URL)
+            except Exception:
+                return
+        code = resp.text.strip().upper()
+        if len(code) == 2 and code.isalpha():
+            node.country = code
+
+    await asyncio.gather(*(geo(node) for node in missing))
+
+
+GEO_BATCH_URL = "http://ip-api.com/batch"
+
+
+async def detect_ip_regions(nodes: list[Node], timeout: float = 8.0) -> int:
+    """给仍然没有地区的裸 IP 节点补上国家代码。
+
+    备注里猜不出国旗的节点不少（每轮约 10%），但它们的 server 就是出口 IP，
+    用 ip-api 批量接口一次查完（单批上限 100 个，明文 HTTP 不需要证书）。
+    域名/CDN 节点跳过：CDN 边缘 IP 的归属地跟真实出口无关，硬写会误导。"""
+    targets: list[Node] = []
+    for node in nodes:
+        # 只补空缺：备注里已经猜到具体国旗的保持原样，避免 CDN/中转把原有地区顶掉。
+        # 注意 guess_flag 对空备注返回的是 🌐（不是空串），所以不能只判断真假。
+        if node.country or guess_flag(node.remark) not in ("", "🌐"):
+            continue
+        try:
+            ipaddress.ip_address(node.server)
+        except ValueError:
+            continue
+        targets.append(node)
+    if not targets:
+        return 0
+
+    filled = 0
+    try:
+        async with httpx.AsyncClient(
+            timeout=httpx.Timeout(timeout, connect=timeout)
+        ) as client:
+            for start in range(0, len(targets), 100):
+                batch = targets[start : start + 100]
+                resp = await client.post(
+                    GEO_BATCH_URL,
+                    json=[
+                        {"query": node.server, "fields": "status,countryCode"}
+                        for node in batch
+                    ],
+                )
+                for node, row in zip(batch, resp.json()):
+                    code = str((row or {}).get("countryCode") or "").upper()
+                    if (row or {}).get("status") == "success" and len(code) == 2:
+                        node.country = code
+                        filled += 1
+    except Exception as exc:
+        print(f"  裸 IP 地区反查失败：{type(exc).__name__}")
+    return filled
 
 
 def kernel_ready(cfg: dict[str, Any]) -> tuple[bool, str]:

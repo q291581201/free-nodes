@@ -20,6 +20,11 @@ pipeline/
 output/                  运行产物（clash.yaml、summary.json、pool.json、socks5.yaml、proxy_summary.json）
 .github/workflows/update.yml   主订阅：:00/:30 跑 `--skip-proxies`，只提交 clash/summary/pool
 .github/workflows/proxies.yml  公共代理：:10/:40 跑 `--only-proxies`，只提交 socks5/proxy_summary
+.github/workflows/ab-test.yml  手动：`python -m tools.ab_speed --fresh`，只提交 output/ab.json
+.github/workflows/source-stats.yml  手动：跑 tools.source_stats，提交 output/source_stats.md
+tools/
+  source_stats.py        逐源统计亚洲节点 + 从备注反查候选频道（需 t.me 可达）
+  ab_speed.py            自有锚点 vs speed.cloudflare 的 A/B 吞吐（支持 --fresh/--top/--abort-mbps）
 speed-anchor/            Vercel 测速锚点（gen.js 生成 10MiB 静态文件，可选）
 ```
 
@@ -49,7 +54,7 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **reality 节点必须带 `reality-opts`**：vless 的 `pbk`/`sid` 解析成 `reality-opts.public-key` / `short-id`，缺 `public-key` 的 reality 节点直接判为不可用，否则一定握手失败。
 - **延迟探测默认用 `http://cp.cloudflare.com/generate_204`**：比 https 目标通过率高，https 留给 GitHub 可达性那一步。
 - **写配置前必须校验**：`mihomo -t -f` 失败时用二分法定位并剔除坏节点（`MihomoProbe._filter_valid`），一个非法代理会让整份配置加载失败。
-- **筛选阈值在 `probe` 段**：`max_delay_ms`、`min_success_rate`、`speed_top_n`（只对延迟最好的前 N 个测吞吐，控制耗时）。测速目标用 `speed_urls` 列表按序回退（cloudflare → cachefly → ovh），先用最快的节点探一轮挑出真能下的那个（只下 `speed_probe_bytes`）；目标全不通时跳过吞吐测试，别让所有节点都记成 0Mbps。**测速是花钱的流量**（自有 Vercel 锚点按流量计费），所以 `MihomoProbe.speed` 采到 `speed_min_seconds` 后若估算速度低于 `speed_abort_below_mbps` 立刻断开，单节点最多下 `speed_max_bytes`，日志里每个节点都会打印实际下载的 KB 和本轮合计。公共代理另用 `proxy_probe_cfg`：2 轮、`max_delay_ms` 4000、`speed_max_bytes` 1.5MB、`speed_abort_below_mbps` 0.3。想最准就把自有静态文件（如 `https://speed.你的域名/speed.bin`，见 `speed-anchor/`）放在列表最前面。
+- **筛选阈值在 `probe` 段**：`max_delay_ms`、`min_success_rate`、`speed_top_n`（只对延迟最好的前 N 个测吞吐，控制耗时）。测速目标用 `speed_urls` 列表按序回退（cloudflare → cachefly → ovh），先用最快的节点探一轮挑出真能下的那个（只下 `speed_probe_bytes`）；目标全不通时跳过吞吐测试，别让所有节点都记成 0Mbps。**测速是花钱的流量**（自有 Vercel 锚点按流量计费），所以 `MihomoProbe.speed` 采到 `speed_min_seconds` 后若估算速度低于 `speed_abort_below_mbps` 立刻断开，单节点最多下 `speed_max_bytes`，日志里每个节点都会打印实际下载的 KB 和本轮合计。`MihomoProbe.speed` 必须用 `aiter_raw(8192)` 而不是 `aiter_bytes(65536)`，且计时从「拿到响应头」开始：免费 socks5 的 RTT 常在 1 秒以上，64KB 攒不满就永远 yield 不出来，握手时间又吃掉整个窗口，两处都会把真实的 0.1Mbps 误判成 0 字节。测速请求必须 `verify=False`：不少免费 socks5 做 TLS 中间人（自签/改写证书），证书校验一开，https 目标整批 0 字节（实测 4/4 全挂、关掉后立刻有数）。公共代理另用 `proxy_probe_cfg`：2 轮、`max_delay_ms` 4000、`speed_seconds` 6、`speed_max_bytes` 1.5MB、`speed_abort_below_mbps` 0.15（免费 socks5 多在 0.5Mbps 上下，窗口太短会全被截成 `-`）。想最准就把自有静态文件（如 `https://speed.你的域名/speed.bin`，见 `speed-anchor/`）放在列表最前面。锚点 vs `speed.cloudflare.com` 的 A/B（`tools/ab_speed.py`，本机中国移动无代理、12 个存活节点）结论：两边都测到的节点里锚点 6.38 vs CF 1.52、6.22 vs 6.01、0.14 vs 0.08，锚点不慢，继续放第一位、CF 作回退；但百度云出口（120.48.133.162）3 个节点锚点全 0 而 CF 能下，国内出口 IP 访问 vercel.app 可能反而不如 CF，所以不能只留锚点。
 - **先复用上次订阅**：`load_previous` 读回 `output/clash.yaml` 里的节点，和新采的节点合并后一起测活，旧节点排在最前面、优先占用 `max_nodes` 配额，避免上次还能用的节点这轮没采到就被覆盖丢失。`output.reuse_previous: false` 可关闭；旧节点最多占 `max_nodes / 5`（不低于 20），防止把配额吃光。
 - **按来源轮流取**：`interleave_by_source` 在去重前把各源节点交叉排列，`max_nodes` 截断时每个源都能分到配额。顺序拼接会让第一个大源吃掉全部配额，不要退回去。
 - **`max_nodes` 是耗时的唯一开关**：测活时间约等于 `节点数 × 轮数 / 并发 × 超时`，302 个节点 3 轮约 3 分钟。加源之后优先调这个，但别指望靠加节点提升产出——免费节点存活率只有个位数。
@@ -58,9 +63,9 @@ python -m pipeline --no-probe      # 只采集，全部进备用组，用于调�
 - **规则顺序照抄 CM**：PlayStore → LocalAreaNetwork / UnBan（直连）→ BanAD / BanProgramAD / BanEasyListChina（拦截，约 7000 条，对应 CM 内联的 9200 条）→ ProxyLite / ProxyMedia / Telegram / YouTube / Netflix / OpenAi / Claude / Microsoft / Apple / GoogleFCM（代理）→ SteamCN / GoogleCN / ChinaDomain / ChinaCompanyIp（直连）→ CloudflareIP（`behavior: ipcidr`，取 meta-rules-dat 的 `geoip/cloudflare.yaml`，约 900 条）→ `GEOIP,CN` → `MATCH`。
 - **rule-providers 必须写 `format: text`**：ACL4SSR 的 `.list` 是纯文本规则，不声明会按 yaml 解析并报 `file must have a payload field`，整个集合静默为空（旧配置就是这么静默失效的）。ipcidr 的 yaml 源写 `format: yaml`。另外要显式 `proxy: DIRECT`：不写时内核会按规则给自己的下载请求选出口，冷启动阶段节点还没就绪，规则集会全部拉取失败。`output.rule_mirror`（默认 `https://gh-proxy.com/`）是规则集镜像前缀，国内客户端靠它才能拉到。
 - **规则里引用的分组必须存在**：分组为空时规则自动回落到 `🚀 节点选择`，否则 mihomo 拒绝加载。
-- **节点名会被重写**：`国旗 + 国家代码 + 协议 | 延迟 | 吞吐`，吞吐写成 `3.4Mbps`，本轮没测到的写 `-`（公共代理也测吞吐，走 `proxy_probe` 继承下来的 `speed_urls`）。`assign_names` 保证唯一，不要依赖采集时的备注。
+- **节点名会被重写**：`国旗 + 国家代码 + 协议 | 延迟 | 吞吐`，吞吐写成 `3.4Mbps`；`Node.speed_tested` 区分「测过但下不动」（`<0.1Mbps`）和「没测到」（`-`，超过 `speed_top_n` 或切节点失败）。`assign_names` 保证唯一，不要依赖采集时的备注。
 - **公共代理只进独立订阅**：主订阅 `output/clash.yaml` 里**不含任何 socks5 节点**，也没有公共代理组（明文代理有隐私风险，容易误选）。公共代理只出现在 `build_proxy_config` 生成的 `output.proxy_clash_path`（默认 `output/socks5.yaml`）：分组和规则与主订阅相同，`🚀 节点选择` 直接列出每个节点供手动挑（按延迟升序），节点名在这个函数里自己分配；没有可用节点时退化成 `MATCH,DIRECT`，保证地址不会 404。mihomo 没有 socks4 类型，socks4 端点统一写成 socks5（多数接受 socks5 握手）。
-- **公共代理的地区靠出口反查**：socks5 没有备注可猜国旗，`probe.detect_regions` 用节点自己访问 `https://www.cloudflare.com/cdn-cgi/trace` 取 `loc=XX` 回填 `node.country`，`assign_names` 优先用它（`country_flag("HK") -> 🇭🇰`），名字形如 `🇸🇬 SG SOCKS5 | 605ms`。走 httpx 的 socks5 支持，依赖 `requirements.txt` 里的 `httpx[socks]`（少了会抛 ImportError）。**开着本机代理跑这一轮，测出的可用率同样是假的**。
+- **地区识别分两级**：socks5 没有备注可猜国旗，`probe.detect_regions` 用节点自己访问 cloudflare trace（cloudflare.com https → cp.cloudflare http → 1.1.1.1 https，成功过的源自动排前）取 `loc=XX` 回填 `node.country`；trace 全不通的再用明文 `ip-api.com/line` 兜底（并发压到 2，免费额度 45 次/分钟）。主订阅里备注猜不出国旗的裸 IP 节点由 `detect_ip_regions` 补：`ip-api.com/batch` 一次查 100 个 server IP，**只补空缺、不覆盖备注已猜出的旗帜**，域名/CDN 节点一律跳过（边缘 IP 归属跟真实出口无关）。`assign_names` 优先用 country（`country_flag("HK") -> 🇭🇰`），名字形如 `🇸🇬 SG SOCKS5 | 605ms`。走 httpx 的 socks5 支持，依赖 `requirements.txt` 里的 `httpx[socks]`（少了会抛 ImportError）。**开着本机代理跑这一轮，测出的可用率同样是假的**。
 - 支持的协议：vmess / vless / trojan / ss / hysteria2 / tuic / socks5；ssr 及未知 ss 加密方式在采集阶段就被丢弃。
 - **Telegram 走公开预览页**：`https://t.me/s/<频道名>` 直接 GET，不需要登录或 TDLib。正文去标签后正则提取 `xxx://`，同时尝试解码 60 字符以上的 base64 片段（TG 常整段贴订阅）。
 - **频道从哪来**：靠「节点备注里出现的频道名」反查——扫描采集到的上万个节点备注，正则抽 `t.me/xxx`、`@xxx`、`tg:xxx`，按频次排序后逐个用预览页验证。实测 40 个候选 39 个有产出；靠猜频道名只有 2/51，靠 WebSearch 基本无效（返回无关内容）。

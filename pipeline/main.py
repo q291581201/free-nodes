@@ -20,7 +20,7 @@ import yaml
 from .collect import collect_all, is_usable
 from .models import Node
 from .parse import nodes_from_clash
-from .probe import detect_regions, kernel_ready, probe_nodes
+from .probe import detect_ip_regions, detect_regions, kernel_ready, probe_nodes
 from .render import build_config, build_proxy_config, is_asia, now_iso, write_outputs
 
 
@@ -270,6 +270,10 @@ async def run(cfg: dict[str, Any], skip_probe: bool, mode: str = "all") -> int:
         if not candidates:
             print("测活后没有可用节点")
             return 3
+        # 备注里猜不出国旗的裸 IP 节点用 IP 归属补地区，亚洲优先排序才排得动
+        filled = await detect_ip_regions(candidates)
+        if filled:
+            print(f"裸 IP 地区反查补全 {filled} 个")
         video, web, backup = split_groups(candidates, cfg)
 
         if public_nodes:
@@ -333,9 +337,11 @@ async def run_proxies(cfg: dict[str, Any]) -> int:
     # 免费 socks5 抖动大，参数见 proxy_probe_cfg
     alive = await probe_nodes(nodes, binary, proxy_probe_cfg(cfg))
     await detect_regions(alive)
+    # trace 都打不通的几个用 server IP 归属兜底，免得名字只剩 🌐
+    filled = await detect_ip_regions(alive)
     print(
         f"  可用 {len(alive)} / {len(nodes)} 个"
-        f"（识别地区 {sum(1 for node in alive if node.country)} 个）"
+        f"（识别地区 {sum(1 for node in alive if node.country)} 个，其中 IP 兜底 {filled} 个）"
     )
 
     summary = {
@@ -359,9 +365,12 @@ def proxy_probe_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
             "speed_url": "",
             "max_delay_ms": 4000,
             "min_success_rate": 0.5,
-            "speed_seconds": 4,
+            # 免费 socks5 大多在 0.5Mbps 上下，5 秒窗口只够下几十 KB，
+            # 时间放宽到 6 秒、阈值降到 0.15 才能测出数而不是一片 `-`
+            "speed_seconds": 6,
+            "speed_min_seconds": 2.5,
             "speed_max_bytes": 1_500_000,
-            "speed_abort_below_mbps": 0.3,
+            "speed_abort_below_mbps": 0.15,
         }
     )
     return probe_cfg

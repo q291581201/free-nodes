@@ -77,10 +77,10 @@ def assign_names(nodes: list[Node]) -> None:
         parts = [f"{flag} {code} {proto}".replace("  ", " ").strip()]
         if node.delay:
             parts.append(f"{node.delay:.0f}ms")
-        # 固定带吞吐位：测到的写具体值，没测到的写 -
+        # 固定带吞吐位：测到的写具体值，测过但基本下不动写 <0.1Mbps，没测过写 -
         if node.speed_mbps >= 0.1:
             parts.append(f"{node.speed_mbps:.1f}Mbps")
-        elif node.speed_mbps > 0:
+        elif node.speed_mbps > 0 or node.speed_tested:
             parts.append("<0.1Mbps")
         else:
             parts.append("-")

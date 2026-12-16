@@ -30,6 +30,15 @@ async def main() -> int:
     parser.add_argument(
         "--fresh", action="store_true", help="不管上次订阅，重新采集并筛一批候选"
     )
+    parser.add_argument("--top", type=int, default=TOP_N, help="取多少个最快节点做 A/B")
+    parser.add_argument("--seconds", type=float, default=6.0, help="单次测速最长秒数")
+    parser.add_argument("--max-bytes", type=int, default=3_000_000, help="单次测速下载上限")
+    parser.add_argument(
+        "--min-seconds", type=float, default=3.0, help="跑满多久后才允许提前断开"
+    )
+    parser.add_argument(
+        "--abort-mbps", type=float, default=0.05, help="低于该速度才提前断开（0 表示不断）"
+    )
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path("config.yaml").read_text(encoding="utf-8")) or {}
@@ -76,13 +85,23 @@ async def main() -> int:
         await asyncio.gather(*(ping(node) for node in probe.alive))
         alive = sorted(
             (node for node in probe.alive if node.latencies), key=lambda n: n.delay
-        )[:TOP_N]
+        )[: args.top]
         print(f"存活取前 {len(alive)} 个节点做 A/B")
+        print(
+            f"参数：最长 {args.seconds}s / 上限 {args.max_bytes // 1024}KB"
+            f" / {args.min_seconds}s 后才允许提前断开 / 阈值 {args.abort_mbps}Mbps"
+        )
 
         for node in alive:
-            anchor = await probe.speed(node.name, ANCHOR, 5, 4_000_000, 1.5, 1.0)
+            anchor = await probe.speed(
+                node.name, ANCHOR, args.seconds, args.max_bytes,
+                args.min_seconds, args.abort_mbps,
+            )
             anchor_bytes = probe.last_bytes
-            cloud = await probe.speed(node.name, CLOUDFLARE, 5, 4_000_000, 1.5, 1.0)
+            cloud = await probe.speed(
+                node.name, CLOUDFLARE, args.seconds, args.max_bytes,
+                args.min_seconds, args.abort_mbps,
+            )
             cloud_bytes = probe.last_bytes
             rows.append(
                 {

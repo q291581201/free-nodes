@@ -1,0 +1,127 @@
+{
+  "updated_at": "2026-12-17 01:49:30 中国标准时间",
+  "anchor": "https://free-nodes-speed-anchor.vercel.app/speed.bin",
+  "cloudflare": "https://speed.cloudflare.com/__down?bytes=10000000",
+  "rows": [
+    {
+      "name": "n0176",
+      "type": "socks5",
+      "server": "43.133.21.24:3001",
+      "delay": 276,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 0
+    },
+    {
+      "name": "n0010",
+      "type": "trojan",
+      "server": "kuame.missionsec.us:443",
+      "delay": 340,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 0
+    },
+    {
+      "name": "n0699",
+      "type": "ss",
+      "server": "47.251.252.188:443",
+      "delay": 392,
+      "anchor_mbps": 6.38,
+      "anchor_kb": 2944,
+      "cloudflare_mbps": 1.52,
+      "cloudflare_kb": 1152
+    },
+    {
+      "name": "n0578",
+      "type": "vmess",
+      "server": "120.48.133.162:10086",
+      "delay": 503,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.63,
+      "cloudflare_kb": 576
+    },
+    {
+      "name": "n0574",
+      "type": "vmess",
+      "server": "120.48.133.162:10086",
+      "delay": 522,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.09,
+      "cloudflare_kb": 128
+    },
+    {
+      "name": "n0572",
+      "type": "vmess",
+      "server": "120.48.133.162:10086",
+      "delay": 536,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.17,
+      "cloudflare_kb": 128
+    },
+    {
+      "name": "n0648",
+      "type": "vmess",
+      "server": "172.252.128.42:11371",
+      "delay": 615,
+      "anchor_mbps": 6.22,
+      "anchor_kb": 2944,
+      "cloudflare_mbps": 6.01,
+      "cloudflare_kb": 2944
+    },
+    {
+      "name": "n0012",
+      "type": "ss",
+      "server": "163.8.44.9:19999",
+      "delay": 620,
+      "anchor_mbps": 3.83,
+      "anchor_kb": 2816,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 2816
+    },
+    {
+      "name": "n0753",
+      "type": "ss",
+      "server": "202.50.253.36:19999",
+      "delay": 626,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 0
+    },
+    {
+      "name": "n0756",
+      "type": "ss",
+      "server": "202.50.253.99:19999",
+      "delay": 626,
+      "anchor_mbps": 0.0,
+      "anchor_kb": 0,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 0
+    },
+    {
+      "name": "n0717",
+      "type": "vmess",
+      "server": "173.232.182.123:11371",
+      "delay": 706,
+      "anchor_mbps": 0.14,
+      "anchor_kb": 128,
+      "cloudflare_mbps": 0.08,
+      "cloudflare_kb": 64
+    },
+    {
+      "name": "n0745",
+      "type": "vmess",
+      "server": "178.93.212.71:1270",
+      "delay": 756,
+      "anchor_mbps": 0.17,
+      "anchor_kb": 128,
+      "cloudflare_mbps": 0.0,
+      "cloudflare_kb": 128
+    }
+  ]
+}
