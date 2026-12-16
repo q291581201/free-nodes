@@ -20,10 +20,8 @@ pipeline/
 output/                  运行产物（clash.yaml、summary.json、pool.json、socks5.yaml、proxy_summary.json）
 .github/workflows/update.yml   主订阅：:00/:30 跑 `--skip-proxies`，只提交 clash/summary/pool
 .github/workflows/proxies.yml  公共代理：:10/:40 跑 `--only-proxies`，只提交 socks5/proxy_summary
-.github/workflows/ab-test.yml  手动：`python -m tools.ab_speed --fresh`，只提交 output/ab.json
-.github/workflows/source-stats.yml  手动：跑 tools.source_stats，提交 output/source_stats.md
 tools/
-  source_stats.py        逐源统计亚洲节点 + 从备注反查候选频道（需 t.me 可达）
+  source_stats.py        逐源统计亚洲节点 + 从备注反查候选频道（需 t.me 可达，手动跑）
   ab_speed.py            自有锚点 vs speed.cloudflare 的 A/B 吞吐（支持 --fresh/--top/--abort-mbps）
 speed-anchor/            Vercel 测速锚点（gen.js 生成 10MiB 静态文件，可选）
 ```
