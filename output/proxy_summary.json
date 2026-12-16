@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-17 02:31:03 中国标准时间",
+  "updated_at": "2026-12-16 18:52:53 UTC",
   "collected": 300,
-  "deduped": 65,
-  "public": 35,
+  "deduped": 106,
+  "public": 69,
   "protocols": {
-    "socks5": 35
+    "socks5": 69
   }
 }
