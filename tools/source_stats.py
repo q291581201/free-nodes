@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -51,13 +52,16 @@ async def main() -> int:
     all_nodes: list[Node] = []
     rows: list[tuple[str, int, int, str]] = []
 
+    # 本机走 TUN/代理时偶发 SSL EOF，重试几次能显著减少「整源 0 节点」的假结果。
+    # 注意：自己传 transport 会绕过环境变量代理，必须手动把 HTTPS_PROXY 交给它，
+    # 否则 t.me 这类直连不通的站点会全部 ConnectTimeout。
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
     async with httpx.AsyncClient(
         timeout=httpx.Timeout(20.0, connect=10.0),
         headers={"User-Agent": UA},
         verify=False,
         follow_redirects=True,
-        # 本机走 TUN/代理时偶发 SSL EOF，重试几次能显著减少「整源 0 节点」的假结果
-        transport=httpx.AsyncHTTPTransport(retries=3, verify=False),
+        transport=httpx.AsyncHTTPTransport(retries=3, verify=False, proxy=proxy),
     ) as client:
         print("== 仓库订阅 ==")
         for url in subs:

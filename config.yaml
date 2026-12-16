@@ -12,9 +12,8 @@ sources:
     - https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
     - https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/server.txt
     - https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix
-    - https://raw.githubusercontent.com/mahdibland/ShadowsocksAggregator/master/Eternity
-    - https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/sub
-    - https://raw.githubusercontent.com/freefq/free/master/v2
+  # 已删：Eternity（44 个 / 亚洲 0）、aiboboxx/v2rayfree（27 / 0）、freefq/free（14 / 0），
+  # 三个源合计不到 90 个节点且没有亚洲节点，留着只烧采集时间。
   # 只保留域名 + CDN 端口（443/2053/2083/2087/2096/8443）的节点。
   # 关掉：实测非 CDN 型 TCP 可达 25.7%、真内核通过 1.3%，和 CDN 型同档，
   # 数量上却多十倍。靠下面的 TCP 预筛把连不上的砍掉，不必在采集阶段就丢弃。
@@ -29,7 +28,8 @@ sources:
   # Telegram 频道：从节点备注反查得来并逐个验证过。曾扩到 55 个伊朗/俄语区频道，
   # 实测 1519 个候选只出 2 个可用（0.13%），比小规模时更差，已回退
   telegram:
-    - ShareCentrePro      # 44/44 全是 CDN 型
+    - ShareCentrePro      # 亚洲 27/29（几乎全 HK），亚洲占比最高的源
+    - ConfigV2RayNG       # 亚洲 54/281，靠备注反查出来的，候选里最强
     - oneclickvpnkeys
     - v2raynodes
     - SSRSUB
