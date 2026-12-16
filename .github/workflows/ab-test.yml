@@ -38,7 +38,7 @@ jobs:
           ./mihomo -v
 
       - name: A/B 测速
-        run: python -m tools.ab_speed
+        run: python -m tools.ab_speed --fresh
 
       - name: 提交结果
         run: |
