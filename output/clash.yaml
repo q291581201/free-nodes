@@ -1,4 +1,4 @@
-# 更新时间：2026-12-16 23:58:22 UTC
+# 更新时间：2026-12-17 05:17:22 UTC
 # 节点 70 个，分组与规则对齐 CM 订阅（ACL4SSR Online 模板）
 # 由 pipeline 自动生成，请勿手动修改
 mixed-port: 7890
@@ -7,35 +7,63 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 🇺🇸 US SS | 157ms | 269.0Mbps
+- name: 🇺🇸 US SS | 117ms | 387.0Mbps
   type: ss
-  server: 38.143.66.146
+  server: 79.110.53.169
+  port: 8080
+  cipher: rc4-md5
+  password: 14fFPrbezE3HDZzsMOr6
+  udp: true
+- name: 🇺🇸 US SS | 100ms | 367.8Mbps
+  type: ss
+  server: 23.150.152.38
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VLESS | 183ms | 254.1Mbps
-  type: vless
-  server: 15.204.97.216
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  tls: true
-  servername: fuck.rkn
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: '01'
-  client-fingerprint: chrome
-  skip-cert-verify: true
-- name: 🇺🇸 US SS | 224ms | 174.5Mbps
+- name: 🇺🇸 US SS | 207ms | 339.7Mbps
   type: ss
   server: 137.184.89.151
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VLESS | 108ms | 142.5Mbps
+- name: 🇺🇸 US VLESS | 41ms | 259.3Mbps
+  type: vless
+  server: 173.249.207.201
+  port: 443
+  uuid: 5d35fcae-4237-4793-a486-9d10288e2e88
+  udp: true
+  tls: true
+  servername: aws.amazon.com
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 0W0qZu1-eOksQDK3kM8pcea-UzJNR4hRBY0XkPLNy2E
+    short-id: d1c51c91c8878dc1
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 🇺🇸 US SS | 75ms | 221.0Mbps
+  type: ss
+  server: 95.215.201.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US SS | 267ms | 209.8Mbps
+  type: ss
+  server: 173.244.56.6
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
+- name: 🇺🇸 US SS | 151ms | 203.1Mbps
+  type: ss
+  server: 38.143.66.146
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇺🇸 US VLESS | 104ms | 193.8Mbps
   type: vless
   server: 148.135.86.162
   port: 10000
@@ -49,7 +77,35 @@ proxies:
     short-id: a1b2c3d4
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 US VLESS | 62ms | 136.7Mbps
+- name: 🇺🇸 US VLESS | 175ms | 180.7Mbps
+  type: vless
+  server: 15.204.97.216
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  udp: true
+  tls: true
+  servername: fuck.rkn
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: '01'
+  client-fingerprint: chrome
+  skip-cert-verify: true
+- name: 🇺🇸 US VLESS | 191ms | 169.0Mbps
+  type: vless
+  server: 20.94.203.228.nip.io
+  port: 443
+  uuid: 148f4c48-f8a2-4d27-bf8d-a3fed6f62dc7
+  udp: true
+  tls: true
+  servername: 20.94.203.228.nip.io
+  skip-cert-verify: true
+  network: ws
+  ws-opts:
+    path: /ray
+    headers:
+      Host: 20.94.203.228.nip.io
+- name: 🇺🇸 US VLESS | 58ms | 168.1Mbps
   type: vless
   server: 23.238.110.6
   port: 443
@@ -63,14 +119,16 @@ proxies:
     short-id: b53f8b8c
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 124ms | 135.4Mbps
-  type: ss
-  server: 79.110.53.169
-  port: 8080
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
+- name: 🇺🇸 US VMESS | 174ms | 119.3Mbps
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
   udp: true
-- name: 🇮🇳 IN VLESS | 211ms | 130.7Mbps
+  skip-cert-verify: true
+- name: 🇮🇳 IN VLESS | 201ms | 119.0Mbps
   type: vless
   server: 38.145.220.193
   port: 443
@@ -84,28 +142,14 @@ proxies:
     short-id: 446efed1ff571486
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 105ms | 129.3Mbps
+- name: 🇺🇸 US SS | 173ms | 99.8Mbps
   type: ss
-  server: 23.150.152.38
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 77ms | 107.4Mbps
-  type: ss
-  server: 95.215.201.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 279ms | 103.7Mbps
-  type: ss
-  server: 173.244.56.6
+  server: 108.181.88.2
   port: 443
-  cipher: aes-128-gcm
-  password: shadowsocks
+  cipher: chacha20-ietf-poly1305
+  password: 6yzcGxLalx0T
   udp: true
-- name: 🇺🇸 US VMESS | 200ms | 88.2Mbps
+- name: 🇺🇸 US VMESS | 197ms | 94.8Mbps
   type: vmess
   server: 162.251.61.46
   port: 1270
@@ -116,42 +160,14 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 132ms | 83.7Mbps
-  type: ss
-  server: 38.128.66.32
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 150ms | 83.1Mbps
-  type: ss
-  server: 38.64.138.135
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇮🇳 IN SS | 281ms | 82.5Mbps
+- name: 🇮🇳 IN SS | 271ms | 90.1Mbps
   type: ss
   server: 67.220.73.247
   port: 443
   cipher: chacha20-ietf-poly1305
   password: DGjtV63aPW3E
   udp: true
-- name: 🇹🇼 TW SS | 102ms | 82.2Mbps
-  type: ss
-  server: 67.220.73.178
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US SS | 152ms | 81.2Mbps
-  type: ss
-  server: 216.106.178.169
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 US VMESS | 214ms | 78.1Mbps
+- name: 🇺🇸 US VMESS | 211ms | 89.5Mbps
   type: vmess
   server: 162.251.60.97
   port: 1270
@@ -162,48 +178,42 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 179ms | 75.0Mbps
+- name: 🇺🇸 US SS | 149ms | 88.5Mbps
   type: ss
-  server: 108.181.88.2
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: 6yzcGxLalx0T
+  server: 216.106.178.169
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VMESS | 181ms | 73.5Mbps
-  type: vmess
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
+- name: 🇹🇼 TW SS | 105ms | 88.0Mbps
+  type: ss
+  server: 67.220.73.178
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  skip-cert-verify: true
-- name: 🇺🇸 US VMESS | 228ms | 73.4Mbps
-  type: vmess
-  server: 167.88.63.47
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
+- name: 🇺🇸 US SS | 131ms | 84.7Mbps
+  type: ss
+  server: 38.128.66.32
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  tls: true
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-- name: 🇺🇸 US SS | 126ms | 68.0Mbps
+- name: 🇺🇸 US SS | 127ms | 64.1Mbps
   type: ss
   server: 45.86.51.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 147ms | 68.0Mbps
+- name: 🇺🇸 US SS | 146ms | 64.1Mbps
   type: ss
   server: 185.230.230.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VMESS | 469ms | 27.7Mbps
+- name: 🇺🇸 US VMESS | 633ms | 27.7Mbps
   type: vmess
   server: 67.220.95.3
   port: 18000
@@ -212,14 +222,14 @@ proxies:
   cipher: auto
   udp: true
   skip-cert-verify: true
-- name: 🇹🇼 TW SS | 93ms | 8.9Mbps
+- name: 🇹🇼 TW SS | 101ms | 58.5Mbps
   type: ss
   server: 172.111.38.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇰🇷 KR VLESS | 350ms | -
+- name: 🇰🇷 KR VLESS | 335ms | -
   type: vless
   server: 47.253.226.114
   port: 443
@@ -232,63 +242,63 @@ proxies:
     public-key: Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 308ms | 12.7Mbps
+- name: 🇺🇸 US SS | 298ms | 12.7Mbps
   type: ss
   server: 15.204.247.244
   port: 443
   cipher: aes-256-gcm
   password: pKEW8JPByTVTLtM
   udp: true
-- name: 🇺🇸 US SS | 94ms | 67.8Mbps
+- name: 🇺🇸 US SS | 102ms | 64.0Mbps
   type: ss
   server: 38.107.226.140
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇼 TW SS | 103ms | 66.3Mbps
+- name: 🇹🇼 TW SS | 110ms | 69.6Mbps
   type: ss
   server: 40.160.86.43
   port: 8388
   cipher: aes-256-gcm
   password: itzvpn@321
   udp: true
-- name: 🇺🇸 US SS | 172ms | 62.9Mbps
+- name: 🇺🇸 US SS | 172ms | 63.9Mbps
   type: ss
   server: 193.151.163.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 268ms | 3.5Mbps
+- name: 🇺🇸 US SS | 268ms | 1.0Mbps
   type: ss
   server: 198.98.53.130
   port: 443
   cipher: chacha20-ietf-poly1305
   password: eDfN7SODQceIOmIAbtJJtK
   udp: true
-- name: 🇺🇸 US SS | 106ms | 57.5Mbps
+- name: 🇺🇸 US SS | 109ms | 59.7Mbps
   type: ss
   server: 138.197.89.234
   port: 28960
   cipher: chacha20-ietf-poly1305
   password: DZRy4Q3QH0jUGfKFl2jDCZ
   udp: true
-- name: 🇺🇸 US SS | 213ms | 61.9Mbps
+- name: 🇺🇸 US SS | 210ms | 63.9Mbps
   type: ss
   server: 38.91.100.39
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇼 TW SS | 148ms | 65.3Mbps
+- name: 🇹🇼 TW SS | 149ms | 64.8Mbps
   type: ss
   server: 38.99.82.34
   port: 443
   cipher: chacha20-ietf-poly1305
   password: TyWIy6paiFUX
   udp: true
-- name: 🇹🇼 TW VLESS | 173ms | 60.0Mbps
+- name: 🇹🇼 TW VLESS | 182ms | 1.8Mbps
   type: vless
   server: 159.89.87.21
   port: 28190
@@ -301,21 +311,21 @@ proxies:
     public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 315ms | 72.1Mbps
+- name: 🇺🇸 US SS | 301ms | 72.1Mbps
   type: ss
   server: 173.244.56.9
   port: 443
   cipher: aes-128-gcm
   password: shadowsocks
   udp: true
-- name: 🇺🇸 US SS | 223ms | 68.2Mbps
+- name: 🇺🇸 US SS | 218ms | 67.7Mbps
   type: ss
   server: 38.22.17.129
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US VMESS | 652ms | 18.2Mbps
+- name: 🇺🇸 US VMESS | 615ms | 18.2Mbps
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -325,49 +335,49 @@ proxies:
   udp: true
   servername: 169.197.142.22
   skip-cert-verify: true
-- name: 🇺🇸 US SS | 238ms | 66.8Mbps
+- name: 🇺🇸 US SS | 233ms | 67.6Mbps
   type: ss
   server: 167.88.63.39
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 213ms | 68.9Mbps
+- name: 🇺🇸 US SS | 209ms | 68.8Mbps
   type: ss
   server: 38.22.17.214
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 US SS | 163ms | 48.1Mbps
+- name: 🇺🇸 US SS | 162ms | 59.2Mbps
   type: ss
   server: 149.40.57.134
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇼 TW SS | 123ms | 64.8Mbps
+- name: 🇹🇼 TW SS | 127ms | 65.1Mbps
   type: ss
   server: 108.181.133.138
   port: 443
   cipher: chacha20-ietf-poly1305
   password: H12pAAJYL
   udp: true
-- name: 🇹🇼 TW SS | 124ms | 52.2Mbps
+- name: 🇹🇼 TW SS | 128ms | 61.4Mbps
   type: ss
   server: 149.40.57.138
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇹🇼 TW SS | 130ms | 60.9Mbps
+- name: 🇹🇼 TW SS | 135ms | 52.3Mbps
   type: ss
   server: 192.99.151.230
   port: 8388
   cipher: aes-256-gcm
   password: itzvpn@321
   udp: true
-- name: 🇹🇼 TW VLESS | 176ms | 65.3Mbps
+- name: 🇹🇼 TW VLESS | 182ms | 62.5Mbps
   type: vless
   server: 185.95.231.156
   port: 443
@@ -381,12 +391,26 @@ proxies:
     short-id: a3a578ab
   client-fingerprint: chrome
   skip-cert-verify: true
-- name: 🇯🇵 JP SS | 238ms | 35.4Mbps
+- name: 🇯🇵 JP SS | 223ms | 37.5Mbps
+  type: ss
+  server: 47.245.32.129
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 229ms | 39.2Mbps
   type: ss
   server: 163.8.44.9
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇯🇵 JP SS | 243ms | <0.1Mbps
+  type: ss
+  server: 47.245.42.226
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
   udp: true
 - name: 🇯🇵 JP HYSTERIA2 | 243ms | <0.1Mbps
   type: hysteria2
@@ -394,110 +418,117 @@ proxies:
   port: 443
   password: FuxeHy2_2026Pass
   sni: jp.fuxe-source.top
-- name: 🇯🇵 JP SS | 249ms | 39.8Mbps
-  type: ss
-  server: 47.245.42.226
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 251ms | 40.0Mbps
-  type: ss
-  server: 8.216.8.185
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 253ms | 32.0Mbps
+- name: 🇯🇵 JP SS | 246ms | 33.6Mbps
   type: ss
   server: 8.211.129.80
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵 JP SS | 254ms | 37.5Mbps
+- name: 🇯🇵 JP SS | 248ms | 0.3Mbps
   type: ss
   server: 8.216.9.15
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵 JP SS | 255ms | <0.1Mbps
+- name: 🇯🇵 JP SS | 248ms | 33.6Mbps
   type: ss
   server: 47.74.18.249
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵 JP SS | 259ms | 0.3Mbps
+- name: 🇯🇵 JP SS | 254ms | <0.1Mbps
   type: ss
   server: 47.74.40.77
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇹🇼 TW SS | 263ms | 43.7Mbps
-  type: ss
-  server: 136.176.200.9
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇯🇵 JP SS | 267ms | 0.1Mbps
-  type: ss
-  server: 8.216.17.19
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 269ms | <0.1Mbps
+- name: 🇯🇵 JP SS | 258ms | <0.1Mbps
   type: ss
   server: 8.216.15.30
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵 JP SS | 271ms | <0.1Mbps
+- name: 🇯🇵 JP SS | 260ms | 0.4Mbps
+  type: ss
+  server: 8.216.8.185
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 260ms | 0.2Mbps
   type: ss
   server: 8.209.236.2
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇯🇵 JP SS | 278ms | 30.9Mbps
+- name: 🇹🇼 TW SS | 267ms | 38.6Mbps
   type: ss
-  server: 8.216.17.52
-  port: 5555
+  server: 136.176.200.9
+  port: 19999
   cipher: aes-256-gcm
-  password: '123456'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇯🇵 JP SS | 283ms | <0.1Mbps
-  type: ss
-  server: 8.216.7.48
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 285ms | 39.8Mbps
-  type: ss
-  server: 8.216.16.98
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 285ms | <0.1Mbps
+- name: 🇯🇵 JP SS | 273ms | 33.5Mbps
   type: ss
   server: 8.209.221.183
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇭🇰 HK SS | 286ms | 28.7Mbps
+- name: 🇯🇵 JP SS | 280ms | <0.1Mbps
+  type: ss
+  server: 8.216.17.52
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 285ms | <0.1Mbps
+  type: ss
+  server: 8.216.15.55
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 286ms | <0.1Mbps
+  type: ss
+  server: 8.216.7.48
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: '🇯🇵 JP SS | 286ms | <0.1Mbps #2'
+  type: ss
+  server: 8.209.253.213
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇭🇰 HK SS | 289ms | 28.7Mbps
   type: ss
   server: 43.154.98.199
   port: 18888
   cipher: chacha20-ietf-poly1305
   password: 4b6bc6ca5a8dc860
+  udp: true
+- name: 🇯🇵 JP SS | 290ms | 22.8Mbps
+  type: ss
+  server: 8.211.174.191
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 291ms | -
+  type: ss
+  server: 47.91.2.13
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
   udp: true
 - name: 🇯🇵 JP SS | 291ms | 39.9Mbps
   type: ss
@@ -506,7 +537,28 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: 🇰🇷 KR VMESS | 300ms | -
+- name: 🇯🇵 JP SS | 292ms | -
+  type: ss
+  server: 8.211.132.94
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 293ms | -
+  type: ss
+  server: 8.216.11.25
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇯🇵 JP SS | 293ms | 21.0Mbps
+  type: ss
+  server: 8.216.18.167
+  port: 5555
+  cipher: aes-256-gcm
+  password: '123456'
+  udp: true
+- name: 🇰🇷 KR VMESS | 295ms | -
   type: vmess
   server: 146.56.112.110
   port: 8888
@@ -515,51 +567,9 @@ proxies:
   cipher: auto
   udp: true
   skip-cert-verify: true
-- name: 🇯🇵 JP SS | 300ms | -
-  type: ss
-  server: 47.245.54.15
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 301ms | -
-  type: ss
-  server: 8.216.15.55
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 302ms | <0.1Mbps
-  type: ss
-  server: 8.209.253.213
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 307ms | 22.8Mbps
-  type: ss
-  server: 8.211.174.191
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 309ms | 22.9Mbps
-  type: ss
-  server: 8.216.18.189
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 316ms | 25.9Mbps
+- name: 🇯🇵 JP SS | 297ms | 25.9Mbps
   type: ss
   server: 8.216.14.14
-  port: 5555
-  cipher: aes-256-gcm
-  password: '123456'
-  udp: true
-- name: 🇯🇵 JP SS | 316ms | 21.0Mbps
-  type: ss
-  server: 8.216.18.167
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
@@ -572,76 +582,76 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies: &id001
-  - 🇺🇸 US SS | 157ms | 269.0Mbps
-  - 🇺🇸 US VLESS | 183ms | 254.1Mbps
-  - 🇺🇸 US SS | 224ms | 174.5Mbps
-  - 🇺🇸 US VLESS | 108ms | 142.5Mbps
-  - 🇺🇸 US VLESS | 62ms | 136.7Mbps
-  - 🇺🇸 US SS | 124ms | 135.4Mbps
-  - 🇮🇳 IN VLESS | 211ms | 130.7Mbps
-  - 🇺🇸 US SS | 105ms | 129.3Mbps
-  - 🇺🇸 US SS | 77ms | 107.4Mbps
-  - 🇺🇸 US SS | 279ms | 103.7Mbps
-  - 🇺🇸 US VMESS | 200ms | 88.2Mbps
-  - 🇺🇸 US SS | 132ms | 83.7Mbps
-  - 🇺🇸 US SS | 150ms | 83.1Mbps
-  - 🇮🇳 IN SS | 281ms | 82.5Mbps
-  - 🇹🇼 TW SS | 102ms | 82.2Mbps
-  - 🇺🇸 US SS | 152ms | 81.2Mbps
-  - 🇺🇸 US VMESS | 214ms | 78.1Mbps
-  - 🇺🇸 US SS | 179ms | 75.0Mbps
-  - 🇺🇸 US VMESS | 181ms | 73.5Mbps
-  - 🇺🇸 US VMESS | 228ms | 73.4Mbps
-  - 🇺🇸 US SS | 126ms | 68.0Mbps
-  - 🇺🇸 US SS | 147ms | 68.0Mbps
-  - 🇺🇸 US VMESS | 469ms | 27.7Mbps
-  - 🇹🇼 TW SS | 93ms | 8.9Mbps
-  - 🇰🇷 KR VLESS | 350ms | -
-  - 🇺🇸 US SS | 308ms | 12.7Mbps
-  - 🇺🇸 US SS | 94ms | 67.8Mbps
-  - 🇹🇼 TW SS | 103ms | 66.3Mbps
-  - 🇺🇸 US SS | 172ms | 62.9Mbps
-  - 🇺🇸 US SS | 268ms | 3.5Mbps
-  - 🇺🇸 US SS | 106ms | 57.5Mbps
-  - 🇺🇸 US SS | 213ms | 61.9Mbps
-  - 🇹🇼 TW SS | 148ms | 65.3Mbps
-  - 🇹🇼 TW VLESS | 173ms | 60.0Mbps
-  - 🇺🇸 US SS | 315ms | 72.1Mbps
-  - 🇺🇸 US SS | 223ms | 68.2Mbps
-  - 🇺🇸 US VMESS | 652ms | 18.2Mbps
-  - 🇺🇸 US SS | 238ms | 66.8Mbps
-  - 🇺🇸 US SS | 213ms | 68.9Mbps
-  - 🇺🇸 US SS | 163ms | 48.1Mbps
-  - 🇹🇼 TW SS | 123ms | 64.8Mbps
-  - 🇹🇼 TW SS | 124ms | 52.2Mbps
-  - 🇹🇼 TW SS | 130ms | 60.9Mbps
-  - 🇹🇼 TW VLESS | 176ms | 65.3Mbps
-  - 🇯🇵 JP SS | 238ms | 35.4Mbps
+  - 🇺🇸 US SS | 117ms | 387.0Mbps
+  - 🇺🇸 US SS | 100ms | 367.8Mbps
+  - 🇺🇸 US SS | 207ms | 339.7Mbps
+  - 🇺🇸 US VLESS | 41ms | 259.3Mbps
+  - 🇺🇸 US SS | 75ms | 221.0Mbps
+  - 🇺🇸 US SS | 267ms | 209.8Mbps
+  - 🇺🇸 US SS | 151ms | 203.1Mbps
+  - 🇺🇸 US VLESS | 104ms | 193.8Mbps
+  - 🇺🇸 US VLESS | 175ms | 180.7Mbps
+  - 🇺🇸 US VLESS | 191ms | 169.0Mbps
+  - 🇺🇸 US VLESS | 58ms | 168.1Mbps
+  - 🇺🇸 US VMESS | 174ms | 119.3Mbps
+  - 🇮🇳 IN VLESS | 201ms | 119.0Mbps
+  - 🇺🇸 US SS | 173ms | 99.8Mbps
+  - 🇺🇸 US VMESS | 197ms | 94.8Mbps
+  - 🇮🇳 IN SS | 271ms | 90.1Mbps
+  - 🇺🇸 US VMESS | 211ms | 89.5Mbps
+  - 🇺🇸 US SS | 149ms | 88.5Mbps
+  - 🇹🇼 TW SS | 105ms | 88.0Mbps
+  - 🇺🇸 US SS | 131ms | 84.7Mbps
+  - 🇺🇸 US SS | 127ms | 64.1Mbps
+  - 🇺🇸 US SS | 146ms | 64.1Mbps
+  - 🇺🇸 US VMESS | 633ms | 27.7Mbps
+  - 🇹🇼 TW SS | 101ms | 58.5Mbps
+  - 🇰🇷 KR VLESS | 335ms | -
+  - 🇺🇸 US SS | 298ms | 12.7Mbps
+  - 🇺🇸 US SS | 102ms | 64.0Mbps
+  - 🇹🇼 TW SS | 110ms | 69.6Mbps
+  - 🇺🇸 US SS | 172ms | 63.9Mbps
+  - 🇺🇸 US SS | 268ms | 1.0Mbps
+  - 🇺🇸 US SS | 109ms | 59.7Mbps
+  - 🇺🇸 US SS | 210ms | 63.9Mbps
+  - 🇹🇼 TW SS | 149ms | 64.8Mbps
+  - 🇹🇼 TW VLESS | 182ms | 1.8Mbps
+  - 🇺🇸 US SS | 301ms | 72.1Mbps
+  - 🇺🇸 US SS | 218ms | 67.7Mbps
+  - 🇺🇸 US VMESS | 615ms | 18.2Mbps
+  - 🇺🇸 US SS | 233ms | 67.6Mbps
+  - 🇺🇸 US SS | 209ms | 68.8Mbps
+  - 🇺🇸 US SS | 162ms | 59.2Mbps
+  - 🇹🇼 TW SS | 127ms | 65.1Mbps
+  - 🇹🇼 TW SS | 128ms | 61.4Mbps
+  - 🇹🇼 TW SS | 135ms | 52.3Mbps
+  - 🇹🇼 TW VLESS | 182ms | 62.5Mbps
+  - 🇯🇵 JP SS | 223ms | 37.5Mbps
+  - 🇯🇵 JP SS | 229ms | 39.2Mbps
+  - 🇯🇵 JP SS | 243ms | <0.1Mbps
   - 🇯🇵 JP HYSTERIA2 | 243ms | <0.1Mbps
-  - 🇯🇵 JP SS | 249ms | 39.8Mbps
-  - 🇯🇵 JP SS | 251ms | 40.0Mbps
-  - 🇯🇵 JP SS | 253ms | 32.0Mbps
-  - 🇯🇵 JP SS | 254ms | 37.5Mbps
-  - 🇯🇵 JP SS | 255ms | <0.1Mbps
-  - 🇯🇵 JP SS | 259ms | 0.3Mbps
-  - 🇹🇼 TW SS | 263ms | 43.7Mbps
-  - 🇯🇵 JP SS | 267ms | 0.1Mbps
-  - 🇯🇵 JP SS | 269ms | <0.1Mbps
-  - 🇯🇵 JP SS | 271ms | <0.1Mbps
-  - 🇯🇵 JP SS | 278ms | 30.9Mbps
-  - 🇯🇵 JP SS | 283ms | <0.1Mbps
-  - 🇯🇵 JP SS | 285ms | 39.8Mbps
+  - 🇯🇵 JP SS | 246ms | 33.6Mbps
+  - 🇯🇵 JP SS | 248ms | 0.3Mbps
+  - 🇯🇵 JP SS | 248ms | 33.6Mbps
+  - 🇯🇵 JP SS | 254ms | <0.1Mbps
+  - 🇯🇵 JP SS | 258ms | <0.1Mbps
+  - 🇯🇵 JP SS | 260ms | 0.4Mbps
+  - 🇯🇵 JP SS | 260ms | 0.2Mbps
+  - 🇹🇼 TW SS | 267ms | 38.6Mbps
+  - 🇯🇵 JP SS | 273ms | 33.5Mbps
+  - 🇯🇵 JP SS | 280ms | <0.1Mbps
   - 🇯🇵 JP SS | 285ms | <0.1Mbps
-  - 🇭🇰 HK SS | 286ms | 28.7Mbps
+  - 🇯🇵 JP SS | 286ms | <0.1Mbps
+  - '🇯🇵 JP SS | 286ms | <0.1Mbps #2'
+  - 🇭🇰 HK SS | 289ms | 28.7Mbps
+  - 🇯🇵 JP SS | 290ms | 22.8Mbps
+  - 🇯🇵 JP SS | 291ms | -
   - 🇯🇵 JP SS | 291ms | 39.9Mbps
-  - 🇰🇷 KR VMESS | 300ms | -
-  - 🇯🇵 JP SS | 300ms | -
-  - 🇯🇵 JP SS | 301ms | -
-  - 🇯🇵 JP SS | 302ms | <0.1Mbps
-  - 🇯🇵 JP SS | 307ms | 22.8Mbps
-  - 🇯🇵 JP SS | 309ms | 22.9Mbps
-  - 🇯🇵 JP SS | 316ms | 25.9Mbps
-  - 🇯🇵 JP SS | 316ms | 21.0Mbps
+  - 🇯🇵 JP SS | 292ms | -
+  - 🇯🇵 JP SS | 293ms | -
+  - 🇯🇵 JP SS | 293ms | 21.0Mbps
+  - 🇰🇷 KR VMESS | 295ms | -
+  - 🇯🇵 JP SS | 297ms | 25.9Mbps
 - name: 🔯 故障转移
   type: fallback
   url: http://www.gstatic.com/generate_204
@@ -660,42 +670,42 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇹🇼 TW SS | 93ms | 8.9Mbps
-  - 🇹🇼 TW SS | 102ms | 82.2Mbps
-  - 🇹🇼 TW SS | 103ms | 66.3Mbps
-  - 🇹🇼 TW SS | 123ms | 64.8Mbps
-  - 🇹🇼 TW SS | 124ms | 52.2Mbps
-  - 🇹🇼 TW SS | 130ms | 60.9Mbps
-  - 🇹🇼 TW SS | 148ms | 65.3Mbps
-  - 🇹🇼 TW VLESS | 173ms | 60.0Mbps
-  - 🇹🇼 TW VLESS | 176ms | 65.3Mbps
-  - 🇯🇵 JP SS | 238ms | 35.4Mbps
+  - 🇹🇼 TW SS | 101ms | 58.5Mbps
+  - 🇹🇼 TW SS | 105ms | 88.0Mbps
+  - 🇹🇼 TW SS | 110ms | 69.6Mbps
+  - 🇹🇼 TW SS | 127ms | 65.1Mbps
+  - 🇹🇼 TW SS | 128ms | 61.4Mbps
+  - 🇹🇼 TW SS | 135ms | 52.3Mbps
+  - 🇹🇼 TW SS | 149ms | 64.8Mbps
+  - 🇹🇼 TW VLESS | 182ms | 62.5Mbps
+  - 🇹🇼 TW VLESS | 182ms | 1.8Mbps
+  - 🇯🇵 JP SS | 223ms | 37.5Mbps
+  - 🇯🇵 JP SS | 229ms | 39.2Mbps
+  - 🇯🇵 JP SS | 243ms | <0.1Mbps
   - 🇯🇵 JP HYSTERIA2 | 243ms | <0.1Mbps
-  - 🇯🇵 JP SS | 249ms | 39.8Mbps
-  - 🇯🇵 JP SS | 251ms | 40.0Mbps
-  - 🇯🇵 JP SS | 253ms | 32.0Mbps
-  - 🇯🇵 JP SS | 254ms | 37.5Mbps
-  - 🇯🇵 JP SS | 255ms | <0.1Mbps
-  - 🇯🇵 JP SS | 259ms | 0.3Mbps
-  - 🇹🇼 TW SS | 263ms | 43.7Mbps
-  - 🇯🇵 JP SS | 267ms | 0.1Mbps
-  - 🇯🇵 JP SS | 269ms | <0.1Mbps
-  - 🇯🇵 JP SS | 271ms | <0.1Mbps
-  - 🇯🇵 JP SS | 278ms | 30.9Mbps
-  - 🇯🇵 JP SS | 283ms | <0.1Mbps
-  - 🇯🇵 JP SS | 285ms | 39.8Mbps
+  - 🇯🇵 JP SS | 246ms | 33.6Mbps
+  - 🇯🇵 JP SS | 248ms | 0.3Mbps
+  - 🇯🇵 JP SS | 248ms | 33.6Mbps
+  - 🇯🇵 JP SS | 254ms | <0.1Mbps
+  - 🇯🇵 JP SS | 258ms | <0.1Mbps
+  - 🇯🇵 JP SS | 260ms | 0.4Mbps
+  - 🇯🇵 JP SS | 260ms | 0.2Mbps
+  - 🇹🇼 TW SS | 267ms | 38.6Mbps
+  - 🇯🇵 JP SS | 273ms | 33.5Mbps
+  - 🇯🇵 JP SS | 280ms | <0.1Mbps
   - 🇯🇵 JP SS | 285ms | <0.1Mbps
-  - 🇭🇰 HK SS | 286ms | 28.7Mbps
+  - 🇯🇵 JP SS | 286ms | <0.1Mbps
+  - '🇯🇵 JP SS | 286ms | <0.1Mbps #2'
+  - 🇭🇰 HK SS | 289ms | 28.7Mbps
+  - 🇯🇵 JP SS | 290ms | 22.8Mbps
+  - 🇯🇵 JP SS | 291ms | -
   - 🇯🇵 JP SS | 291ms | 39.9Mbps
-  - 🇰🇷 KR VMESS | 300ms | -
-  - 🇯🇵 JP SS | 300ms | -
-  - 🇯🇵 JP SS | 301ms | -
-  - 🇯🇵 JP SS | 302ms | <0.1Mbps
-  - 🇯🇵 JP SS | 307ms | 22.8Mbps
-  - 🇯🇵 JP SS | 309ms | 22.9Mbps
-  - 🇯🇵 JP SS | 316ms | 25.9Mbps
-  - 🇯🇵 JP SS | 316ms | 21.0Mbps
-  - 🇰🇷 KR VLESS | 350ms | -
+  - 🇯🇵 JP SS | 292ms | -
+  - 🇯🇵 JP SS | 293ms | -
+  - 🇯🇵 JP SS | 293ms | 21.0Mbps
+  - 🇰🇷 KR VMESS | 295ms | -
+  - 🇯🇵 JP SS | 297ms | 25.9Mbps
+  - 🇰🇷 KR VLESS | 335ms | -
 - name: ☁️ CloudFlareCDN
   type: select
   proxies:
@@ -730,76 +740,76 @@ proxy-groups:
   - 🔯 故障转移
   - 🔮 负载均衡
   - DIRECT
-  - 🇺🇸 US SS | 157ms | 269.0Mbps
-  - 🇺🇸 US VLESS | 183ms | 254.1Mbps
-  - 🇺🇸 US SS | 224ms | 174.5Mbps
-  - 🇺🇸 US VLESS | 108ms | 142.5Mbps
-  - 🇺🇸 US VLESS | 62ms | 136.7Mbps
-  - 🇺🇸 US SS | 124ms | 135.4Mbps
-  - 🇮🇳 IN VLESS | 211ms | 130.7Mbps
-  - 🇺🇸 US SS | 105ms | 129.3Mbps
-  - 🇺🇸 US SS | 77ms | 107.4Mbps
-  - 🇺🇸 US SS | 279ms | 103.7Mbps
-  - 🇺🇸 US VMESS | 200ms | 88.2Mbps
-  - 🇺🇸 US SS | 132ms | 83.7Mbps
-  - 🇺🇸 US SS | 150ms | 83.1Mbps
-  - 🇮🇳 IN SS | 281ms | 82.5Mbps
-  - 🇹🇼 TW SS | 102ms | 82.2Mbps
-  - 🇺🇸 US SS | 152ms | 81.2Mbps
-  - 🇺🇸 US VMESS | 214ms | 78.1Mbps
-  - 🇺🇸 US SS | 179ms | 75.0Mbps
-  - 🇺🇸 US VMESS | 181ms | 73.5Mbps
-  - 🇺🇸 US VMESS | 228ms | 73.4Mbps
-  - 🇺🇸 US SS | 126ms | 68.0Mbps
-  - 🇺🇸 US SS | 147ms | 68.0Mbps
-  - 🇺🇸 US VMESS | 469ms | 27.7Mbps
-  - 🇹🇼 TW SS | 93ms | 8.9Mbps
-  - 🇰🇷 KR VLESS | 350ms | -
-  - 🇺🇸 US SS | 308ms | 12.7Mbps
-  - 🇺🇸 US SS | 94ms | 67.8Mbps
-  - 🇹🇼 TW SS | 103ms | 66.3Mbps
-  - 🇺🇸 US SS | 172ms | 62.9Mbps
-  - 🇺🇸 US SS | 268ms | 3.5Mbps
-  - 🇺🇸 US SS | 106ms | 57.5Mbps
-  - 🇺🇸 US SS | 213ms | 61.9Mbps
-  - 🇹🇼 TW SS | 148ms | 65.3Mbps
-  - 🇹🇼 TW VLESS | 173ms | 60.0Mbps
-  - 🇺🇸 US SS | 315ms | 72.1Mbps
-  - 🇺🇸 US SS | 223ms | 68.2Mbps
-  - 🇺🇸 US VMESS | 652ms | 18.2Mbps
-  - 🇺🇸 US SS | 238ms | 66.8Mbps
-  - 🇺🇸 US SS | 213ms | 68.9Mbps
-  - 🇺🇸 US SS | 163ms | 48.1Mbps
-  - 🇹🇼 TW SS | 123ms | 64.8Mbps
-  - 🇹🇼 TW SS | 124ms | 52.2Mbps
-  - 🇹🇼 TW SS | 130ms | 60.9Mbps
-  - 🇹🇼 TW VLESS | 176ms | 65.3Mbps
-  - 🇯🇵 JP SS | 238ms | 35.4Mbps
+  - 🇺🇸 US SS | 117ms | 387.0Mbps
+  - 🇺🇸 US SS | 100ms | 367.8Mbps
+  - 🇺🇸 US SS | 207ms | 339.7Mbps
+  - 🇺🇸 US VLESS | 41ms | 259.3Mbps
+  - 🇺🇸 US SS | 75ms | 221.0Mbps
+  - 🇺🇸 US SS | 267ms | 209.8Mbps
+  - 🇺🇸 US SS | 151ms | 203.1Mbps
+  - 🇺🇸 US VLESS | 104ms | 193.8Mbps
+  - 🇺🇸 US VLESS | 175ms | 180.7Mbps
+  - 🇺🇸 US VLESS | 191ms | 169.0Mbps
+  - 🇺🇸 US VLESS | 58ms | 168.1Mbps
+  - 🇺🇸 US VMESS | 174ms | 119.3Mbps
+  - 🇮🇳 IN VLESS | 201ms | 119.0Mbps
+  - 🇺🇸 US SS | 173ms | 99.8Mbps
+  - 🇺🇸 US VMESS | 197ms | 94.8Mbps
+  - 🇮🇳 IN SS | 271ms | 90.1Mbps
+  - 🇺🇸 US VMESS | 211ms | 89.5Mbps
+  - 🇺🇸 US SS | 149ms | 88.5Mbps
+  - 🇹🇼 TW SS | 105ms | 88.0Mbps
+  - 🇺🇸 US SS | 131ms | 84.7Mbps
+  - 🇺🇸 US SS | 127ms | 64.1Mbps
+  - 🇺🇸 US SS | 146ms | 64.1Mbps
+  - 🇺🇸 US VMESS | 633ms | 27.7Mbps
+  - 🇹🇼 TW SS | 101ms | 58.5Mbps
+  - 🇰🇷 KR VLESS | 335ms | -
+  - 🇺🇸 US SS | 298ms | 12.7Mbps
+  - 🇺🇸 US SS | 102ms | 64.0Mbps
+  - 🇹🇼 TW SS | 110ms | 69.6Mbps
+  - 🇺🇸 US SS | 172ms | 63.9Mbps
+  - 🇺🇸 US SS | 268ms | 1.0Mbps
+  - 🇺🇸 US SS | 109ms | 59.7Mbps
+  - 🇺🇸 US SS | 210ms | 63.9Mbps
+  - 🇹🇼 TW SS | 149ms | 64.8Mbps
+  - 🇹🇼 TW VLESS | 182ms | 1.8Mbps
+  - 🇺🇸 US SS | 301ms | 72.1Mbps
+  - 🇺🇸 US SS | 218ms | 67.7Mbps
+  - 🇺🇸 US VMESS | 615ms | 18.2Mbps
+  - 🇺🇸 US SS | 233ms | 67.6Mbps
+  - 🇺🇸 US SS | 209ms | 68.8Mbps
+  - 🇺🇸 US SS | 162ms | 59.2Mbps
+  - 🇹🇼 TW SS | 127ms | 65.1Mbps
+  - 🇹🇼 TW SS | 128ms | 61.4Mbps
+  - 🇹🇼 TW SS | 135ms | 52.3Mbps
+  - 🇹🇼 TW VLESS | 182ms | 62.5Mbps
+  - 🇯🇵 JP SS | 223ms | 37.5Mbps
+  - 🇯🇵 JP SS | 229ms | 39.2Mbps
+  - 🇯🇵 JP SS | 243ms | <0.1Mbps
   - 🇯🇵 JP HYSTERIA2 | 243ms | <0.1Mbps
-  - 🇯🇵 JP SS | 249ms | 39.8Mbps
-  - 🇯🇵 JP SS | 251ms | 40.0Mbps
-  - 🇯🇵 JP SS | 253ms | 32.0Mbps
-  - 🇯🇵 JP SS | 254ms | 37.5Mbps
-  - 🇯🇵 JP SS | 255ms | <0.1Mbps
-  - 🇯🇵 JP SS | 259ms | 0.3Mbps
-  - 🇹🇼 TW SS | 263ms | 43.7Mbps
-  - 🇯🇵 JP SS | 267ms | 0.1Mbps
-  - 🇯🇵 JP SS | 269ms | <0.1Mbps
-  - 🇯🇵 JP SS | 271ms | <0.1Mbps
-  - 🇯🇵 JP SS | 278ms | 30.9Mbps
-  - 🇯🇵 JP SS | 283ms | <0.1Mbps
-  - 🇯🇵 JP SS | 285ms | 39.8Mbps
+  - 🇯🇵 JP SS | 246ms | 33.6Mbps
+  - 🇯🇵 JP SS | 248ms | 0.3Mbps
+  - 🇯🇵 JP SS | 248ms | 33.6Mbps
+  - 🇯🇵 JP SS | 254ms | <0.1Mbps
+  - 🇯🇵 JP SS | 258ms | <0.1Mbps
+  - 🇯🇵 JP SS | 260ms | 0.4Mbps
+  - 🇯🇵 JP SS | 260ms | 0.2Mbps
+  - 🇹🇼 TW SS | 267ms | 38.6Mbps
+  - 🇯🇵 JP SS | 273ms | 33.5Mbps
+  - 🇯🇵 JP SS | 280ms | <0.1Mbps
   - 🇯🇵 JP SS | 285ms | <0.1Mbps
-  - 🇭🇰 HK SS | 286ms | 28.7Mbps
+  - 🇯🇵 JP SS | 286ms | <0.1Mbps
+  - '🇯🇵 JP SS | 286ms | <0.1Mbps #2'
+  - 🇭🇰 HK SS | 289ms | 28.7Mbps
+  - 🇯🇵 JP SS | 290ms | 22.8Mbps
+  - 🇯🇵 JP SS | 291ms | -
   - 🇯🇵 JP SS | 291ms | 39.9Mbps
-  - 🇰🇷 KR VMESS | 300ms | -
-  - 🇯🇵 JP SS | 300ms | -
-  - 🇯🇵 JP SS | 301ms | -
-  - 🇯🇵 JP SS | 302ms | <0.1Mbps
-  - 🇯🇵 JP SS | 307ms | 22.8Mbps
-  - 🇯🇵 JP SS | 309ms | 22.9Mbps
-  - 🇯🇵 JP SS | 316ms | 25.9Mbps
-  - 🇯🇵 JP SS | 316ms | 21.0Mbps
+  - 🇯🇵 JP SS | 292ms | -
+  - 🇯🇵 JP SS | 293ms | -
+  - 🇯🇵 JP SS | 293ms | 21.0Mbps
+  - 🇰🇷 KR VMESS | 295ms | -
+  - 🇯🇵 JP SS | 297ms | 25.9Mbps
 rule-providers:
   PlayStore:
     type: http
