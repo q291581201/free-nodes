@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20 16:12:37 UTC",
+  "updated_at": "2026-12-20 20:04:57 UTC",
   "collected": 300,
-  "deduped": 138,
-  "public": 85,
+  "deduped": 146,
+  "public": 87,
   "protocols": {
-    "socks5": 85
+    "socks5": 87
   }
 }
