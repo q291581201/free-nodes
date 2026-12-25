@@ -1,16 +1,16 @@
 {
-  "updated_at": "2026-12-25 17:25:02 UTC",
-  "collected": 16502,
-  "deduped": 5343,
+  "updated_at": "2026-12-25 22:10:07 UTC",
+  "collected": 9202,
+  "deduped": 3712,
   "reused": 400,
-  "alive": 502,
+  "alive": 484,
   "video": 20,
   "web": 20,
   "backup": 30,
   "public": 0,
   "protocols": {
-    "ss": 41,
-    "vless": 20,
-    "vmess": 9
+    "vless": 12,
+    "ss": 54,
+    "vmess": 4
   }
 }
