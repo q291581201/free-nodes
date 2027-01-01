@@ -1,5 +1,5 @@
-# 更新时间：2026-12-31 22:02:30 UTC
-# 公共 SOCKS5 代理 82 个，独立订阅，规则与主订阅一致
+# 更新时间：2027-01-01 02:42:57 UTC
+# 公共 SOCKS5 代理 83 个，独立订阅，规则与主订阅一致
 # 明文转发，不要用于登录、支付等敏感流量
 # 由 pipeline 自动生成，请勿手动修改
 mixed-port: 7890
@@ -8,415 +8,420 @@ mode: rule
 log-level: info
 ipv6: true
 proxies:
-- name: 🇺🇸 US SOCKS5 | 210ms | 27.8Mbps
+- name: 🇺🇸 US SOCKS5 | 76ms | -
   type: socks5
-  server: 68.71.252.38
+  server: 18.222.231.188
+  port: 515
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 112ms | -
+  type: socks5
+  server: 18.222.231.188
+  port: 18666
+  udp: false
+- name: 🇨🇦 CA SOCKS5 | 138ms | -
+  type: socks5
+  server: 15.223.187.219
+  port: 46607
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 154ms | -
+  type: socks5
+  server: 138.68.60.8
+  port: 1080
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 242ms | -
+  type: socks5
+  server: 68.71.251.134
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 216ms | 36.6Mbps
+- name: 🇺🇸 US SOCKS5 | 246ms | -
   type: socks5
-  server: 192.252.220.89
+  server: 142.54.228.193
   port: 4145
   udp: false
-- name: 🇨🇦 CA SOCKS5 | 286ms | <0.1Mbps
+- name: '🇺🇸 US SOCKS5 | 246ms | - #2'
   type: socks5
-  server: 35.183.78.223
-  port: 22250
+  server: 104.37.135.145
+  port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 496ms | 19.2Mbps
+- name: 🇺🇸 US SOCKS5 | 258ms | -
+  type: socks5
+  server: 198.8.84.3
+  port: 4145
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 272ms | -
+  type: socks5
+  server: 142.54.237.38
+  port: 4145
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 366ms | -
+  type: socks5
+  server: 74.119.147.209
+  port: 4145
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 372ms | -
   type: socks5
   server: 198.8.94.170
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 496ms | 18.0Mbps
+- name: 🇺🇸 US SOCKS5 | 374ms | -
   type: socks5
-  server: 192.252.216.86
+  server: 192.111.129.150
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 499ms | 18.5Mbps
-  type: socks5
-  server: 192.252.209.155
-  port: 14455
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 499ms | 17.4Mbps
+- name: 🇺🇸 US SOCKS5 | 389ms | -
   type: socks5
   server: 192.111.137.35
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 507ms | 19.1Mbps
-  type: socks5
-  server: 192.111.138.29
-  port: 4145
-  udp: false
-- name: 🇰🇷 KR SOCKS5 | 510ms | <0.1Mbps
-  type: socks5
-  server: 13.209.65.136
-  port: 11067
-  udp: false
-- name: 🇹🇼 TW SOCKS5 | 541ms | <0.1Mbps
-  type: socks5
-  server: 43.213.27.38
-  port: 28912
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 557ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.27
-  port: 1080
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 558ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.18
-  port: 1081
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 560ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.14
-  port: 3128
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 564ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.23
-  port: 3128
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 566ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 410ms | -
   type: socks5
   server: 145.220.227.38
   port: 1080
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 568ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 413ms | -
   type: socks5
   server: 145.220.227.18
   port: 8080
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 570ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.25
-  port: 1080
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 576ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.38
-  port: 1081
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 579ms | <0.1Mbps
-  type: socks5
-  server: 145.220.227.23
-  port: 1081
-  udp: false
-- name: 🌐 SOCKS5 | 580ms | 5.5Mbps
-  type: socks5
-  server: 158.101.8.92
-  port: 1080
-  udp: false
-- name: 🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 414ms | -
   type: socks5
   server: 145.220.227.36
   port: 1080
   udp: false
-- name: '🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps #2'
+- name: 🇳🇱 NL SOCKS5 | 420ms | -
   type: socks5
   server: 145.220.227.23
-  port: 1080
+  port: 1081
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 586ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 423ms | -
   type: socks5
-  server: 145.220.227.13
+  server: 145.220.227.18
   port: 1080
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 604ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 424ms | -
   type: socks5
   server: 145.220.227.34
   port: 3128
   udp: false
-- name: 🇦🇺 AU SOCKS5 | 608ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 430ms | -
   type: socks5
-  server: 3.106.248.225
-  port: 36050
+  server: 145.220.227.18
+  port: 1081
   udp: false
-- name: 🇯🇵 JP SOCKS5 | 620ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 437ms | -
   type: socks5
-  server: 15.152.38.117
-  port: 35269
+  server: 145.220.227.38
+  port: 1081
   udp: false
-- name: 🇺🇸 US SOCKS5 | 624ms | 16.4Mbps
+- name: 🇳🇱 NL SOCKS5 | 438ms | -
   type: socks5
-  server: 174.64.199.79
+  server: 145.220.227.23
+  port: 3128
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 439ms | -
+  type: socks5
+  server: 145.220.227.25
+  port: 1080
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 449ms | -
+  type: socks5
+  server: 145.220.227.27
+  port: 1080
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 452ms | -
+  type: socks5
+  server: 145.220.227.2
+  port: 3128
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 455ms | -
+  type: socks5
+  server: 145.220.227.13
+  port: 1080
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 460ms | -
+  type: socks5
+  server: 174.75.211.193
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 624ms | 15.8Mbps
+- name: 🇳🇱 NL SOCKS5 | 462ms | -
   type: socks5
-  server: 174.75.211.222
-  port: 4145
+  server: 145.220.227.23
+  port: 1080
   udp: false
-- name: 🇺🇸 US SOCKS5 | 625ms | 16.5Mbps
-  type: socks5
-  server: 184.181.217.210
-  port: 4145
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 626ms | 14.0Mbps
-  type: socks5
-  server: 72.205.0.93
-  port: 4145
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 630ms | 15.7Mbps
+- name: 🇺🇸 US SOCKS5 | 468ms | -
   type: socks5
   server: 184.178.172.18
   port: 15280
   udp: false
-- name: 🇺🇸 US SOCKS5 | 638ms | 16.2Mbps
+- name: '🇺🇸 US SOCKS5 | 468ms | - #2'
   type: socks5
-  server: 72.207.113.97
+  server: 184.181.217.210
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 638ms | 15.4Mbps
+- name: 🇺🇸 US SOCKS5 | 470ms | -
+  type: socks5
+  server: 72.195.114.169
+  port: 4145
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 472ms | -
   type: socks5
   server: 184.178.172.14
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 638ms | 14.4Mbps
+- name: 🇺🇸 US SOCKS5 | 480ms | -
   type: socks5
-  server: 174.77.111.197
+  server: 72.207.109.5
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 640ms | 16.5Mbps
+- name: '🇺🇸 US SOCKS5 | 480ms | - #2'
   type: socks5
-  server: 184.181.217.201
+  server: 184.178.172.5
+  port: 15303
+  udp: false
+- name: '🇺🇸 US SOCKS5 | 480ms | - #3'
+  type: socks5
+  server: 174.75.211.222
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 652ms | 14.8Mbps
+- name: 🇺🇸 US SOCKS5 | 483ms | -
   type: socks5
   server: 72.195.34.42
   port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 656ms | 16.5Mbps
-  type: socks5
-  server: 72.195.34.41
-  port: 4145
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 668ms | 16.5Mbps
-  type: socks5
-  server: 184.178.172.28
-  port: 15294
-  udp: false
-- name: 🇰🇷 KR SOCKS5 | 692ms | 0.9Mbps
-  type: socks5
-  server: 121.169.46.116
-  port: 1090
-  udp: false
-- name: 🇸🇬 SG SOCKS5 | 718ms | <0.1Mbps
-  type: socks5
-  server: 47.129.105.10
-  port: 3199
-  udp: false
-- name: 🇹🇼 TW SOCKS5 | 719ms | <0.1Mbps
-  type: socks5
-  server: 35.234.14.192
-  port: 5555
-  udp: false
-- name: 🇯🇵 JP SOCKS5 | 731ms | <0.1Mbps
-  type: socks5
-  server: 13.208.246.143
-  port: 15996
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 830ms | <0.1Mbps
-  type: socks5
-  server: 18.222.231.188
-  port: 314
-  udp: false
-- name: 🇮🇳 IN SOCKS5 | 870ms | <0.1Mbps
-  type: socks5
-  server: 82.180.146.251
-  port: 10800
-  udp: false
-- name: 🇮🇶 IQ SOCKS5 | 894ms | <0.1Mbps
-  type: socks5
-  server: 130.255.95.177
-  port: 4080
-  udp: false
-- name: 🇦🇺 AU SOCKS5 | 978ms | <0.1Mbps
-  type: socks5
-  server: 16.51.53.116
-  port: 32408
-  udp: false
-- name: 🇮🇳 IN SOCKS5 | 990ms | <0.1Mbps
-  type: socks5
-  server: 13.203.226.116
-  port: 17996
-  udp: false
-- name: 🇫🇷 FR SOCKS5 | 1096ms | 0.3Mbps
-  type: socks5
-  server: 83.237.210.138
-  port: 10808
-  udp: false
-- name: 🇮🇩 ID SOCKS5 | 1104ms | <0.1Mbps
-  type: socks5
-  server: 15.232.45.244
-  port: 2080
-  udp: false
-- name: 🇮🇳 IN SOCKS5 | 1141ms | <0.1Mbps
-  type: socks5
-  server: 13.203.226.116
-  port: 41435
-  udp: false
-- name: 🇯🇵 JP SOCKS5 | 1178ms | <0.1Mbps
-  type: socks5
-  server: 15.152.38.117
-  port: 34411
-  udp: false
-- name: 🇸🇪 SE SOCKS5 | 1182ms | <0.1Mbps
-  type: socks5
-  server: 56.228.13.15
-  port: 53264
-  udp: false
-- name: 🇩🇪 DE SOCKS5 | 1228ms | <0.1Mbps
+- name: 🇩🇪 DE SOCKS5 | 483ms | -
   type: socks5
   server: 63.180.203.233
-  port: 20123
+  port: 1733
   udp: false
-- name: 🇮🇹 IT SOCKS5 | 1252ms | <0.1Mbps
+- name: 🇺🇸 US SOCKS5 | 496ms | -
   type: socks5
-  server: 111.119.162.248
-  port: 10947
+  server: 98.170.57.241
+  port: 4145
   udp: false
-- name: 🇯🇵 JP SOCKS5 | 1350ms | <0.1Mbps
-  type: socks5
-  server: 13.208.246.143
-  port: 38
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 1392ms | 2.8Mbps
-  type: socks5
-  server: 66.42.224.229
-  port: 41679
-  udp: false
-- name: 🇷🇺 RU SOCKS5 | 1489ms | 8.8Mbps
-  type: socks5
-  server: 81.163.20.187
-  port: 1080
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 1511ms | <0.1Mbps
-  type: socks5
-  server: 111.119.162.248
-  port: 10920
-  udp: false
-- name: 🇸🇬 SG SOCKS5 | 1560ms | 0.2Mbps
-  type: socks5
-  server: 111.119.162.248
-  port: 10904
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 1578ms | <0.1Mbps
-  type: socks5
-  server: 3.21.247.154
-  port: 32215
-  udp: false
-- name: 🇪🇸 ES SOCKS5 | 1586ms | <0.1Mbps
-  type: socks5
-  server: 35.43.85.195
-  port: 3356
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 1598ms | <0.1Mbps
-  type: socks5
-  server: 98.94.14.234
-  port: 26471
-  udp: false
-- name: 🌐 SOCKS5 | 1647ms | <0.1Mbps
-  type: socks5
-  server: 5.181.158.54
-  port: 1080
-  udp: false
-- name: 🇺🇦 UA SOCKS5 | 1658ms | <0.1Mbps
-  type: socks5
-  server: 193.218.118.128
-  port: 1080
-  udp: false
-- name: 🇯🇵 JP SOCKS5 | 1752ms | <0.1Mbps
-  type: socks5
-  server: 43.207.113.167
-  port: 12044
-  udp: false
-- name: 🇦🇺 AU SOCKS5 | 1792ms | <0.1Mbps
-  type: socks5
-  server: 13.239.253.213
-  port: 3862
-  udp: false
-- name: 🇺🇸 US SOCKS5 | 1882ms | 0.2Mbps
+- name: 🇺🇸 US SOCKS5 | 507ms | -
   type: socks5
   server: 184.182.240.12
   port: 4145
   udp: false
-- name: 🇦🇺 AU SOCKS5 | 2044ms | <0.1Mbps
+- name: 🇸🇪 SE SOCKS5 | 513ms | -
   type: socks5
-  server: 16.51.5.77
-  port: 59571
+  server: 56.228.13.15
+  port: 8158
   udp: false
-- name: 🇮🇪 IE SOCKS5 | 2188ms | <0.1Mbps
+- name: 🇺🇸 US SOCKS5 | 532ms | -
   type: socks5
-  server: 52.214.92.206
-  port: 7890
+  server: 18.224.94.46
+  port: 45342
   udp: false
-- name: 🇺🇸 US SOCKS5 | 2268ms | <0.1Mbps
+- name: 🇺🇸 US SOCKS5 | 624ms | -
   type: socks5
-  server: 3.231.160.150
-  port: 32206
+  server: 174.64.199.79
+  port: 4145
   udp: false
-- name: 🇺🇸 US SOCKS5 | 2304ms | 4.2Mbps
+- name: 🇺🇸 US SOCKS5 | 695ms | -
   type: socks5
-  server: 69.61.200.104
-  port: 36181
+  server: 174.77.111.197
+  port: 4145
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 2352ms | <0.1Mbps
+- name: 🇺🇸 US SOCKS5 | 703ms | -
   type: socks5
-  server: 111.119.162.248
-  port: 10973
+  server: 72.195.34.41
+  port: 4145
   udp: false
-- name: 🇨🇦 CA SOCKS5 | 2604ms | <0.1Mbps
+- name: 🇷🇺 RU SOCKS5 | 729ms | -
   type: socks5
-  server: 56.112.92.32
-  port: 3514
-  udp: false
-- name: 🇧🇷 BR SOCKS5 | 2702ms | <0.1Mbps
-  type: socks5
-  server: 18.230.23.72
-  port: 5582
-  udp: false
-- name: 🇦🇺 AU SOCKS5 | 2708ms | <0.1Mbps
-  type: socks5
-  server: 13.239.253.213
-  port: 56760
-  udp: false
-- name: 🇷🇴 RO SOCKS5 | 2979ms | <0.1Mbps
-  type: socks5
-  server: 46.214.152.30
+  server: 91.215.189.234
   port: 1080
   udp: false
-- name: 🇨🇦 CA SOCKS5 | 3020ms | <0.1Mbps
+- name: 🇲🇽 MX SOCKS5 | 740ms | -
   type: socks5
-  server: 3.96.141.200
-  port: 8011
+  server: 78.14.19.3
+  port: 817
   udp: false
-- name: 🇸🇾 SY SOCKS5 | 3069ms | <0.1Mbps
+- name: 🇳🇱 NL SOCKS5 | 748ms | -
   type: socks5
-  server: 178.253.99.68
+  server: 5.255.97.22
   port: 1080
   udp: false
-- name: 🇷🇴 RO SOCKS5 | 3328ms | 4.6Mbps
+- name: 🇦🇺 AU SOCKS5 | 782ms | -
+  type: socks5
+  server: 3.26.199.107
+  port: 38423
+  udp: false
+- name: 🇸🇬 SG SOCKS5 | 826ms | -
+  type: socks5
+  server: 47.129.105.10
+  port: 40685
+  udp: false
+- name: 🇮🇱 IL SOCKS5 | 908ms | -
+  type: socks5
+  server: 51.16.4.39
+  port: 895
+  udp: false
+- name: 🇦🇺 AU SOCKS5 | 960ms | -
+  type: socks5
+  server: 16.51.53.116
+  port: 1976
+  udp: false
+- name: 🇿🇦 ZA SOCKS5 | 974ms | -
+  type: socks5
+  server: 165.16.246.189
+  port: 1080
+  udp: false
+- name: 🇨🇦 CA SOCKS5 | 1003ms | -
+  type: socks5
+  server: 16.174.124.173
+  port: 3964
+  udp: false
+- name: 🇮🇳 IN SOCKS5 | 1066ms | -
+  type: socks5
+  server: 122.187.52.182
+  port: 1080
+  udp: false
+- name: 🇲🇽 MX SOCKS5 | 1226ms | -
+  type: socks5
+  server: 78.14.19.3
+  port: 57785
+  udp: false
+- name: 🇮🇩 ID SOCKS5 | 1268ms | -
+  type: socks5
+  server: 15.232.45.244
+  port: 36203
+  udp: false
+- name: 🇫🇷 FR SOCKS5 | 1300ms | -
+  type: socks5
+  server: 83.237.210.138
+  port: 10808
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 1419ms | -
+  type: socks5
+  server: 145.220.227.14
+  port: 3128
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 1438ms | -
+  type: socks5
+  server: 145.220.227.23
+  port: 8080
+  udp: false
+- name: 🇮🇳 IN SOCKS5 | 1605ms | -
+  type: socks5
+  server: 13.203.226.116
+  port: 4503
+  udp: false
+- name: 🇪🇸 ES SOCKS5 | 1614ms | -
+  type: socks5
+  server: 51.94.221.175
+  port: 58600
+  udp: false
+- name: 🇭🇰 HK SOCKS5 | 1711ms | -
+  type: socks5
+  server: 43.198.78.37
+  port: 1231
+  udp: false
+- name: 🇷🇺 RU SOCKS5 | 1751ms | -
+  type: socks5
+  server: 91.234.183.79
+  port: 1080
+  udp: false
+- name: 🇪🇸 ES SOCKS5 | 1813ms | -
+  type: socks5
+  server: 35.43.85.195
+  port: 42153
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 1872ms | -
+  type: socks5
+  server: 44.251.163.66
+  port: 51463
+  udp: false
+- name: 🇮🇳 IN SOCKS5 | 2104ms | -
+  type: socks5
+  server: 14.195.173.181
+  port: 1080
+  udp: false
+- name: 🇿🇦 ZA SOCKS5 | 2234ms | -
+  type: socks5
+  server: 13.245.161.189
+  port: 2428
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 2267ms | -
+  type: socks5
+  server: 18.144.86.139
+  port: 58234
+  udp: false
+- name: 🇳🇱 NL SOCKS5 | 2460ms | -
   type: socks5
   server: 57.128.231.218
-  port: 1008
+  port: 1007
   udp: false
-- name: 🇳🇱 NL SOCKS5 | 3336ms | 11.6Mbps
+- name: 🇺🇸 US SOCKS5 | 2466ms | -
   type: socks5
-  server: 57.128.231.218
-  port: 1006
+  server: 3.21.247.154
+  port: 3749
   udp: false
-- name: 🇭🇰 HK SOCKS5 | 3354ms | <0.1Mbps
+- name: 🇺🇸 US SOCKS5 | 2666ms | -
   type: socks5
-  server: 8.217.103.13
-  port: 31406
+  server: 34.229.190.39
+  port: 10996
   udp: false
-- name: 🇦🇺 AU SOCKS5 | 3712ms | <0.1Mbps
+- name: 🇰🇷 KR SOCKS5 | 2677ms | -
   type: socks5
-  server: 3.26.98.202
-  port: 56285
+  server: 183.106.215.208
+  port: 1080
+  udp: false
+- name: 🇬🇧 GB SOCKS5 | 2812ms | -
+  type: socks5
+  server: 18.170.45.5
+  port: 38798
+  udp: false
+- name: 🇪🇸 ES SOCKS5 | 2930ms | -
+  type: socks5
+  server: 15.217.214.40
+  port: 25391
+  udp: false
+- name: 🇪🇨 EC SOCKS5 | 3058ms | -
+  type: socks5
+  server: 190.9.183.10
+  port: 1080
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 3155ms | -
+  type: socks5
+  server: 18.144.86.139
+  port: 39678
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 3181ms | -
+  type: socks5
+  server: 34.229.190.39
+  port: 2080
+  udp: false
+- name: 🇺🇸 US SOCKS5 | 3298ms | -
+  type: socks5
+  server: 72.49.49.11
+  port: 31034
+  udp: false
+- name: 🇲🇽 MX SOCKS5 | 3356ms | -
+  type: socks5
+  server: 78.12.136.220
+  port: 41481
+  udp: false
+- name: 🇪🇸 ES SOCKS5 | 3382ms | -
+  type: socks5
+  server: 15.217.107.97
+  port: 5568
+  udp: false
+- name: '🇪🇸 ES SOCKS5 | 3382ms | - #2'
+  type: socks5
+  server: 15.217.107.97
+  port: 14331
+  udp: false
+- name: 🇭🇰 HK SOCKS5 | 3698ms | -
+  type: socks5
+  server: 43.198.78.37
+  port: 13020
+  udp: false
+- name: 🇲🇽 MX SOCKS5 | 3898ms | -
+  type: socks5
+  server: 78.12.136.220
+  port: 379
   udp: false
 rule-providers:
   PlayStore:
@@ -621,88 +626,89 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies: &id001
-  - 🇺🇸 US SOCKS5 | 210ms | 27.8Mbps
-  - 🇺🇸 US SOCKS5 | 216ms | 36.6Mbps
-  - 🇨🇦 CA SOCKS5 | 286ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 496ms | 19.2Mbps
-  - 🇺🇸 US SOCKS5 | 496ms | 18.0Mbps
-  - 🇺🇸 US SOCKS5 | 499ms | 18.5Mbps
-  - 🇺🇸 US SOCKS5 | 499ms | 17.4Mbps
-  - 🇺🇸 US SOCKS5 | 507ms | 19.1Mbps
-  - 🇰🇷 KR SOCKS5 | 510ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 541ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 557ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 558ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 560ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 564ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 566ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 568ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 570ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 576ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 579ms | <0.1Mbps
-  - 🌐 SOCKS5 | 580ms | 5.5Mbps
-  - 🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps
-  - '🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps #2'
-  - 🇳🇱 NL SOCKS5 | 586ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 604ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 608ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 620ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 624ms | 16.4Mbps
-  - 🇺🇸 US SOCKS5 | 624ms | 15.8Mbps
-  - 🇺🇸 US SOCKS5 | 625ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 626ms | 14.0Mbps
-  - 🇺🇸 US SOCKS5 | 630ms | 15.7Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 16.2Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 15.4Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 14.4Mbps
-  - 🇺🇸 US SOCKS5 | 640ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 652ms | 14.8Mbps
-  - 🇺🇸 US SOCKS5 | 656ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 668ms | 16.5Mbps
-  - 🇰🇷 KR SOCKS5 | 692ms | 0.9Mbps
-  - 🇸🇬 SG SOCKS5 | 718ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 719ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 731ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 830ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 870ms | <0.1Mbps
-  - 🇮🇶 IQ SOCKS5 | 894ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 978ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 990ms | <0.1Mbps
-  - 🇫🇷 FR SOCKS5 | 1096ms | 0.3Mbps
-  - 🇮🇩 ID SOCKS5 | 1104ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 1141ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1178ms | <0.1Mbps
-  - 🇸🇪 SE SOCKS5 | 1182ms | <0.1Mbps
-  - 🇩🇪 DE SOCKS5 | 1228ms | <0.1Mbps
-  - 🇮🇹 IT SOCKS5 | 1252ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1350ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1392ms | 2.8Mbps
-  - 🇷🇺 RU SOCKS5 | 1489ms | 8.8Mbps
-  - 🇺🇸 US SOCKS5 | 1511ms | <0.1Mbps
-  - 🇸🇬 SG SOCKS5 | 1560ms | 0.2Mbps
-  - 🇺🇸 US SOCKS5 | 1578ms | <0.1Mbps
-  - 🇪🇸 ES SOCKS5 | 1586ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1598ms | <0.1Mbps
-  - 🌐 SOCKS5 | 1647ms | <0.1Mbps
-  - 🇺🇦 UA SOCKS5 | 1658ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1752ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 1792ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1882ms | 0.2Mbps
-  - 🇦🇺 AU SOCKS5 | 2044ms | <0.1Mbps
-  - 🇮🇪 IE SOCKS5 | 2188ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 2268ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 2304ms | 4.2Mbps
-  - 🇳🇱 NL SOCKS5 | 2352ms | <0.1Mbps
-  - 🇨🇦 CA SOCKS5 | 2604ms | <0.1Mbps
-  - 🇧🇷 BR SOCKS5 | 2702ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 2708ms | <0.1Mbps
-  - 🇷🇴 RO SOCKS5 | 2979ms | <0.1Mbps
-  - 🇨🇦 CA SOCKS5 | 3020ms | <0.1Mbps
-  - 🇸🇾 SY SOCKS5 | 3069ms | <0.1Mbps
-  - 🇷🇴 RO SOCKS5 | 3328ms | 4.6Mbps
-  - 🇳🇱 NL SOCKS5 | 3336ms | 11.6Mbps
-  - 🇭🇰 HK SOCKS5 | 3354ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 3712ms | <0.1Mbps
+  - 🇺🇸 US SOCKS5 | 76ms | -
+  - 🇺🇸 US SOCKS5 | 112ms | -
+  - 🇨🇦 CA SOCKS5 | 138ms | -
+  - 🇺🇸 US SOCKS5 | 154ms | -
+  - 🇺🇸 US SOCKS5 | 242ms | -
+  - 🇺🇸 US SOCKS5 | 246ms | -
+  - '🇺🇸 US SOCKS5 | 246ms | - #2'
+  - 🇺🇸 US SOCKS5 | 258ms | -
+  - 🇺🇸 US SOCKS5 | 272ms | -
+  - 🇺🇸 US SOCKS5 | 366ms | -
+  - 🇺🇸 US SOCKS5 | 372ms | -
+  - 🇺🇸 US SOCKS5 | 374ms | -
+  - 🇺🇸 US SOCKS5 | 389ms | -
+  - 🇳🇱 NL SOCKS5 | 410ms | -
+  - 🇳🇱 NL SOCKS5 | 413ms | -
+  - 🇳🇱 NL SOCKS5 | 414ms | -
+  - 🇳🇱 NL SOCKS5 | 420ms | -
+  - 🇳🇱 NL SOCKS5 | 423ms | -
+  - 🇳🇱 NL SOCKS5 | 424ms | -
+  - 🇳🇱 NL SOCKS5 | 430ms | -
+  - 🇳🇱 NL SOCKS5 | 437ms | -
+  - 🇳🇱 NL SOCKS5 | 438ms | -
+  - 🇳🇱 NL SOCKS5 | 439ms | -
+  - 🇳🇱 NL SOCKS5 | 449ms | -
+  - 🇳🇱 NL SOCKS5 | 452ms | -
+  - 🇳🇱 NL SOCKS5 | 455ms | -
+  - 🇺🇸 US SOCKS5 | 460ms | -
+  - 🇳🇱 NL SOCKS5 | 462ms | -
+  - 🇺🇸 US SOCKS5 | 468ms | -
+  - '🇺🇸 US SOCKS5 | 468ms | - #2'
+  - 🇺🇸 US SOCKS5 | 470ms | -
+  - 🇺🇸 US SOCKS5 | 472ms | -
+  - 🇺🇸 US SOCKS5 | 480ms | -
+  - '🇺🇸 US SOCKS5 | 480ms | - #2'
+  - '🇺🇸 US SOCKS5 | 480ms | - #3'
+  - 🇺🇸 US SOCKS5 | 483ms | -
+  - 🇩🇪 DE SOCKS5 | 483ms | -
+  - 🇺🇸 US SOCKS5 | 496ms | -
+  - 🇺🇸 US SOCKS5 | 507ms | -
+  - 🇸🇪 SE SOCKS5 | 513ms | -
+  - 🇺🇸 US SOCKS5 | 532ms | -
+  - 🇺🇸 US SOCKS5 | 624ms | -
+  - 🇺🇸 US SOCKS5 | 695ms | -
+  - 🇺🇸 US SOCKS5 | 703ms | -
+  - 🇷🇺 RU SOCKS5 | 729ms | -
+  - 🇲🇽 MX SOCKS5 | 740ms | -
+  - 🇳🇱 NL SOCKS5 | 748ms | -
+  - 🇦🇺 AU SOCKS5 | 782ms | -
+  - 🇸🇬 SG SOCKS5 | 826ms | -
+  - 🇮🇱 IL SOCKS5 | 908ms | -
+  - 🇦🇺 AU SOCKS5 | 960ms | -
+  - 🇿🇦 ZA SOCKS5 | 974ms | -
+  - 🇨🇦 CA SOCKS5 | 1003ms | -
+  - 🇮🇳 IN SOCKS5 | 1066ms | -
+  - 🇲🇽 MX SOCKS5 | 1226ms | -
+  - 🇮🇩 ID SOCKS5 | 1268ms | -
+  - 🇫🇷 FR SOCKS5 | 1300ms | -
+  - 🇳🇱 NL SOCKS5 | 1419ms | -
+  - 🇳🇱 NL SOCKS5 | 1438ms | -
+  - 🇮🇳 IN SOCKS5 | 1605ms | -
+  - 🇪🇸 ES SOCKS5 | 1614ms | -
+  - 🇭🇰 HK SOCKS5 | 1711ms | -
+  - 🇷🇺 RU SOCKS5 | 1751ms | -
+  - 🇪🇸 ES SOCKS5 | 1813ms | -
+  - 🇺🇸 US SOCKS5 | 1872ms | -
+  - 🇮🇳 IN SOCKS5 | 2104ms | -
+  - 🇿🇦 ZA SOCKS5 | 2234ms | -
+  - 🇺🇸 US SOCKS5 | 2267ms | -
+  - 🇳🇱 NL SOCKS5 | 2460ms | -
+  - 🇺🇸 US SOCKS5 | 2466ms | -
+  - 🇺🇸 US SOCKS5 | 2666ms | -
+  - 🇰🇷 KR SOCKS5 | 2677ms | -
+  - 🇬🇧 GB SOCKS5 | 2812ms | -
+  - 🇪🇸 ES SOCKS5 | 2930ms | -
+  - 🇪🇨 EC SOCKS5 | 3058ms | -
+  - 🇺🇸 US SOCKS5 | 3155ms | -
+  - 🇺🇸 US SOCKS5 | 3181ms | -
+  - 🇺🇸 US SOCKS5 | 3298ms | -
+  - 🇲🇽 MX SOCKS5 | 3356ms | -
+  - 🇪🇸 ES SOCKS5 | 3382ms | -
+  - '🇪🇸 ES SOCKS5 | 3382ms | - #2'
+  - 🇭🇰 HK SOCKS5 | 3698ms | -
+  - 🇲🇽 MX SOCKS5 | 3898ms | -
 - name: 🔯 故障转移
   type: fallback
   url: http://www.gstatic.com/generate_204
@@ -721,18 +727,10 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 🇰🇷 KR SOCKS5 | 510ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 541ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 620ms | <0.1Mbps
-  - 🇰🇷 KR SOCKS5 | 692ms | 0.9Mbps
-  - 🇸🇬 SG SOCKS5 | 718ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 719ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 731ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1178ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1350ms | <0.1Mbps
-  - 🇸🇬 SG SOCKS5 | 1560ms | 0.2Mbps
-  - 🇯🇵 JP SOCKS5 | 1752ms | <0.1Mbps
-  - 🇭🇰 HK SOCKS5 | 3354ms | <0.1Mbps
+  - 🇸🇬 SG SOCKS5 | 826ms | -
+  - 🇭🇰 HK SOCKS5 | 1711ms | -
+  - 🇰🇷 KR SOCKS5 | 2677ms | -
+  - 🇭🇰 HK SOCKS5 | 3698ms | -
 - name: ☁️ CloudFlareCDN
   type: select
   proxies:
@@ -767,85 +765,86 @@ proxy-groups:
   - 🔯 故障转移
   - 🔮 负载均衡
   - DIRECT
-  - 🇺🇸 US SOCKS5 | 210ms | 27.8Mbps
-  - 🇺🇸 US SOCKS5 | 216ms | 36.6Mbps
-  - 🇨🇦 CA SOCKS5 | 286ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 496ms | 19.2Mbps
-  - 🇺🇸 US SOCKS5 | 496ms | 18.0Mbps
-  - 🇺🇸 US SOCKS5 | 499ms | 18.5Mbps
-  - 🇺🇸 US SOCKS5 | 499ms | 17.4Mbps
-  - 🇺🇸 US SOCKS5 | 507ms | 19.1Mbps
-  - 🇰🇷 KR SOCKS5 | 510ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 541ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 557ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 558ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 560ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 564ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 566ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 568ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 570ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 576ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 579ms | <0.1Mbps
-  - 🌐 SOCKS5 | 580ms | 5.5Mbps
-  - 🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps
-  - '🇳🇱 NL SOCKS5 | 582ms | <0.1Mbps #2'
-  - 🇳🇱 NL SOCKS5 | 586ms | <0.1Mbps
-  - 🇳🇱 NL SOCKS5 | 604ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 608ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 620ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 624ms | 16.4Mbps
-  - 🇺🇸 US SOCKS5 | 624ms | 15.8Mbps
-  - 🇺🇸 US SOCKS5 | 625ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 626ms | 14.0Mbps
-  - 🇺🇸 US SOCKS5 | 630ms | 15.7Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 16.2Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 15.4Mbps
-  - 🇺🇸 US SOCKS5 | 638ms | 14.4Mbps
-  - 🇺🇸 US SOCKS5 | 640ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 652ms | 14.8Mbps
-  - 🇺🇸 US SOCKS5 | 656ms | 16.5Mbps
-  - 🇺🇸 US SOCKS5 | 668ms | 16.5Mbps
-  - 🇰🇷 KR SOCKS5 | 692ms | 0.9Mbps
-  - 🇸🇬 SG SOCKS5 | 718ms | <0.1Mbps
-  - 🇹🇼 TW SOCKS5 | 719ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 731ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 830ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 870ms | <0.1Mbps
-  - 🇮🇶 IQ SOCKS5 | 894ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 978ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 990ms | <0.1Mbps
-  - 🇫🇷 FR SOCKS5 | 1096ms | 0.3Mbps
-  - 🇮🇩 ID SOCKS5 | 1104ms | <0.1Mbps
-  - 🇮🇳 IN SOCKS5 | 1141ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1178ms | <0.1Mbps
-  - 🇸🇪 SE SOCKS5 | 1182ms | <0.1Mbps
-  - 🇩🇪 DE SOCKS5 | 1228ms | <0.1Mbps
-  - 🇮🇹 IT SOCKS5 | 1252ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1350ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1392ms | 2.8Mbps
-  - 🇷🇺 RU SOCKS5 | 1489ms | 8.8Mbps
-  - 🇺🇸 US SOCKS5 | 1511ms | <0.1Mbps
-  - 🇸🇬 SG SOCKS5 | 1560ms | 0.2Mbps
-  - 🇺🇸 US SOCKS5 | 1578ms | <0.1Mbps
-  - 🇪🇸 ES SOCKS5 | 1586ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1598ms | <0.1Mbps
-  - 🌐 SOCKS5 | 1647ms | <0.1Mbps
-  - 🇺🇦 UA SOCKS5 | 1658ms | <0.1Mbps
-  - 🇯🇵 JP SOCKS5 | 1752ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 1792ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 1882ms | 0.2Mbps
-  - 🇦🇺 AU SOCKS5 | 2044ms | <0.1Mbps
-  - 🇮🇪 IE SOCKS5 | 2188ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 2268ms | <0.1Mbps
-  - 🇺🇸 US SOCKS5 | 2304ms | 4.2Mbps
-  - 🇳🇱 NL SOCKS5 | 2352ms | <0.1Mbps
-  - 🇨🇦 CA SOCKS5 | 2604ms | <0.1Mbps
-  - 🇧🇷 BR SOCKS5 | 2702ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 2708ms | <0.1Mbps
-  - 🇷🇴 RO SOCKS5 | 2979ms | <0.1Mbps
-  - 🇨🇦 CA SOCKS5 | 3020ms | <0.1Mbps
-  - 🇸🇾 SY SOCKS5 | 3069ms | <0.1Mbps
-  - 🇷🇴 RO SOCKS5 | 3328ms | 4.6Mbps
-  - 🇳🇱 NL SOCKS5 | 3336ms | 11.6Mbps
-  - 🇭🇰 HK SOCKS5 | 3354ms | <0.1Mbps
-  - 🇦🇺 AU SOCKS5 | 3712ms | <0.1Mbps
+  - 🇺🇸 US SOCKS5 | 76ms | -
+  - 🇺🇸 US SOCKS5 | 112ms | -
+  - 🇨🇦 CA SOCKS5 | 138ms | -
+  - 🇺🇸 US SOCKS5 | 154ms | -
+  - 🇺🇸 US SOCKS5 | 242ms | -
+  - 🇺🇸 US SOCKS5 | 246ms | -
+  - '🇺🇸 US SOCKS5 | 246ms | - #2'
+  - 🇺🇸 US SOCKS5 | 258ms | -
+  - 🇺🇸 US SOCKS5 | 272ms | -
+  - 🇺🇸 US SOCKS5 | 366ms | -
+  - 🇺🇸 US SOCKS5 | 372ms | -
+  - 🇺🇸 US SOCKS5 | 374ms | -
+  - 🇺🇸 US SOCKS5 | 389ms | -
+  - 🇳🇱 NL SOCKS5 | 410ms | -
+  - 🇳🇱 NL SOCKS5 | 413ms | -
+  - 🇳🇱 NL SOCKS5 | 414ms | -
+  - 🇳🇱 NL SOCKS5 | 420ms | -
+  - 🇳🇱 NL SOCKS5 | 423ms | -
+  - 🇳🇱 NL SOCKS5 | 424ms | -
+  - 🇳🇱 NL SOCKS5 | 430ms | -
+  - 🇳🇱 NL SOCKS5 | 437ms | -
+  - 🇳🇱 NL SOCKS5 | 438ms | -
+  - 🇳🇱 NL SOCKS5 | 439ms | -
+  - 🇳🇱 NL SOCKS5 | 449ms | -
+  - 🇳🇱 NL SOCKS5 | 452ms | -
+  - 🇳🇱 NL SOCKS5 | 455ms | -
+  - 🇺🇸 US SOCKS5 | 460ms | -
+  - 🇳🇱 NL SOCKS5 | 462ms | -
+  - 🇺🇸 US SOCKS5 | 468ms | -
+  - '🇺🇸 US SOCKS5 | 468ms | - #2'
+  - 🇺🇸 US SOCKS5 | 470ms | -
+  - 🇺🇸 US SOCKS5 | 472ms | -
+  - 🇺🇸 US SOCKS5 | 480ms | -
+  - '🇺🇸 US SOCKS5 | 480ms | - #2'
+  - '🇺🇸 US SOCKS5 | 480ms | - #3'
+  - 🇺🇸 US SOCKS5 | 483ms | -
+  - 🇩🇪 DE SOCKS5 | 483ms | -
+  - 🇺🇸 US SOCKS5 | 496ms | -
+  - 🇺🇸 US SOCKS5 | 507ms | -
+  - 🇸🇪 SE SOCKS5 | 513ms | -
+  - 🇺🇸 US SOCKS5 | 532ms | -
+  - 🇺🇸 US SOCKS5 | 624ms | -
+  - 🇺🇸 US SOCKS5 | 695ms | -
+  - 🇺🇸 US SOCKS5 | 703ms | -
+  - 🇷🇺 RU SOCKS5 | 729ms | -
+  - 🇲🇽 MX SOCKS5 | 740ms | -
+  - 🇳🇱 NL SOCKS5 | 748ms | -
+  - 🇦🇺 AU SOCKS5 | 782ms | -
+  - 🇸🇬 SG SOCKS5 | 826ms | -
+  - 🇮🇱 IL SOCKS5 | 908ms | -
+  - 🇦🇺 AU SOCKS5 | 960ms | -
+  - 🇿🇦 ZA SOCKS5 | 974ms | -
+  - 🇨🇦 CA SOCKS5 | 1003ms | -
+  - 🇮🇳 IN SOCKS5 | 1066ms | -
+  - 🇲🇽 MX SOCKS5 | 1226ms | -
+  - 🇮🇩 ID SOCKS5 | 1268ms | -
+  - 🇫🇷 FR SOCKS5 | 1300ms | -
+  - 🇳🇱 NL SOCKS5 | 1419ms | -
+  - 🇳🇱 NL SOCKS5 | 1438ms | -
+  - 🇮🇳 IN SOCKS5 | 1605ms | -
+  - 🇪🇸 ES SOCKS5 | 1614ms | -
+  - 🇭🇰 HK SOCKS5 | 1711ms | -
+  - 🇷🇺 RU SOCKS5 | 1751ms | -
+  - 🇪🇸 ES SOCKS5 | 1813ms | -
+  - 🇺🇸 US SOCKS5 | 1872ms | -
+  - 🇮🇳 IN SOCKS5 | 2104ms | -
+  - 🇿🇦 ZA SOCKS5 | 2234ms | -
+  - 🇺🇸 US SOCKS5 | 2267ms | -
+  - 🇳🇱 NL SOCKS5 | 2460ms | -
+  - 🇺🇸 US SOCKS5 | 2466ms | -
+  - 🇺🇸 US SOCKS5 | 2666ms | -
+  - 🇰🇷 KR SOCKS5 | 2677ms | -
+  - 🇬🇧 GB SOCKS5 | 2812ms | -
+  - 🇪🇸 ES SOCKS5 | 2930ms | -
+  - 🇪🇨 EC SOCKS5 | 3058ms | -
+  - 🇺🇸 US SOCKS5 | 3155ms | -
+  - 🇺🇸 US SOCKS5 | 3181ms | -
+  - 🇺🇸 US SOCKS5 | 3298ms | -
+  - 🇲🇽 MX SOCKS5 | 3356ms | -
+  - 🇪🇸 ES SOCKS5 | 3382ms | -
+  - '🇪🇸 ES SOCKS5 | 3382ms | - #2'
+  - 🇭🇰 HK SOCKS5 | 3698ms | -
+  - 🇲🇽 MX SOCKS5 | 3898ms | -
